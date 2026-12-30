@@ -1,3 +1,4 @@
+import Settings from "./Settings";
 import Spotlight from "./Spotlight";
 import { edges, useWindowBounds } from "./useWindowBounds";
 import Dock from "./Dock";
@@ -205,6 +206,7 @@ export default function App() {
         >
           <LayoutGrid size={17} />
         </button>
+        <Settings />
         <Clock />
       </header>
       <main>

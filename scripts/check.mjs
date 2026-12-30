@@ -8,6 +8,18 @@ try {
   const click = (name) =>
     page.getByRole("button", { name, exact: true }).click();
   await page.goto("http://localhost:5187");
+  await click("Settings");
+  for (const option of ["Aurora", "Rose", "Amber"]) await click(option);
+  await page.reload();
+  await page.waitForSelector(
+    "html[data-wall=Aurora][data-accent=Rose][data-term=Amber]",
+  );
+  await click("Settings");
+  await click("Reset defaults");
+  await click("Close settings");
+  await page.waitForSelector(
+    "html[data-wall=Twilight][data-accent=Violet][data-term=Dusk]",
+  );
   await page.locator(".now summary").click();
   const nowText = await page.locator(".now p").innerText();
   assert(nowText.includes("keyboard"));

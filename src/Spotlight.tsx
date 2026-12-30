@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { Search, SquareTerminal, ArrowUpRight } from "lucide-react";
+import { Settings2, Search, SquareTerminal, ArrowUpRight } from "lucide-react";
 import { apps, type AppId } from "./apps";
 import { commands } from "./shell";
 import { projects } from "./profile";
@@ -15,6 +15,12 @@ export default function Spotlight({
   const [query, search] = useState("");
   const [index, focus] = useState(0);
   const items = [
+    {
+      name: "Settings",
+      kind: "App",
+      Icon: Settings2,
+      action: () => document.getElementById("settings")?.click(),
+    },
     ...apps.map(({ name, id, Icon }) => ({
       name,
       kind: "App",
