@@ -43,12 +43,10 @@ export default defineConfig(async ({ command }) => {
         { encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] },
       ).trim();
     } catch {
-      /* Serve a 503 without credentials. */
+      /* Use the public GitHub pages without credentials. */
     }
   const backup =
-    command === "build" && token
-      ? await activity(token).catch(() => null)
-      : null;
+    command === "build" ? await activity(token).catch(() => null) : null;
   return {
     plugins: [
       react(),

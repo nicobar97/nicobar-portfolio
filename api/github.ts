@@ -1,7 +1,6 @@
 import type { Snapshot } from "../src/activityTypes.js";
 type Day = { date: string; contributionCount: number };
 type Collection = {
-  contributionCalendar: { weeks: { contributionDays: Day[] }[] };
   reviews: number;
   issues: number;
   pulls: number;
@@ -15,7 +14,6 @@ type Data = {
       pageInfo: { hasNextPage: boolean; endCursor: string };
     };
   };
-  professional: { contributionsCollection: Collection };
 };
 const query = `query Portfolio($cursor:String){
  personal:user(login:"nicobar97"){
@@ -23,12 +21,10 @@ const query = `query Portfolio($cursor:String){
  repositories(first:100, after:$cursor,privacy:PUBLIC,ownerAffiliations:OWNER,isFork:false){
  nodes{primaryLanguage{name}} pageInfo{hasNextPage endCursor}
  }}
- professional:user(login:"nicolobartelucci-satispay"){contributionsCollection{...Activity}}
 }
 fragment Activity on ContributionsCollection{
  reviews:totalPullRequestReviewContributions issues:totalIssueContributions
  pulls:totalPullRequestContributions commits:totalCommitContributions
- contributionCalendar{weeks{contributionDays{date contributionCount}}}
 }`;
 async function graphql(
   token: string,
@@ -142,30 +138,23 @@ async function publicLanguages(signal: AbortSignal) {
 }
 export async function activity(token?: string): Promise<Snapshot> {
   const signal = AbortSignal.timeout(7500);
-  const workPage = profile(workUser, signal).catch(() => "");
-  const result = token ? await graphql(token, signal).catch(() => null) : null;
-  if (!result || !token) {
-    const [a, b, languages] = await Promise.all([
-      profile("nicobar97", signal),
-      workPage,
-      publicLanguages(signal).catch(() => []),
-    ]);
+  // Keep the published calendar identical regardless of the build user's permissions.
+  const [a, b, result] = await Promise.all([
+    profile("nicobar97", signal),
+    profile(workUser, signal),
+    token ? graphql(token, signal).catch(() => null) : null,
+  ]);
+  const days = merge(publicCalendar(a), publicCalendar(b));
+  const work = percentages(b);
+  if (!result || !token)
     return {
-      days: merge(publicCalendar(a), publicCalendar(b)),
-      languages,
-      work: percentages(b),
+      days,
+      work,
+      languages: await publicLanguages(signal).catch(() => []),
       personal: null,
     };
-  }
-  const { personal, professional } = result;
+  const { personal } = result;
   const c = personal.contributionsCollection;
-  const days = merge(
-    c.contributionCalendar.weeks.flatMap((w) => w.contributionDays),
-    professional.contributionsCollection.contributionCalendar.weeks.flatMap(
-      (w) => w.contributionDays,
-    ),
-  );
-  const work = percentages(await workPage);
   const languages: string[] = [];
   let repos = personal.repositories;
   while (true) {
