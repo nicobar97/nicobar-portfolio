@@ -21,6 +21,17 @@ try {
   await page.locator(".entry").waitFor();
   await click("Minimize Terminal");
   await page.locator("article.terminal").waitFor({ state: "hidden" });
+  await click("Show desktop");
+  await page.waitForFunction(
+    () => document.querySelectorAll("article:not([hidden])").length === 0,
+  );
+  await click("Restore windows");
+  await page.locator("article.about.active").waitFor();
+  assert.equal(await page.locator("article:not([hidden])").count(), 2);
+  assert(await page.locator("article.terminal").isHidden());
+  await page.locator("button.desktop").dblclick();
+  await page.waitForTimeout(420);
+  assert.equal(await page.locator("article:not([hidden])").count(), 2);
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.waitForTimeout(500);
   assert.equal(

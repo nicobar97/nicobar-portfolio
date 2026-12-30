@@ -1779,3 +1779,11 @@ main {
     font-size: 11px;
   }
 }
+.desktop[aria-pressed="true"] {
+  color: #a7ffeb;
+  filter: drop-shadow(0 0 5px #7fffd688);
+}
+.desktop:disabled {
+  opacity: 0.5;
+  cursor: default;
+}

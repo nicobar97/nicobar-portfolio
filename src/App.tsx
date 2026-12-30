@@ -128,7 +128,9 @@ function WindowFrame({
 export default function App() {
   const [running, setRunning] = useState<AppId[]>(["activity", "about"]);
   const [visible, setVisible] = useState<AppId[]>(["activity", "about"]);
+  const [snapshot, remember] = useState<AppId[]>([]);
   const active = visible.at(-1);
+  const desktopLabel = snapshot.length ? "Restore windows" : "Show desktop";
   const exits = useRef(new Map<AppId, Animation>());
   function dismiss(id: AppId, close = false) {
     const node = document.querySelector<HTMLElement>('[data-app="' + id + '"]');
@@ -168,9 +170,26 @@ export default function App() {
       { duration: close ? 165 : 295, easing: "cubic-bezier(.55,0,.8,.35)" },
     );
     exits.current.set(id, animation);
-    animation.onfinish = finish;
+    animation.onfinish = () => {
+      if (exits.current.get(id) === animation) finish();
+    };
+  }
+  function toggleDesktop() {
+    if (snapshot.length) {
+      for (const id of snapshot) {
+        exits.current.get(id)?.cancel();
+        exits.current.delete(id);
+      }
+      setVisible(snapshot);
+      remember([]);
+      return;
+    }
+    const ids = visible.filter((id) => !exits.current.has(id));
+    remember(ids);
+    ids.forEach((id) => dismiss(id));
   }
   function open(id: AppId) {
+    if (snapshot.length) remember([]);
     exits.current.get(id)?.cancel();
     exits.current.delete(id);
     setRunning((ids) => (ids.includes(id) ? ids : [...ids, id]));
@@ -200,9 +219,11 @@ export default function App() {
         />
         <button
           className="desktop"
-          aria-label="Show desktop"
-          title="Show desktop"
-          onClick={() => visible.forEach((id) => dismiss(id))}
+          aria-label={desktopLabel}
+          title={desktopLabel}
+          aria-pressed={snapshot.length > 0}
+          disabled={!snapshot.length && !visible.length}
+          onClick={toggleDesktop}
         >
           <LayoutGrid size={17} />
         </button>
