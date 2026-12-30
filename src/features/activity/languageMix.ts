@@ -26,13 +26,20 @@ function weighted(items: Mix, personal: number, professional: number): Mix {
   }
   return [...mix];
 }
-function summarize(mix: Mix) {
-  const sorted = mix.filter(([n]) => n !== "Other").sort((a, b) => b[1] - a[1]);
-  const top = sorted.slice(0, 4);
-  const other = 1 - top.reduce((t, [, s]) => t + s, 0);
-  if (top.length && other > 0.0001) top.push(["Other", other]);
-  return top;
+const featured = new Set(["TypeScript", "Java", "Python", "Swift"]);
+
+function summarize(mix: Mix): Mix {
+  const ranked: Mix = [];
+  let other = 0;
+  for (const [name, share] of mix) {
+    if (featured.has(name)) ranked.push([name, share]);
+    else other += share;
+  }
+  ranked.sort((a, b) => b[1] - a[1]);
+  if (other > 0) ranked.push(["Other", other]);
+  return ranked;
 }
+
 export type Props = {
   languages: string[];
   mode: "Professional" | "Combined" | "Personal";

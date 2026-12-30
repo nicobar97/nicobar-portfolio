@@ -16,7 +16,6 @@ const it = {
   "Activity is temporarily unavailable.":
     "Attività al momento non disponibile.",
   "View GitHub profile": "Vedi profilo GitHub",
-  "Primary languages": "Linguaggi principali",
   "public repos": "repository pubblici",
   estimated: "stima",
   Other: "Altro",
@@ -124,7 +123,6 @@ const ja: Record<Label, string> = {
   "% contribution in the last year": "過去1年間のコントリビューションは%件",
   "Activity is temporarily unavailable.": "現在、活動履歴を表示できません。",
   "View GitHub profile": "GitHubプロフィールを見る",
-  "Primary languages": "主な使用言語",
   "public repos": "公開リポジトリ",
   estimated: "推定",
   Other: "その他",

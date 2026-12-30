@@ -3,9 +3,8 @@ import { languageMix, type Props } from "./languageMix";
 const colors: Record<string, string> = {
   Java: "#ffae66",
   TypeScript: "#438fe1",
-  JavaScript: "#f6d54d",
+  Python: "#f6d54d",
   Swift: "#ff806d",
-  "C#": "#a799ec",
   Other: "#abb1c0",
 };
 export default function Languages({
@@ -17,9 +16,9 @@ export default function Languages({
   const { t } = useUI();
   const parts = languageMix({ mode, personal, professional, languages });
   return (
-    <section className="languages" aria-label={t("Primary languages")}>
+    <section className="languages" aria-label={t("Languages")}>
       <div>
-        {t("Primary languages")} ·{" "}
+        {t("Languages")} ·{" "}
         {t(mode === "Personal" ? "public repos" : "estimated")}
       </div>
       <div className="meter" key={mode}>

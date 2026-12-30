@@ -35,3 +35,18 @@ test("combined language estimates merge shared languages before ranking", () => 
   assert.deepEqual(mix.map(([name, share]) => [name, Math.round(share * 1000)]),
     [["Java", 725], ["Swift", 250], ["Other", 25]]);
 });
+
+test("Languages ranks featured shares and keeps Other last even when largest", () => {
+  const personal = (languages) => languageMix({
+    mode: "Personal", personal: 1, professional: 0, languages,
+  });
+  const result = personal([
+    "Swift", "Python", "Java", "Java", "TypeScript", "TypeScript",
+    "TypeScript", "C#", "JavaScript", "Ruby", "CSS",
+  ]);
+  assert.deepEqual(result.map(([name, share]) => [name, Math.round(share * 11)]), [
+    ["TypeScript", 3], ["Java", 2], ["Swift", 1], ["Python", 1], ["Other", 4],
+  ]);
+  assert.deepEqual(personal(["Ruby", "C#"]), [["Other", 1]]);
+  assert.deepEqual(personal([]), []);
+});
