@@ -38,7 +38,7 @@
   }
 }
 @media (max-width: 700px) {
-  @container (max-width:335px) {
+  @container (max-width:380px) {
     #activity .languageKey {
       min-height: calc(2lh + 4px);
     }

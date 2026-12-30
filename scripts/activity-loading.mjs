@@ -18,7 +18,7 @@ try {
         })),
         personal: [0, 0, 0, 300],
         work: [44, 14, 17, 25],
-        languages: ["Java", "TypeScript", "Swift", "JavaScript"],
+        languages: ["Java", "TypeScript", "Jupyter Notebook", "JavaScript"],
       },
     });
   });
