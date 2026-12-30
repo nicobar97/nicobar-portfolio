@@ -1787,3 +1787,14 @@ main {
   color: var(--accent);
   font-weight: 750;
 }
+.workLanguage {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--muted);
+  font-size: 13px;
+  margin: 6px 0;
+}
+.workLanguage svg {
+  color: var(--accent);
+}

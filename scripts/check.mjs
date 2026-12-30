@@ -389,6 +389,15 @@ try {
   const totals = [];
   for (const mode of ["Professional", "Personal", "Combined"]) {
     await click(mode);
+    assert.equal(
+      await page.locator(".workLanguage").count(),
+      mode === "Personal" ? 0 : 1,
+    );
+    if (mode !== "Personal")
+      assert.match(
+        await page.locator(".workLanguage").innerText(),
+        /Java · 1,009 professional contributions/,
+      );
     const label = await page.locator("#activity p").innerText();
     totals.push(Number(label.split(" ")[0].replaceAll(",", "")));
     assert(

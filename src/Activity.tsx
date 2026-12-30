@@ -1,3 +1,4 @@
+import { FaJava } from "react-icons/fa6";
 import Languages from "./Languages";
 import { FaGithub } from "react-icons/fa6";
 import SegmentedControl from "./SegmentedControl";
@@ -53,6 +54,16 @@ export default function Activity() {
             ))}
           </div>
         </>
+      )}
+      {mode !== "Personal" && days.length > 0 && (
+        <div className="workLanguage">
+          <FaJava size={19} />
+          Java ·{" "}
+          {days
+            .reduce((sum, d) => sum + d.Professional, 0)
+            .toLocaleString("en-US")}{" "}
+          professional contributions
+        </div>
       )}
       {mode !== "Professional" && <Languages />}
       <div className="profiles">
