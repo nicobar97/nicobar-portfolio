@@ -1,4 +1,4 @@
-import { projects, socials, now } from "./profile";
+import { projects, socials, now, projectNotes } from "./profile";
 
 export const home = "/home/nicobar";
 const about =
@@ -37,7 +37,8 @@ const manuals = new Map(
     echo: "echo TEXT — print text",
     history: "history — recent commands",
     clear: "clear — clear the screen",
-    projects: "projects — open the project links. Try ls projects for files.",
+    projects:
+      "projects [redline | fuda | atlas | kotoba] — read architecture and tradeoffs.",
     sudo: "sudo — ask for a promotion",
     man: "man COMMAND — show usage",
   }),
@@ -115,8 +116,9 @@ export function complete(line: string, cwd: string) {
   const token = line.split(/\s/).at(-1) ?? "";
   const slash = token.lastIndexOf("/") + 1;
   const prefix = token.slice(0, slash);
-  const words =
-    token === line
+  const words = /^projects\s/i.test(line)
+    ? Object.keys(projectNotes)
+    : token === line
       ? commands
       : children(resolve(cwd, prefix)).map((k) => prefix + name(k));
   const matches = words.filter((k) => k.startsWith(token));
@@ -154,7 +156,22 @@ export function execute(raw: string, cwd: string, history: string[]): Result {
       return text(about);
     case "stack":
       return text(stack);
-    case "projects":
+    case "projects": {
+      if (!args.length) return { view: "projects" };
+      const query = args.join(" ").toLowerCase().replaceAll("-", " ");
+      const hit = Object.entries(projectNotes).find(
+        ([key, p]) => key === query || p.name.toLowerCase() === query,
+      );
+      if (!hit) return usage();
+      const project = hit[1];
+      return text(
+        project.name +
+          "\n\nArchitecture\n" +
+          project.architecture +
+          "\n\nTradeoff\n" +
+          project.tradeoff,
+      );
+    }
     case "activity":
     case "clear":
     case "exit":

@@ -11,6 +11,7 @@ function Output({ result }: { result: Result }) {
     case "projects":
       return (
         <>
+          <p>Deep dives · projects redline | fuda | atlas | kotoba</p>
           {projects.map(([name, description, url]) => (
             <div key={name}>
               <a href={url}>{name} ↗</a> — {description}

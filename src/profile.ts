@@ -30,3 +30,33 @@ export const projects = [
 
 export const now =
   "I’m exploring how keyboard shortcuts and window management can make this portfolio easier to navigate on the web.";
+export const projectNotes = {
+  redline: {
+    name: "Redline",
+    architecture:
+      "The macOS client reads an OpenAPI document and turns its operations into editable requests. Local changes live in a separate OpenAPI Overlay.",
+    tradeoff:
+      "A new provider spec can replace the original without erasing local edits. When a path disappears, an overlay targeting it needs review.",
+  },
+  fuda: {
+    name: "Fuda Cards",
+    architecture:
+      "The scanner matches cards against a catalog of printings. Collection entries and price comparisons depend on the specific printing, including its language and finish.",
+    tradeoff:
+      "Two cards with the same name can have very different prices. Checking an ambiguous variant adds a step, but keeps collection values tied to the right card.",
+  },
+  atlas: {
+    name: "Straw Hat Atlas",
+    architecture:
+      "The atlas separates locations from visits. A stop in the voyage links the story and cast to a place that can appear on both the globe and the flat chart.",
+    tradeoff:
+      "Water 7 can appear twice without duplicating its model. Navigation needs to track the visit as well as the island to show the right chapter.",
+  },
+  kotoba: {
+    name: "Kotoba",
+    architecture:
+      "React and TypeScript turn lesson notes into short practice sessions. Vite builds static files, and the browser stores progress and theme settings.",
+    tradeoff:
+      "Practice starts without an account or an API request. Progress stays in one browser and can be lost when site data is cleared.",
+  },
+};

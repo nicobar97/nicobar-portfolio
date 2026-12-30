@@ -78,6 +78,14 @@ try {
   }
   await run("pwd", "/home/nicobar");
   await run("now", nowText);
+  for (const slug of ["redline", "atlas", "kotoba", "fuda"]) {
+    await run("projects " + slug, "Tradeoff");
+    assert.match(
+      await page.locator(".entry").last().innerText(),
+      /Architecture/,
+    );
+  }
+  await run("projects unknown", "projects [redline");
   await run("ls -a", ".lights");
   await run("cd projects", "cd projects");
   await run("pwd", "/home/nicobar/projects");
