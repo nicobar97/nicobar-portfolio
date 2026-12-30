@@ -265,6 +265,10 @@
 }
 
 @media (max-width: 700px) and (orientation: portrait) and (min-height: 780px) {
+  main:has(.about:not([hidden], .full, .positioned) ~ .activity:not([hidden], .full, .positioned)) {
+    grid-template-rows: auto minmax(0, 352px);
+    align-content: center;
+  }
   main:has(.about:not([hidden], .full, .positioned))
     .activity:not(.full, .positioned) #activity {
     padding: clamp(16px, 6cqh, 30px) clamp(16px, 5cqi, 24px);

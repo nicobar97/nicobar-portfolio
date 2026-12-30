@@ -26,6 +26,7 @@ for (const engine of [chromium, webkit]) {
     }
     for (const [width, height] of [
       [440, 796],
+      [430, 920],
       [390, 844],
       [375, 812],
       [430, 932],
@@ -52,6 +53,10 @@ for (const engine of [chromium, webkit]) {
       assert.equal(await page.locator(".overview").isVisible(), !pair);
       assert.equal(await page.locator(".profiles").isVisible(), !pair);
       assert(await page.locator(".languageKey").isVisible());
+      if (pair) {
+        const frame = await page.locator("article.activity").boundingBox();
+        assert(frame.height <= 352);
+      }
       const regular = await overflow("article.activity");
       await click("Maximize Activity");
       assert(await page.locator(".overview").isVisible());
