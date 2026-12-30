@@ -49,7 +49,7 @@ export function About() {
       <div className="social">
         {Object.entries(socials).map(([name, url]) => (
           <a key={name} href={url}>
-            {name} ↗
+            {name} <ArrowUpRight size={13} aria-hidden="true" />
           </a>
         ))}
       </div>

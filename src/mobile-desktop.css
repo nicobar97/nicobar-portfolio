@@ -1,0 +1,265 @@
+.intro .social a {
+  gap: 1px;
+}
+@media (max-width: 700px) and (orientation: portrait) {
+  main {
+    container: workspace / size;
+    grid-template-rows: auto minmax(0, 1fr);
+    gap: 10px;
+  }
+  main .window:is(.about, .activity):not(.positioned, .full) .content {
+    max-height: calc(100cqh - var(--title-height));
+  }
+  main .window.about:not(.positioned, .full) .intro {
+    padding: 10px 12px;
+  }
+  .intro h1 {
+    font-size: clamp(18px, 7.6cqi, 31px);
+    margin: 0 auto 6px;
+  }
+  .intro .hello {
+    margin-bottom: 4px;
+  }
+  .intro p {
+    font-size: 15px;
+    line-height: 1.35;
+    text-wrap: balance;
+    max-width: 32ch;
+  }
+  .intro .social {
+    gap: 8px;
+    margin-top: 6px;
+  }
+  .intro .social a {
+    min-height: 22px;
+  }
+  .intro .technology {
+    margin-block: 7px;
+  }
+  .intro .social svg {
+    width: 11px;
+  }
+  @media (max-width: 360px) {
+    .intro .social {
+      font-size: 11px;
+      gap: 6px;
+    }
+    .intro .social svg {
+      display: none;
+    }
+  }
+  main .window:is(.about, .activity):not(.full, .positioned) {
+    align-self: center;
+  }
+  main:has(.about:not([hidden], .full) ~ .activity:not([hidden], .full))
+    .activity:not(.full, .positioned) {
+    align-self: stretch;
+  }
+  main:has(.about:not([hidden], .full) ~ .activity:not([hidden], .full))
+    .activity:not(.full, .positioned)
+    .content {
+    height: calc(100% - var(--title-height));
+  }
+  .window.activity .content {
+    container: activityPanel / size;
+  }
+  .window.activity:not(.full):not([hidden]) {
+    height: 100%;
+  }
+  main:not(:has(.about:not([hidden]))) .activity:not(.full) {
+    grid-row: 1/-1;
+  }
+  @media (max-height: 779px) {
+    main:has(.active:is(.about, .activity):not(.full))
+      .window:is(.about, .activity):not([hidden], .full, .active) {
+      display: none;
+    }
+    main .window:is(.about, .activity).active:not(.full, .positioned) {
+      grid-row: 1/-1;
+    }
+    main .window.about:not(.full, .positioned) .intro {
+      padding: 26px 12px;
+    }
+    .intro .technology {
+      margin-block: 15px;
+    }
+  }
+  .window.activity:not(.positioned, .full) .content {
+    height: calc(100% - var(--title-height));
+  }
+  #activity {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: 100%;
+    padding: 10px 14px;
+    gap: 7px;
+  }
+  #activity .grid {
+    width: 100%;
+    margin: 0;
+  }
+  #activity .row {
+    gap: 8px;
+  }
+  #activity p,
+  #activity .profiles,
+  .languages,
+  .overview {
+    margin: 0;
+  }
+  .overview {
+    border-bottom: 0;
+  }
+  .overviewBody {
+    padding: 8px 0 0;
+    grid-template-columns: 30% 1fr;
+    gap: 4px;
+    text-align: left;
+  }
+  .overview dl {
+    flex-direction: column;
+    gap: 6px;
+    font-size: 12px;
+  }
+  .overview dd {
+    font-size: 15px;
+  }
+  .overview h3 {
+    font-size: 13px;
+    margin: 0 0 6px;
+  }
+  .overview figure {
+    min-width: 0;
+  }
+  .overview figure svg {
+    height: auto;
+    max-height: 146px;
+  }
+  .overview figure text {
+    font-size: 15px;
+  }
+  .overview figcaption {
+    font-size: 11px;
+    text-wrap: balance;
+    min-height: 26px;
+  }
+  .languageKey {
+    gap: 4px 8px;
+    min-height: 18px;
+  }
+  .languages {
+    order: 1;
+  }
+  .profiles {
+    order: 2;
+    font-size: 13px;
+  }
+  .profiles a {
+    min-height: 26px;
+  }
+  @container activityPanel (height < 420px) {
+    #activity {
+      padding: 8px 12px;
+      gap: 5px;
+    }
+    .overviewBody {
+      padding-top: 6px;
+    }
+    .overview dl {
+      gap: 3px;
+    }
+    .overview dd {
+      font-size: 14px;
+    }
+    .overview figure svg {
+      max-height: 121px;
+    }
+    .overview figcaption {
+      min-height: 14px;
+      font-size: 10px;
+    }
+    .languageKey {
+      font-size: 11px;
+    }
+  }
+  @container activityPanel (height >= 585px) {
+    #activity {
+      padding: clamp(12px, 2.4cqh, 24px) 16px;
+      gap: 10px;
+      zoom: 1;
+    }
+    .overviewBody {
+      grid-template-columns: 1fr;
+      text-align: center;
+      gap: 10px;
+      padding-block: 12px;
+    }
+    .overview h3 {
+      font-size: 15px;
+      text-align: left;
+      margin-bottom: 12px;
+    }
+    .overview dl {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0;
+    }
+    .overview dl div + div {
+      border-left: 1px solid #8885;
+    }
+    .overview dt {
+      font-size: clamp(10px, 3.2cqi, 13px);
+      color: var(--muted);
+    }
+    .overview dd {
+      font-size: clamp(15px, 5cqi, 20px);
+      font-weight: 750;
+      margin-top: 4px;
+    }
+    .overview figure svg {
+      max-height: clamp(116px, 28cqh, 215px);
+    }
+    .overview figure text {
+      font-size: 13px;
+    }
+    .overview figcaption {
+      font-size: 12px;
+      min-height: 16px;
+    }
+    .overview {
+      border-bottom: 1px solid #8884;
+    }
+    .languageKey {
+      min-height: 2lh;
+      align-content: start;
+    }
+    .profiles a {
+      font-size: 14px;
+    }
+  }
+}
+@media (max-width: 700px) and (orientation: portrait) {
+  .window {
+    background-color: color-mix(in srgb, var(--base) 42%, var(--glass));
+    -webkit-backdrop-filter: blur(24px) saturate(155%);
+  }
+  @supports not (backdrop-filter: blur(1px)) {
+    .window {
+      background-color: color-mix(in srgb, var(--base) 80%, transparent);
+    }
+  }
+  @container activityPanel (height >= 585px) and (height < 635px) {
+    #activity {
+      padding-block: 10px;
+      gap: 6px;
+    }
+    .overviewBody {
+      padding-block: 8px;
+      gap: 4px;
+    }
+    .overview figure svg {
+      max-height: 150px;
+    }
+  }
+}

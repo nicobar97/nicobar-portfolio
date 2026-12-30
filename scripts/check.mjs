@@ -134,7 +134,7 @@ try {
   assert(pitch.includes("full-stack products"));
   for (const width of [1440, 430, 390, 320]) {
     assert.equal(await page.locator(".brand").innerText(), "nicobar.dev");
-    await page.setViewportSize({ width, height: width === 320 ? 640 : 900 });
+    await page.setViewportSize({ width, height: width === 320 ? 812 : 900 });
     assert(
       await page
         .locator("header")

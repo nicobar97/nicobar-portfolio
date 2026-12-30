@@ -406,5 +406,10 @@ function Desktop({
 }
 function initialWindows(): AppId[] {
   const target = destination();
-  return target ? ["activity", "about", target.app] : ["activity", "about"];
+  const initial: AppId[] = matchMedia(
+    "(max-width:700px) and (orientation:portrait) and (max-height:779px)",
+  ).matches
+    ? ["about"]
+    : ["activity", "about"];
+  return target ? [...initial, target.app] : initial;
 }

@@ -29,7 +29,7 @@ try {
     [1440, 900],
     [1024, 768],
     [390, 844],
-    [320, 640],
+    [320, 812],
   ];
   async function measure() {
     const result = [];

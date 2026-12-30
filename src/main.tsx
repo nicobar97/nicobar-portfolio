@@ -10,3 +10,4 @@ createRoot(document.getElementById("root")!).render(
 );
 import "./landscape.css";
 import "./window-controls.css";
+import "./mobile-desktop.css";
