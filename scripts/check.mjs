@@ -620,7 +620,9 @@ try {
       mode === "Combined" ? "12" : "6",
     ]);
     const chart = page.locator(".overview svg");
-    assert.equal(await chart.locator("circle").count(), 4);
+    if (mode === "Personal") {
+      assert.equal(await chart.getAttribute("aria-label"), "307 Commits 100%");
+    } else assert.equal(await chart.locator("circle").count(), 4);
     charts.add(await chart.getAttribute("aria-label"));
     await page.waitForTimeout(460);
     assert.match(await chart.textContent(), /Commits/);

@@ -60,6 +60,7 @@ export default function Activity() {
           <Overview
             stats={stats}
             split={split}
+            counts={mode === "Personal" ? data.personal : null}
             mode={mode}
             personalAsOf={data.personalAsOf}
           />{" "}

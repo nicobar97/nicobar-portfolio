@@ -4,8 +4,8 @@ import { useUI } from "../../shared/i18n";
 type Props = Pick<
   ReturnType<typeof useActivity>,
   "mode" | "stats" | "split"
-> & { personalAsOf?: string };
-export default function Overview({ mode, stats, split, personalAsOf }: Props) {
+> & { personalAsOf?: string; counts: number[] | null };
+export default function Overview({ mode, stats, split, counts, personalAsOf }: Props) {
   const { t, language } = useUI();
   const { active, longest, peak } = stats;
   return (
@@ -31,7 +31,7 @@ export default function Overview({ mode, stats, split, personalAsOf }: Props) {
           </dl>
         </div>
         <figure>
-          <Breakdown target={split} />
+          <Breakdown target={split} counts={counts} />
           <figcaption key={mode}>
             {!split.some(Boolean)
               ? t("Breakdown unavailable")
