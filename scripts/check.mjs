@@ -489,6 +489,26 @@ try {
   await click("Activity");
   await page.locator(".grid").waitFor({ timeout: 10000 });
   await page.setViewportSize({ width: 320, height: 640 });
+  const grid = page.getByRole("slider", { name: "Daily contributions" });
+  const tip = page.locator(".contributionTip");
+  await grid.locator("b").first().hover();
+  assert.match(await tip.innerText(), /0 contributions/);
+  await grid.locator("b").nth(1).click();
+  assert.match(await tip.innerText(), /3 professional · 3 personal/);
+  await grid.press("End");
+  assert.equal(
+    await tip.locator("time").getAttribute("datetime"),
+    "2026-12-31",
+  );
+  const bounds = await tip.boundingBox();
+  assert(bounds.x >= 0 && bounds.x + bounds.width <= 320);
+  await grid.press("ArrowLeft");
+  assert.equal(
+    await tip.locator("time").getAttribute("datetime"),
+    "2026-12-24",
+  );
+  await grid.press("Escape");
+  assert.equal(await tip.count(), 0);
   const control = page.getByRole("group", { name: "Contribution source" });
   assert.deepEqual(await control.getByRole("button").allTextContents(), [
     "Professional",

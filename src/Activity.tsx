@@ -1,3 +1,4 @@
+import ContributionGrid from "./ContributionGrid";
 import Overview from "./Overview";
 import Languages from "./Languages";
 import { FaGithub } from "react-icons/fa6";
@@ -41,18 +42,7 @@ export default function Activity() {
             {days.reduce((sum, d) => sum + d[mode], 0).toLocaleString("en-US")}{" "}
             contributions in the last year
           </p>
-          <div className="grid">
-            {days.map((day) => (
-              <b
-                key={day.date}
-                title={day.date + " · " + day[mode] + " contributions"}
-                style={{
-                  opacity:
-                    day[mode] === 0 ? 0.08 : Math.min(1, 0.27 + day[mode] / 20),
-                }}
-              />
-            ))}
-          </div>
+          <ContributionGrid days={days} mode={mode} />
         </>
       )}
       <Languages
