@@ -45,7 +45,7 @@ export default function Settings({
             <X size={16} />
           </button>
         </div>
-        {(Object.keys(options) as (keyof typeof defaults)[]).map((group) => (
+        {(Object.keys(options) as (keyof typeof options)[]).map((group) => (
           <fieldset key={group} className={"pref-" + group.toLowerCase()}>
             <legend>{t(group)}</legend>
             {options[group].map((value) => {
@@ -74,6 +74,21 @@ export default function Settings({
             })}
           </fieldset>
         ))}
+        <label className="transparency">
+          {t("Window transparency")}
+          <span aria-hidden="true">{prefs.Transparency}%</span>
+          <input
+            type="range"
+            min={0}
+            max={65}
+            step={5}
+            value={prefs.Transparency}
+            aria-valuetext={prefs.Transparency + "%"}
+            onChange={(event) =>
+              set({ ...prefs, Transparency: event.currentTarget.valueAsNumber })
+            }
+          />
+        </label>
         <fieldset>
           <legend>{t("Language")}</legend>
           {codes.map((code) => (

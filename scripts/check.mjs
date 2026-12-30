@@ -41,6 +41,10 @@ try {
   await page.waitForSelector('.wallpaper[data-preview="false"]');
   assert(await page.locator("article.about").isVisible());
   await click("Settings");
+  const transparency = page.getByRole("slider", { name: "Window transparency" });
+  assert.equal(await transparency.inputValue(), "50");
+  await transparency.press("ArrowRight");
+  assert.equal(await transparency.inputValue(), "55");
   const appearance = () =>
     page.evaluate(() => getComputedStyle(document.documentElement).colorScheme);
   await page.emulateMedia({ colorScheme: "dark" });
@@ -77,6 +81,8 @@ try {
     "html[data-appearance=Dim][data-wall=Aurora][data-accent=Rose][data-term=Amber]",
   );
   await click("Settings");
+  assert.equal(await transparency.inputValue(), "55");
+  await transparency.press("ArrowLeft");
   const profile = page.locator("article.about .content");
   const original = await profile.innerText();
   await click("Italiano");

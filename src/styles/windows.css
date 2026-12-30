@@ -32,8 +32,13 @@ main {
   border: 0;
   box-shadow: 0 20px 70px #100d432b;
   overflow: hidden;
-  background: var(--glass);
+  --window-tint: light-dark(#fff, #17142d);
+  --window-glass: color-mix(in srgb, var(--window-tint), transparent var(--transparency, 50%));
+  background: var(--window-glass);
   backdrop-filter: blur(24px) saturate(155%);
+}
+:root[data-appearance="Dim"] .window {
+  --window-tint: #26354b;
 }
 .window.active {
   box-shadow:
