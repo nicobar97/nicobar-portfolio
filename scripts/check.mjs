@@ -447,7 +447,8 @@ try {
       assert.deepEqual(await frame.boundingBox(), before);
     }
   }
-  await page.locator(".overview summary").click();
+  const charts = new Set();
+  await page.locator(".overview polygon").waitFor();
   const totals = [];
   for (const mode of ["Professional", "Personal", "Combined"]) {
     await click(mode);
@@ -470,8 +471,12 @@ try {
       "7 days",
       mode === "Combined" ? "12" : "6",
     ]);
-    if (mode === "Personal")
-      assert.equal(await page.locator(".weekday span").count(), 7);
+    const chart = page.locator(".overview svg");
+    assert.equal(await chart.locator("circle").count(), 4);
+    charts.add(await chart.getAttribute("aria-label"));
+    await page.waitForTimeout(460);
+    assert.match(await chart.textContent(), /Commits/);
+
     totals.push(Number(label.split(" ")[0].replaceAll(",", "")));
     assert(
       await page
@@ -479,6 +484,7 @@ try {
         .evaluate((el) => el.scrollWidth <= el.clientWidth),
     );
   }
+  assert.equal(charts.size, 3);
   assert.equal(totals[0] + totals[1], totals[2]);
   console.log(totals);
 } finally {

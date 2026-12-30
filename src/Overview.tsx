@@ -1,8 +1,34 @@
-import { ChevronRight } from "lucide-react";
+import { useEffect, useRef, useState, useMemo } from "react";
+declare const __PERSONAL_COUNTS__: number[] | null;
 import type { combine } from "./calendar";
 declare const __WORK_SPLIT__: number[] | null;
 const labels = ["Code review", "Issues", "Pull requests", "Commits"];
-function Breakdown({ values }: { values: number[] }) {
+function Breakdown({ target }: { target: number[] }) {
+  const current = useRef([0, 0, 0, 0]);
+  const [values, set] = useState([0, 0, 0, 0]);
+  useEffect(() => {
+    const start = performance.now(),
+      from = current.current;
+    const duration = matchMedia("(prefers-reduced-motion: reduce)").matches
+      ? 0
+      : 420;
+    let frame = 0;
+    function tick(time: number) {
+      const progress = duration
+        ? Math.min(1, Math.max(0, (time - start) / duration))
+        : 1;
+      current.current = target.map(
+        (v, i) => v + (from[i] - v) * (1 - progress) ** 3,
+      );
+      set(current.current);
+      if (progress < 1) frame = requestAnimationFrame(tick);
+    }
+    tick(start);
+    return () => cancelAnimationFrame(frame);
+  }, [target]);
+  const percent = (n: number) =>
+    target.some(Boolean) ? Math.round(n) + "%" : "—";
+
   const positions = [
     [150, 20],
     [227, 85],
@@ -10,17 +36,17 @@ function Breakdown({ values }: { values: number[] }) {
     [73, 85],
   ];
   const points = values.map((v, i) => {
-    const r = (48 * v) / Math.max(...values);
+    const r = (48 * v) / Math.max(1, ...values);
     return [150 + [0, r, 0, -r][i], 84 + [-r, 0, r, 0][i]];
   });
   return (
     <svg
       viewBox="0 0 300 170"
       role="img"
-      aria-label={labels.map((l, i) => l + " " + values[i] + "%").join(", ")}
+      aria-label={labels.map((l, i) => l + " " + percent(target[i])).join(", ")}
     >
       <g stroke="var(--accent)" strokeWidth="2">
-        <path d="M150 31V137M97 84H203" />
+        <path strokeOpacity=".38" d="M150 31V137M97 84H203" />
         <polygon
           points={points.join(" ")}
           fill="var(--accent)"
@@ -41,13 +67,13 @@ function Breakdown({ values }: { values: number[] }) {
         >
           {i === 1 || i === 3 ? (
             <>
-              {values[i]}%
+              {percent(values[i])}
               <tspan x={positions[i][0]} dy="15">
                 {label}
               </tspan>
             </>
           ) : (
-            label + " " + values[i] + "%"
+            label + " " + percent(values[i])
           )}
         </text>
       ))}
@@ -66,56 +92,63 @@ export default function Overview({
     streak = 0,
     longest = 0,
     peak = 0;
-  const week = Array<number>(7).fill(0);
+  let work = 0;
   for (const day of days) {
     const count = day[mode];
-    week[(new Date(day.date).getUTCDay() + 6) % 7] += count;
+    work += day.Professional;
     if (count) active++;
     streak = count ? streak + 1 : 0;
     longest = Math.max(longest, streak);
     peak = Math.max(peak, count);
   }
-  const split = mode === "Personal" ? null : __WORK_SPLIT__;
+  const split = useMemo(() => {
+    const personal = __PERSONAL_COUNTS__,
+      professional = __WORK_SPLIT__;
+    const counts =
+      mode === "Personal"
+        ? personal
+        : mode === "Professional"
+          ? professional
+          : professional && personal
+            ? professional.map((v, i) => (work * v) / 100 + personal[i])
+            : null;
+    const total = counts?.reduce((a, b) => a + b, 0);
+    return counts && total
+      ? counts.map((v) => (100 * v) / total)
+      : [0, 0, 0, 0];
+  }, [mode, work]);
   return (
-    <details className="overview">
-      <summary>
-        <ChevronRight size={16} />
-        Activity overview
-      </summary>
-      <div className="overviewBody" key={mode}>
-        <dl>
-          {[
-            ["Active days", active],
-            ["Longest streak", longest + (longest === 1 ? " day" : " days")],
-            ["Most in a day", peak],
-          ].map(([label, value]) => (
-            <div key={label}>
-              <dt>{label}</dt>
-              <dd>{value}</dd>
-            </div>
-          ))}
-        </dl>
+    <section className="overview" aria-label="Activity overview">
+      <div className="overviewBody">
+        <div>
+          <h3>Activity overview</h3>
+          <dl key={mode}>
+            {" "}
+            {[
+              ["Active days", active],
+              ["Longest streak", longest + (longest === 1 ? " day" : " days")],
+              ["Most in a day", peak],
+            ].map(([label, value]) => (
+              <div key={label}>
+                <dt>{label}</dt>
+                <dd>{value}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
         <figure>
-          <figcaption>
-            {split
-              ? "Professional · contribution types"
-              : mode + " · by weekday"}
+          <Breakdown target={split} />
+          <figcaption key={mode}>
+            {!split.some(Boolean)
+              ? "Breakdown unavailable"
+              : mode === "Professional"
+                ? "Professional · GitHub"
+                : mode === "Personal"
+                  ? "Personal · known types only"
+                  : "Combined · estimated from known types"}
           </figcaption>
-          {split ? (
-            <Breakdown values={split} />
-          ) : (
-            <div className="weekday">
-              {week.map((n, i) => (
-                <span key={i}>
-                  {n}
-                  <i style={{ height: (70 * n) / Math.max(1, ...week) }} />
-                  {["Mo", "Tu", "We", "Th", "Fr", "Sa", "Su"][i]}
-                </span>
-              ))}
-            </div>
-          )}
         </figure>
       </div>
-    </details>
+    </section>
   );
 }

@@ -63,10 +63,60 @@ function workSplit() {
     return null;
   }
 }
-export default defineConfig({
+async function personalCounts() {
+  const query =
+    '{user(login:"nicobar97"){contributionsCollection{totalCommitContributions totalIssueContributions totalPullRequestContributions totalPullRequestReviewContributions}}}';
+  try {
+    const token = process.env.GITHUB_TOKEN || process.env.GH_TOKEN;
+    const result = token
+      ? await (
+          await fetch("https://api.github.com/graphql", {
+            method: "POST",
+            headers: {
+              Authorization: "Bearer " + token,
+              "Content-Type": "application/json",
+            },
+            body: JSON.stringify({ query }),
+            signal: AbortSignal.timeout(6000),
+          })
+        ).json()
+      : JSON.parse(
+          execFileSync(
+            "gh",
+            [
+              "api",
+              "graphql",
+              "--hostname",
+              "github.com",
+              "-f",
+              "query=" + query,
+            ],
+            {
+              encoding: "utf8",
+              timeout: 6000,
+              stdio: ["ignore", "pipe", "ignore"],
+            },
+          ),
+        );
+    const c = result.data.user.contributionsCollection;
+    const counts = [
+      c.totalPullRequestReviewContributions,
+      c.totalIssueContributions,
+      c.totalPullRequestContributions,
+      c.totalCommitContributions,
+    ];
+    return counts.every((n) => Number.isSafeInteger(n) && n >= 0)
+      ? counts
+      : null;
+  } catch {
+    return null;
+  }
+}
+export default defineConfig(async () => ({
   plugins: [react()],
   define: {
     __WORK_SPLIT__: JSON.stringify(workSplit()),
+    __PERSONAL_COUNTS__: JSON.stringify(await personalCounts()),
     __GUESTBOOK_REPLIES__: JSON.stringify(latestReplies()),
   },
-});
+}));
