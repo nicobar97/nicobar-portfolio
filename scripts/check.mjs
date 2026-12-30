@@ -13,7 +13,7 @@ try {
         days: Array.from({ length: 365 }, (_, i) => {
           const count = ((i * 17) % 23) % 7;
           return {
-            date: new Date(Date.UTC(2026, 0, i + 1)).toISOString().slice(0, 10),
+            date: new Date(Date.now() - (364 - i) * 86400000).toISOString().slice(0, 10),
             Personal: count,
             Professional: count,
             Combined: count * 2,
@@ -552,14 +552,14 @@ try {
   await grid.press("End");
   assert.equal(
     await tip.locator("time").getAttribute("datetime"),
-    "2026-12-31",
+    new Date().toISOString().slice(0, 10),
   );
   const bounds = await tip.boundingBox();
   assert(bounds.x >= 0 && bounds.x + bounds.width <= 320);
   await grid.press("ArrowLeft");
   assert.equal(
     await tip.locator("time").getAttribute("datetime"),
-    "2026-12-24",
+    new Date(Date.now() - 7 * 86400000).toISOString().slice(0, 10),
   );
   await grid.press("Escape");
   assert.equal(await tip.count(), 0);

@@ -136,6 +136,60 @@ async function publicLanguages(signal: AbortSignal) {
     if (batch.length < 100) return languages;
   }
 }
+// GitHub's "Show more activity" fragments report only publicly classified work.
+export function monthlyCounts(html: string) {
+  if (!html.includes("contribution-activity-listing"))
+    throw Error("Missing GitHub timeline");
+  const counts = [0, 0, 0, 0];
+  const patterns = [
+    /^Reviewed ([\d,]+) pull requests?\b/i,
+    /^Opened ([\d,]+) issues?\b/i,
+    /^Opened ([\d,]+) pull requests?\b/i,
+    /^Created ([\d,]+) commits? in\b/i,
+  ];
+  for (const [, body] of html.matchAll(/<summary\b[^>]*>([\s\S]*?)<\/summary>/gi)) {
+    const text = body.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
+    patterns.forEach((pattern, i) => {
+      const match = pattern.exec(text);
+      if (match) counts[i] += Number(match[1].replaceAll(",", ""));
+    });
+  }
+  return counts;
+}
+
+async function publicBreakdown(days: Snapshot["days"], signal: AbortSignal) {
+  const ranges = new Map<string, { from: string; to: string }>();
+  for (const { date, Personal } of days) {
+    if (!Personal) continue;
+    const month = date.slice(0, 7);
+    const from = month + "-01" < days[0].date ? days[0].date : month + "-01";
+    ranges.set(month, { from, to: date });
+  }
+  const totals = [0, 0, 0, 0];
+  const queue = [...ranges.values()];
+  async function worker() {
+    for (let range = queue.pop(); range; range = queue.pop()) {
+      const params = new URLSearchParams({
+        tab: "overview", ...range, include_header: "no",
+      });
+      const response = await fetch("https://github.com/nicobar97?" + params, {
+        signal,
+        headers: {
+          "X-Requested-With": "XMLHttpRequest",
+          "Accept-Language": "en-US",
+          "User-Agent": "nicobar-portfolio",
+        },
+      });
+      if (!response.ok) throw Error("GitHub timeline unavailable");
+      monthlyCounts(await response.text()).forEach((value, i) => {
+        totals[i] += value;
+      });
+    }
+  }
+  await Promise.all(Array.from({ length: 3 }, worker));
+  return totals.some(Boolean) ? totals : null;
+}
+
 export async function activity(token?: string): Promise<Snapshot> {
   const signal = AbortSignal.timeout(7500);
   // Keep the published calendar identical regardless of the build user's permissions.
@@ -146,13 +200,13 @@ export async function activity(token?: string): Promise<Snapshot> {
   ]);
   const days = merge(publicCalendar(a), publicCalendar(b));
   const work = percentages(b);
-  if (!result || !token)
-    return {
-      days,
-      work,
-      languages: await publicLanguages(signal).catch(() => []),
-      personal: null,
-    };
+  if (!result || !token) {
+    const [languages, personal] = await Promise.all([
+      publicLanguages(signal).catch(() => []),
+      publicBreakdown(days, signal).catch(() => null),
+    ]);
+    return { days, work, languages, personal };
+  }
   const { personal } = result;
   const c = personal.contributionsCollection;
   const languages: string[] = [];
@@ -184,7 +238,7 @@ export async function respond(request: Request, token?: string) {
     return Response.json(await activity(token), {
       headers: {
         "Cache-Control":
-          "public, max-age=0, s-maxage=21600, stale-while-revalidate=3600, stale-if-error=604800",
+          "public, max-age=0, s-maxage=3600, stale-while-revalidate=300, stale-if-error=604800",
       },
     });
   } catch {

@@ -42,7 +42,7 @@ export default function Activity() {
               total.toLocaleString(language),
             )}
           </p>
-          <ContributionGrid days={days} mode={mode} />
+          <ContributionGrid key={days.at(-1)?.date} days={days} mode={mode} />
         </>
       )}
       {data === null && (

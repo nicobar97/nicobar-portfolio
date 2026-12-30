@@ -14,16 +14,31 @@ export function useActivity() {
   );
   useEffect(() => {
     const controller = new AbortController();
-    loadActivity(
-      AbortSignal.any([controller.signal, AbortSignal.timeout(9000)]),
-    )
-      .then((value) => {
+    const hour = 60 * 60 * 1000;
+    let lastAttempt = 0;
+    async function refresh() {
+      if (lastAttempt && Date.now() - lastAttempt < hour) return;
+      lastAttempt = Date.now();
+      try {
+        const value = await loadActivity(
+          AbortSignal.any([controller.signal, AbortSignal.timeout(9000)]),
+        );
         if (!controller.signal.aborted) setData(value);
-      })
-      .catch(() => {
-        if (!controller.signal.aborted) setData(null);
-      });
-    return () => controller.abort();
+      } catch {
+        if (!controller.signal.aborted) setData((previous) => previous ?? null);
+      }
+    }
+    function checkVisible() {
+      if (!document.hidden) void refresh();
+    }
+    void refresh();
+    const interval = window.setInterval(checkVisible, 60_000);
+    document.addEventListener("visibilitychange", checkVisible);
+    return () => {
+      controller.abort();
+      window.clearInterval(interval);
+      document.removeEventListener("visibilitychange", checkVisible);
+    };
   }, []);
   return { data, days, mode, setMode, stats, split };
 }
