@@ -1,13 +1,13 @@
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
-import "./index.css";
-import App from "./App.tsx";
+import "./styles/index.css";
+import App from "./desktop/App";
+import "./styles/landscape.css";
+import "./styles/window-controls.css";
+import "./styles/mobile-desktop.css";
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
     <App />
   </StrictMode>,
 );
-import "./landscape.css";
-import "./window-controls.css";
-import "./mobile-desktop.css";

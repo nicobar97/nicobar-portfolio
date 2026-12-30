@@ -1,0 +1,73 @@
+@media (max-width: 700px) {
+  header {
+    padding: 0 14px;
+  }
+  .window {
+    --title-height: 36px;
+  }
+  .window:not(.active) {
+    display: none;
+  }
+  .window {
+    left: 50% !important;
+    top: 50% !important;
+    transform: translate(-50%, -50%) !important;
+  }
+  .intro {
+    padding: 35px 14px;
+  }
+  .intro p {
+    font-size: 16px;
+  }
+  nav {
+    padding: 4px;
+  }
+  nav button {
+    height: 60px;
+    font-size: clamp(9px, 2.4vw, 11px);
+  }
+  nav svg {
+    width: 23px;
+    height: 23px;
+  }
+  .running:after {
+    bottom: 3px;
+    width: 3px;
+    height: 3px;
+  }
+  .controls {
+    left: 12px;
+    gap: 9px;
+  }
+  .controls button {
+    height: 17px;
+    width: 17px;
+  }
+  .controls svg {
+    opacity: 1;
+  }
+  .content {
+    max-height: calc(100dvh - 225px);
+  }
+  .terminal .shortcuts {
+    padding: 10px;
+    gap: 6px;
+  }
+  :where(.content) .terminal button {
+    padding: 6px;
+    font-size: 12px;
+  }
+  .log {
+    padding: 16px;
+    font-size: 13px;
+  }
+  form {
+    margin: 0 10px;
+  }
+  .grid {
+    gap: 1px;
+  }
+  b {
+    border-radius: 1px;
+  }
+}

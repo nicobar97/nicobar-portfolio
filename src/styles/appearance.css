@@ -1,0 +1,15 @@
+@media (prefers-reduced-motion: no-preference) {
+  .settings .pref-appearance button svg {
+    transition: transform 0.24s;
+  }
+  .settings .pref-appearance button[aria-pressed="true"] svg {
+    transform: scale(1.12);
+  }
+  .spot,
+  .window {
+    transition:
+      background-color 0.28s,
+      color 0.22s,
+      box-shadow 0.3s;
+  }
+}

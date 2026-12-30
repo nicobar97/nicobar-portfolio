@@ -1,0 +1,78 @@
+.contacts {
+  padding: 26px;
+  container-type: inline-size;
+}
+.channels {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 18px;
+}
+.channels a {
+  padding: 16px;
+  gap: 14px;
+  border: 1px solid #ffffff36;
+  background: #8882;
+  border-radius: 18px;
+  box-shadow: 0 3px 12px #231a4808;
+}
+.channels a:hover {
+  background: #ffffff23;
+  text-decoration: none;
+  transform: translateY(-2px);
+}
+.channels a:last-child {
+  grid-column: 1/-1;
+}
+.channels p {
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 500;
+  margin-top: 3px;
+}
+.channels a > svg {
+  margin-left: auto;
+  color: var(--muted);
+  flex-shrink: 0;
+}
+.badge {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  background: #282736;
+  color: white;
+}
+.LinkedIn {
+  background: #0968c6;
+}
+.X {
+  background: #121216;
+}
+.Instagram {
+  background: radial-gradient(
+    circle at 15% 110%,
+    #ffca50,
+    #ff4056 40%,
+    #c82ea3 69%,
+    #6844e9
+  );
+}
+.Email {
+  background: linear-gradient(140deg, #53adff, #5652e8);
+}
+@container (max-width:530px) {
+  .channels {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+  .channels a {
+    padding: 12px;
+    gap: 10px;
+  }
+  .channels p {
+    font-size: 13px;
+  }
+}

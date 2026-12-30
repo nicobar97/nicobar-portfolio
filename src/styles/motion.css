@@ -1,0 +1,149 @@
+@media (prefers-reduced-motion: reduce) {
+  code {
+    animation: none;
+  }
+  nav span {
+    transition: none;
+  }
+}
+.controls button {
+  box-shadow:
+    inset 0 1px 2px #fff9,
+    inset 0 -1px 2px #0002;
+}
+.window {
+  background-image: linear-gradient(135deg, #fff1, transparent 45%, #ffffff09);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .window {
+    animation: launch 0.38s cubic-bezier(0.18, 0.84, 0.27, 1.12);
+    transition: box-shadow 0.3s;
+  }
+  header {
+    animation: slide 0.5s ease-out;
+  }
+  nav {
+    animation: rise 0.52s cubic-bezier(0.2, 0.82, 0.22, 1.15);
+  }
+  nav span {
+    transition:
+      transform 0.32s cubic-bezier(0.2, 0.8, 0.25, 1.5),
+      filter 0.3s;
+  }
+  nav button[aria-pressed="true"] svg {
+    animation: pop 0.46s ease-out;
+  }
+  nav button:active span {
+    transform: scale(0.9);
+  }
+  .running:after {
+    animation: pop 0.3s;
+  }
+  .intro p,
+  .social,
+  .entry,
+  .game,
+  .grid,
+  .shortcuts button {
+    animation: rise 0.4s ease-out backwards;
+  }
+  .intro p,
+  .shortcuts button:nth-child(2) {
+    animation-delay: 0.06s;
+  }
+  .social,
+  .shortcuts button:nth-child(3) {
+    animation-delay: 0.12s;
+  }
+  .shortcuts button:nth-child(n + 4) {
+    animation-delay: 0.18s;
+  }
+  .grid b,
+  .tiles button {
+    transition:
+      opacity 0.32s,
+      background 0.22s,
+      box-shadow 0.22s;
+  }
+  .controls svg,
+  .controls button,
+  .content a,
+  .content button,
+  .desktop,
+  .brand {
+    transition:
+      opacity 0.2s,
+      transform 0.24s,
+      background-color 0.2s;
+  }
+  .content button:active {
+    transform: scale(0.93);
+  }
+  .lens {
+    transition:
+      color 0.25s,
+      translate 0.46s cubic-bezier(0.22, 0.85, 0.25, 1.08),
+      opacity 0.22s,
+      scale 0.25s;
+  }
+  nav:has(button:active) .lens {
+    scale: 1.07 0.92;
+  }
+  @media (hover: hover) {
+    nav button:is(:hover, :focus-visible) span {
+      transform: translateY(-2px) scale(1.1);
+    }
+    .controls button:hover,
+    .desktop:hover {
+      transform: scale(1.14);
+    }
+    .social a:hover,
+    .shortcuts button:hover,
+    .brand:hover {
+      transform: translateY(-2px);
+      background-color: #ffffff18;
+    }
+  }
+}
+@keyframes launch {
+  from {
+    opacity: 0;
+    scale: 0.84;
+    translate: 0 40px;
+  }
+  to {
+    opacity: 1;
+    scale: 1;
+    translate: 0 0;
+  }
+}
+@keyframes rise {
+  from {
+    opacity: 0;
+    translate: 0 10px;
+  }
+}
+@keyframes slide {
+  from {
+    opacity: 0;
+    translate: 0 -12px;
+  }
+}
+@keyframes pop {
+  0% {
+    scale: 0.75;
+  }
+  55% {
+    scale: 1.09;
+  }
+  100% {
+    scale: 1;
+  }
+}
+
+nav svg {
+  filter: drop-shadow(
+    0 1px 5px color-mix(in srgb, currentColor 26%, transparent)
+  );
+  fill: color-mix(in srgb, currentColor 12%, transparent);
+}

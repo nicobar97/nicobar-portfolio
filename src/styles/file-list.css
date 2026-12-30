@@ -1,0 +1,65 @@
+.filePath,
+.fileRow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.filePath {
+  border-bottom: 1px solid #8883;
+  padding-bottom: 14px;
+}
+.filePath button,
+.fileRow button,
+.fileRow a > svg {
+  color: var(--accent);
+}
+.fileList {
+  margin-top: 8px;
+}
+.fileRow {
+  padding: 10px 0;
+  border-bottom: 1px solid #8882;
+}
+.fileRow a {
+  flex: 1;
+  gap: 10px;
+  padding: 8px 0;
+  font-weight: 750;
+}
+.fileRow small {
+  display: block;
+  color: var(--muted);
+  font-weight: 500;
+  margin-top: 3px;
+}
+.fileRow svg {
+  flex-shrink: 0;
+}
+.fileRow button {
+  font:
+    500 12px "IBM Plex Mono",
+    monospace;
+  padding: 8px 10px;
+  background: #8882;
+  border-radius: 10px;
+}
+.fileRow button:hover {
+  background: #8883;
+}
+@container (max-width:390px) {
+  .fileRow {
+    gap: 4px;
+  }
+  .fileRow a {
+    font-size: 13px;
+    gap: 6px;
+  }
+  .fileRow a > svg:last-child,
+  .fileRow button svg {
+    display: none;
+  }
+  .fileRow button {
+    padding: 8px;
+    font-size: 11px;
+  }
+}

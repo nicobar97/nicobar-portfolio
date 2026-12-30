@@ -1,0 +1,30 @@
+@media (min-width: 481px) {
+  .clockButton svg {display: none;}
+}
+.timePreview {
+  width: min(292px, calc(100vw - 16px));
+  padding: 16px;
+  border-radius: 18px;
+  font-variant-numeric: tabular-nums;
+}
+.timePreview .row {justify-content: space-between;}
+.timePreview strong {font-size: 17px;}
+.timePreview input {
+  display: block;
+  width: 100%;
+  margin: 8px 0 0;
+  height: 30px;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+.timePreview input:focus-visible {outline: 2px solid var(--accent);outline-offset: 2px;}
+.timePreview .row[aria-hidden] {font-size: 11px;color: var(--muted);}
+.timePreview button {margin-top: 14px; color: var(--accent); font-weight: 750;}
+.timePreview :is(label, strong) {
+  color: var(--ink);
+  font-weight: 750;
+}
+header:has(#time-preview:popover-open) + main {
+  visibility: hidden;
+  pointer-events: none;
+}

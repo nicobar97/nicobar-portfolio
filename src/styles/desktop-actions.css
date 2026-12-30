@@ -1,0 +1,24 @@
+.desktop[aria-pressed="true"] {
+  color: #a7ffeb;
+  filter: drop-shadow(0 0 5px #7fffd688);
+}
+.desktop:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+.guestReply {
+  border-left: 2px solid var(--accent);
+  margin: 12px 0;
+  padding-left: 12px;
+  font-size: 14px;
+  line-height: 1.55;
+}
+.guestReply bdi {
+  color: var(--accent);
+  font-weight: 750;
+}
+.technology small {
+  white-space: nowrap;
+  overflow-wrap: normal;
+  width: max-content;
+}

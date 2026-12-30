@@ -1,0 +1,93 @@
+.career {
+  padding: 24px;
+  line-height: 1.55;
+}
+.career p {
+  font-size: 15px;
+  color: var(--muted);
+  margin: 6px 0 18px;
+  font-weight: 500;
+}
+.career details {
+  border-top: 1px solid #8884;
+}
+.career summary {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  cursor: pointer;
+  padding: 15px 0;
+}
+.career summary::-webkit-details-marker {
+  display: none;
+}
+.career summary svg {
+  color: var(--accent);
+  flex: none;
+}
+.career summary svg:last-child {
+  margin-left: auto;
+  width: 17px;
+}
+.career summary small {
+  display: block;
+  color: var(--muted);
+}
+.career summary h3,
+.highlights h4 {
+  margin: 0;
+}
+.highlights {
+  padding-left: 22px;
+  border-left: 2px solid var(--accent);
+  margin-left: 11px;
+}
+.career details[open] summary svg:last-child {
+  transform: rotate(180deg);
+}
+@media (max-width: 500px) {
+  nav button {
+    font-size: clamp(8px, 2.2vw, 10px);
+  }
+  nav button[data-app-id="experiences"] {
+    letter-spacing: -0.4px;
+  }
+  .career {
+    padding: 16px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .career summary svg {
+    transition: transform 0.28s;
+  }
+  .career summary:hover svg:first-child {
+    transform: translateY(-2px);
+  }
+  .career details::details-content {
+    interpolate-size: allow-keywords;
+    block-size: 0;
+    opacity: 0;
+    overflow: hidden;
+    transition:
+      block-size 0.32s ease,
+      opacity 0.25s,
+      content-visibility 0.32s allow-discrete;
+  }
+  .career details[open]::details-content {
+    block-size: auto;
+    opacity: 1;
+  }
+  .career details,
+  .languageKey span,
+  .highlights > div {
+    animation: rise 0.24s ease-out backwards;
+  }
+  .career details:nth-of-type(2),
+  .highlights > div:nth-child(2) {
+    animation-delay: 0.06s;
+  }
+  .career details:nth-of-type(3),
+  .highlights > div:nth-child(3) {
+    animation-delay: 0.12s;
+  }
+}

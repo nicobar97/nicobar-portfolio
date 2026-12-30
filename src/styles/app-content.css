@@ -1,0 +1,143 @@
+#activity {
+  padding: 26px;
+}
+:where(.content) .terminal button {
+  border-radius: 10px;
+  padding: 8px 12px;
+  background: #8882;
+}
+.row {
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.window.terminal > .content {
+  color: white;
+  background: #181529dc;
+  font: var(--mono);
+}
+.terminal .shortcuts {
+  flex-wrap: wrap;
+}
+:where(.content) .terminal button:hover {
+  background: #fff3;
+}
+.terminal form button {
+  background: #d7caff;
+}
+.terminal form button:hover {
+  background: white;
+}
+.terminal .tiles button[aria-pressed="true"] {
+  background: #98ffde;
+}
+.log {
+  height: 175px;
+  overflow: auto;
+  padding: 24px 30px 8px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  scrollbar-width: thin;
+}
+.log p,
+.entry {
+  color: #e0dcef;
+  margin: 6px 0 14px;
+}
+.entry > div:first-child {
+  color: white;
+}
+strong,
+.log a,
+label {
+  color: #9df2d8;
+  font-weight: 500;
+}
+.log a:hover {
+  text-decoration: underline;
+}
+.links,
+footer {
+  flex-wrap: wrap;
+}
+form {
+  margin: 0 22px;
+  padding: 8px 10px 8px 15px;
+  gap: 12px;
+  background: #100c233d;
+  border: 1px solid #ffffff24;
+  border-radius: 14px;
+}
+form:focus-within {
+  border-color: #b9a2ff;
+}
+input {
+  background: none;
+  color: white;
+  border: 0;
+  outline: none;
+  font: inherit;
+  font-size: 16px;
+  flex: 1;
+  min-width: 0;
+  caret-color: #9df2d8;
+}
+input::placeholder {
+  color: #c4bfd4;
+}
+form button,
+form button:hover {
+  background: #d7caff;
+  color: #231b38;
+  padding: 8px;
+}
+.shortcuts {
+  padding: 17px 24px 24px;
+  gap: 9px;
+  flex-wrap: wrap;
+}
+.shortcuts button {
+  font-size: 13px;
+  padding: 5px 12px;
+  border-radius: 20px;
+}
+.game {
+  text-align: center;
+  padding: 18px;
+  font-size: 14px;
+}
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(3, 44px);
+  gap: 6px;
+  justify-content: center;
+  margin: 15px;
+}
+.tiles button {
+  height: 44px;
+}
+.tiles button[aria-pressed="true"] {
+  background: #98ffde;
+  box-shadow: 0 0 16px #75ffde44;
+}
+h2 {
+  font-size: 26px;
+  letter-spacing: -0.05em;
+}
+#activity p,
+.profiles {
+  font-size: 14px;
+  color: var(--muted);
+  margin-top: 12px;
+}
+.grid {
+  display: grid;
+  grid-template-rows: repeat(7, auto);
+  grid-auto-flow: column;
+  gap: 3px;
+  margin: 20px auto;
+}
+b {
+  background: var(--accent);
+  aspect-ratio: 1;
+  border-radius: 3px;
+}

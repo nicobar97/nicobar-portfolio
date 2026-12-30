@@ -1,0 +1,40 @@
+:root[data-accent="Ocean"] {
+  --accent: light-dark(#00618a, #84ddff);
+}
+:root[data-accent="Rose"] {
+  --accent: light-dark(#98245a, #ffa0c9);
+}
+:root[data-term="Amber"] {
+  --console: #211704f7;
+  --phosphor: #ffcf74;
+}
+:root[data-term="Matrix"] {
+  --console: #04170ff7;
+  --phosphor: #72ffa6;
+}
+.window.terminal > .content {
+  background: var(--console, #181529dc);
+}
+.terminal :is(strong, label, a) {
+  color: var(--phosphor, #9df2d8);
+}
+.terminal :is(.entry, .log p) {
+  color: var(--phosphor, #e0dcef);
+}
+.terminal form button {
+  background: var(--phosphor, #d7caff);
+}
+@media (max-width: 480px) {
+  header time {
+    display: none;
+  }
+}
+.guestLink {
+  margin: 20px 0 5px;
+  color: var(--accent);
+  font-weight: 750;
+}
+.guestNote {
+  font-size: 13px;
+  color: var(--muted);
+}

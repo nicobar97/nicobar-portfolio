@@ -1,0 +1,6 @@
+.contacts [download] {
+  display: flex;
+  width: fit-content;
+  gap: 6px;
+  align-items: center;
+}

@@ -1,0 +1,52 @@
+.searchButton {
+  margin-left: auto;
+}
+.desktop {
+  margin-left: 0;
+}
+.spot {
+  border: 1px solid #fff4;
+  border-radius: 22px;
+  color: var(--ink);
+  background: color-mix(in srgb, var(--base) 82%, transparent);
+  backdrop-filter: blur(30px);
+  box-shadow: 0 24px 70px #08052055;
+  padding: 0;
+  width: min(510px, 94vw);
+  margin: 14dvh auto auto;
+}
+.spot::backdrop {
+  background: #12102240;
+}
+.spot input {
+  width: 100%;
+  padding: 20px;
+  caret-color: var(--accent);
+  color: var(--ink);
+  border-bottom: 1px solid #8883;
+}
+.spot input::placeholder {
+  color: var(--muted);
+}
+#hits {
+  padding: 10px;
+  overflow: auto;
+  max-height: 52dvh;
+}
+#hits button {
+  display: flex;
+  width: 100%;
+  padding: 12px;
+  gap: 12px;
+  border-radius: 12px;
+}
+#hits button:hover {
+  background: #8882;
+}
+#hits [aria-selected="true"] {
+  background: color-mix(in srgb, var(--accent) 18%, transparent);
+}
+#hits small {
+  margin-left: auto;
+  color: var(--muted);
+}

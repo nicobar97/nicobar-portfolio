@@ -1,0 +1,121 @@
+/* Keep both launch windows in the layout until the visitor moves them. */
+main {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 600px));
+  align-items: center;
+  justify-content: center;
+  gap: 22px;
+  padding-inline: 2vw;
+}
+.window:is(.activity, .about):not(.positioned, .full) {
+  position: relative;
+  grid-row: 1;
+  left: auto;
+  top: auto;
+  transform: none;
+  width: 100%;
+}
+.window.about:not(.positioned, .full) {
+  grid-column: 1;
+}
+.window.activity:not(.positioned, .full) {
+  grid-column: 2;
+}
+.window.activity:not(.positioned, .full) .content {
+  min-height: min(250px, 30dvh);
+}
+main:not(:has(.about:not([hidden]) ~ .activity:not([hidden])))
+  .window:is(.activity, .about):not(.positioned, .full) {
+  grid-column: 1/-1;
+  max-width: 620px;
+  justify-self: center;
+  @media (min-width: 901px) {
+    width: min(600px, calc(50% - 11px));
+  }
+  @media (max-width: 900px) {
+    grid-row: 1/-1;
+    align-self: center;
+  }
+}
+@media (min-width: 901px) {
+  .window.about:not(.positioned, .full) .intro {
+    padding: 38px 20px;
+  }
+}
+@media (max-width: 900px) {
+  main {
+    grid-template-columns: minmax(0, 620px);
+    grid-template-rows: minmax(0, 1.08fr) minmax(0, 1fr);
+    gap: 12px;
+    padding: 0;
+  }
+  .window:is(.about, .activity):not(.full, .positioned) {
+    grid-column: 1;
+    align-self: end;
+    max-height: 100%;
+    left: auto !important;
+    top: auto !important;
+    transform: none !important;
+  }
+  .window.activity:not(.full, .positioned) {
+    grid-row: 2;
+    align-self: start;
+  }
+  .window:is(.about, .activity):not(.full, .positioned) .content {
+    max-height: calc((100dvh - 200px) * 0.49 - var(--title-height));
+    min-height: 0;
+  }
+  .window.about:not(.full, .positioned) .intro {
+    padding: clamp(8px, calc(10dvh - 56px), 26px) 12px;
+  }
+  .intro h1 {
+    margin: 4px 0 8px;
+  }
+  .intro .social {
+    gap: 6px 9px;
+    margin-top: 10px;
+    font-size: 12px;
+  }
+  #activity {
+    padding: 14px;
+  }
+  #activity .row {
+    gap: 4px;
+  }
+  #activity h2 {
+    font-size: 20px;
+  }
+  #activity p,
+  .profiles {
+    margin-top: 6px;
+  }
+  .grid {
+    margin: 10px auto;
+  }
+}
+@media (max-width: 700px) {
+  main:has(.active:is(.about, .activity):not(.full))
+    .window:is(.about, .activity):not([hidden], .full) {
+    display: block;
+  }
+  main:not(:has(.about:not([hidden]) ~ .activity:not([hidden])))
+    .window.active:is(.about, .activity):not(.full) {
+    grid-row: 1/-1;
+    align-self: center;
+  }
+}
+
+@media (max-width: 360px) {
+  .intro .social {
+    gap: 5px;
+    font-size: 11px;
+  }
+  .intro p {
+    font-size: 14px;
+  }
+}
+@media (min-width: 701px) and (max-width: 900px) {
+  .window:is(.about, .activity):not(.full, .positioned) {
+    max-height: none;
+  }
+}

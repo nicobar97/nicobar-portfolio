@@ -1,0 +1,77 @@
+.intro {
+  text-align: center;
+  padding: 56px 18px;
+}
+.intro {
+  container-type: inline-size;
+}
+.intro h1 {
+  margin: 0 auto 16px;
+  font:
+    500 clamp(18px, 8.25cqi, 50px) / 1.2 "IBM Plex Mono",
+    monospace;
+  letter-spacing: -0.05em;
+}
+.intro code {
+  font: inherit;
+  letter-spacing: inherit;
+}
+.intro code span {
+  display: block;
+  width: max-content;
+  white-space: pre;
+  margin-inline: auto;
+  position: relative;
+}
+.hello {
+  font-size: clamp(14px, 4cqi, 21px);
+  letter-spacing: 0;
+  color: var(--accent);
+  margin-bottom: 8px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .hello {
+    animation: reveal-code 0.44s 0.2s steps(9) both;
+  }
+  .nameLine {
+    animation: reveal-code 1.15s 0.72s steps(21) both;
+  }
+  .nameLine:after {
+    content: "";
+    position: absolute;
+    inset: 10% auto 10% 100%;
+    width: 2px;
+    background: var(--accent);
+    animation: caret 0.95s 1.88s step-end 4 both;
+  }
+}
+@keyframes reveal-code {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0 -5px 0 0);
+  }
+}
+@keyframes caret {
+  0%,
+  100% {
+    opacity: 0;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+.intro p {
+  max-width: 430px;
+  margin: auto;
+  font-size: 18px;
+  color: var(--muted);
+}
+.social {
+  justify-content: center;
+  margin-top: 32px;
+  gap: 18px;
+  flex-wrap: wrap;
+  font-size: 13px;
+}

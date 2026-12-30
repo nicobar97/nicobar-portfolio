@@ -1,0 +1,96 @@
+header {
+  height: 42px;
+  padding: 0 24px;
+  color: white;
+  background: #14142f29;
+  backdrop-filter: blur(16px);
+  font-size: 13px;
+}
+.brand {
+  font-size: 17px;
+  font-weight: 800;
+  letter-spacing: -0.7px;
+}
+.desktop {
+  margin-left: auto;
+}
+main {
+  flex: 1;
+  min-height: 0;
+  position: relative;
+  margin: 10px;
+}
+.window {
+  --title-height: 32px;
+  --width: min(650px, 100%);
+  width: var(--width);
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  border-radius: 22px;
+  border: 0;
+  box-shadow: 0 20px 70px #100d432b;
+  overflow: hidden;
+  background: var(--glass);
+  backdrop-filter: blur(24px) saturate(155%);
+}
+.window.active {
+  box-shadow:
+    0 30px 90px -16px #0f092859,
+    inset 0 1px #fff3;
+}
+.window.full {
+  width: 100%;
+  height: 100%;
+}
+.title {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: var(--title-height);
+  font:
+    600 12px "Manrope Variable",
+    sans-serif;
+  cursor: grab;
+  user-select: none;
+  touch-action: none;
+  border-bottom: 1px solid #ffffff12;
+  background: transparent;
+}
+.controls {
+  position: absolute;
+  left: 17px;
+  gap: 8px;
+}
+.controls button {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #ff655c;
+  color: #482433;
+  justify-content: center;
+}
+.controls button:nth-child(2) {
+  background: #ffbd44;
+}
+.controls button:last-child {
+  background: #2bce69;
+}
+.controls svg {
+  width: 10px;
+  opacity: 0;
+}
+.controls:hover svg,
+.controls button:focus-visible svg {
+  opacity: 1;
+}
+.content {
+  overflow: auto;
+  max-height: calc(100dvh - 240px);
+  overflow-wrap: anywhere;
+}
+.full .content {
+  height: calc(100% - var(--title-height));
+  max-height: none;
+}
