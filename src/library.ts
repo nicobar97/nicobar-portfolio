@@ -1,24 +1,6 @@
-import {
-  about,
-  education,
-  technologies,
-  socials,
-  projects,
-  guestbook,
-  projectNotes,
-} from "./profile";
+import { about, socials, projects, projectNotes } from "./profile";
 
-export const folders = [
-  "Projects",
-  "Documents",
-  "Personal",
-  "Developer",
-] as const;
-export const bookmarks = [
-  ...projects.map((p) => [p.name, p.url]),
-  ["GitHub", socials.GitHub],
-  ["Guestbook", guestbook],
-];
+export const folders = ["Projects", "Personal", "Developer"] as const;
 export const card = [
   "BEGIN:VCARD",
   "VERSION:3.0",
@@ -29,46 +11,41 @@ export const card = [
   "END:VCARD",
   "",
 ].join("\r\n");
+export const stories = new Map([
+  ["Personal/Japanese.md", projectNotes.kotoba],
+  ["Personal/One Piece.md", projectNotes.atlas],
+]);
 export const documents = new Map<string, string>([
   [
     "README.md",
     [
       "Nicolò Bartelucci",
       about,
-      "Open Projects to explore my work. Documents holds my contact card and qualifications. Personal and Developer are short notes about what interests me and how I build software.",
+      "Open Projects to explore my work. Personal shows how two of them started. Open Developer for browser tools and a tour of the desktop.",
       "Press ⌘ K or Ctrl K to search. Try ls -a in Terminal to discover hidden files.",
     ].join("\n\n"),
   ],
   [".secrets", "Puzzle locked. In Terminal, run cat ~/.clue to find the code."],
-  ["Documents/Education.md", education],
-  ["Documents/Skills.md", technologies.join(" · ")],
-  ["Documents/Contact.vcf", card],
+  ...Array.from(stories, ([path, p]): [string, string] => [
+    path,
+    p.origin + "\n" + p.url,
+  ]),
   [
-    "Personal/Interests.md",
-    "One Piece, Japanese and trading cards have all found their way into my projects. I also enjoy travelling, trying new food and going to the gym.",
+    "Developer/Inspector.app",
+    "Explore the desktop architecture. Run open ~/Developer/Inspector.app",
   ],
   [
-    "Personal/Bucket List.md",
-    "Ideas to explore\n\n• Read a chapter of One Piece in Japanese.\n• Turn a Japanese lesson into a conversation on a trip.\n• Make a digital showcase for a favorite set of cards.",
+    "Developer/Toolbox.app",
+    "JSON, Base64, SHA-256 and UUID tools. Run open ~/Developer/Toolbox.app",
   ],
   [
-    "Personal/Japanese Journey.md",
-    projectNotes.kotoba.origin +
-      "\n\nKotoba pairs Italian explanations with Japanese practice. Short review sessions help me return to what I learned between lessons.",
-  ],
-  [
-    "Developer/Uses.md",
-    "Web · React, TypeScript and Vite for this desktop and Kotoba.\n\nNative · Swift and SwiftUI for Redline on macOS.\n\nGraphics · Three.js for the Straw Hat Atlas globe.\n\nTesting · Playwright for browser interactions on desktop and mobile.",
-  ],
-  [
-    "Developer/Philosophy.md",
-    "Keep the original intact. In Redline, local changes sit on top of the API contract so an update doesn’t wipe out edits.\n\nUse one source of truth. This document and its Terminal counterpart come from the same file.\n\nKeep simple things local. Kotoba remembers progress without asking for an account.",
-  ],
-  [
-    "Developer/Bookmarks.html",
-    bookmarks
-      .map(([name, url]) => '<a href="' + url + '">' + name + "</a>")
-      .join("\n"),
+    "Developer/bugs.log",
+    [
+      "Fictional incident log",
+      "09:02  WARN   sudo accepted espresso as a password.\n09:03  FIX    Added a second factor. A croissant.",
+      "11:47  ERROR  Spotlight found itself.\n11:48  FIX    Stopped searching for meaning.",
+      "17:59  INFO   Closed the last window.\n18:00  WARN   Still at work.",
+    ].join("\n\n"),
   ],
   ...projects.map((p): [string, string] => [
     "Projects/" + p.name + ".url",

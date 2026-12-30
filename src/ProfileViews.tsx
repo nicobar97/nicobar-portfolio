@@ -1,3 +1,5 @@
+import { card } from "./library";
+import { Download } from "lucide-react";
 import { FaJava, FaPython } from "react-icons/fa6";
 import { SiTypescript, SiSwift } from "react-icons/si";
 
@@ -72,6 +74,14 @@ export function Contact() {
           </a>
         ))}
       </div>
+      <a
+        className="guestLink"
+        download="Contact.vcf"
+        href={"data:text/vcard;charset=utf-8," + encodeURIComponent(card)}
+      >
+        <Download size={17} />
+        Save contact
+      </a>
       <a
         className="guestLink"
         href={guestbook}

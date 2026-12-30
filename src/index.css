@@ -2061,3 +2061,93 @@ main:not(:has(.about:not([hidden]) ~ .activity:not([hidden])))
     opacity: 0;
   }
 }
+.devPanel,
+.devActions {
+  display: flex;
+  gap: 10px;
+}
+.devPanel {
+  flex-direction: column;
+  margin-top: 16px;
+}
+.devActions {
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.devActions button {
+  background: #8882;
+  font-size: 13px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.devActions button[aria-pressed="true"] {
+  background: var(--accent);
+  color: var(--base);
+}
+.devActions small {
+  margin-left: auto;
+}
+.devPanel textarea,
+.devPanel section,
+.devPanel output:not(:empty),
+.bugLog {
+  background: #8882;
+  border-radius: 14px;
+  padding: 14px;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+.devPanel textarea,
+.devPanel output,
+.bugLog {
+  font:
+    13px/1.65 "IBM Plex Mono",
+    monospace;
+  color: inherit;
+}
+.devPanel textarea {
+  resize: vertical;
+  min-height: 90px;
+  border: 1px solid #8885;
+}
+.devPanel code {
+  display: block;
+  color: var(--accent);
+  margin-top: 10px;
+}
+.bugLog {
+  margin-top: 16px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .devPanel section,
+  .devPanel output:not(:empty),
+  .bugLog {
+    animation: slide 0.24s ease-out;
+  }
+  .devActions button {
+    transition:
+      background 0.2s,
+      transform 0.2s;
+  }
+  .devActions button:hover {
+    transform: translateY(-2px);
+  }
+}
+.documentPage .storyLink {
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+}
+.storyLink img {
+  width: 100%;
+  border-radius: 12px;
+  margin-bottom: 8px;
+}
+.contacts [download] {
+  display: flex;
+  width: fit-content;
+  gap: 6px;
+  align-items: center;
+}

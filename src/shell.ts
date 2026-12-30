@@ -173,6 +173,7 @@ export function complete(line: string, cwd: string) {
     : line;
 }
 export type Result = {
+  developerApp?: string;
   text?: string;
   link?: string;
   cwd?: string;
@@ -307,6 +308,11 @@ export function execute(raw: string, cwd: string, history: string[]): Result {
       const file = files.get(path);
       if (!file) return text(missing(path));
       if (path === home + "/contact.txt") return { view: "contact" };
+      if (path.endsWith(".app"))
+        return {
+          developerApp: path.slice(home.length + 1),
+          text: "Opening " + name(path),
+        };
       if (path.endsWith(".url")) return { link: file, text: name(path) };
       if (path.startsWith(home + "/projects/")) {
         const [title, , link] = file.split("\n");

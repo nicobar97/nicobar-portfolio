@@ -1,3 +1,4 @@
+import { flushSync } from "react-dom";
 import { useRef, useState, useEffect } from "react";
 import { ArrowUp, Trash2 } from "lucide-react";
 import { projects, socials, guestbook } from "./profile";
@@ -98,6 +99,12 @@ export default function Terminal({
         ? []
         : [...entries.slice(-39), { cmd, dir: cwd, result }],
     );
+    if (result.developerApp) {
+      flushSync(() => open("files"));
+      window.dispatchEvent(
+        new CustomEvent("developer:open", { detail: result.developerApp }),
+      );
+    }
     if (result.view === "activity") open("activity");
     else input.current?.focus({ preventScroll: true });
   }

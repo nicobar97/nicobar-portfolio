@@ -160,12 +160,36 @@ try {
   }
   await click("Home");
   await page.locator(".folders").waitFor();
-  await click("Documents");
-  await click("Contact.vcf");
-  assert.equal(
-    await page.locator(".documentPage a").getAttribute("download"),
-    "Contact.vcf",
-  );
+  await page.locator(".folders").getByText("Personal").click();
+  await click("One Piece.md");
+  await page.locator(".storyLink img").evaluate((img) => img.decode());
+  await click("Home");
+  await click("Developer");
+  await click("Inspector.app");
+  await click("calendar.ts");
+  await page.getByText(/Two GitHub calendars/).waitFor();
+  await click("Developer");
+  await click("Toolbox.app");
+  const field = page.getByLabel("Tool input");
+  const output = page.locator(".devPanel output");
+  await click("Run");
+  assert.equal(JSON.parse(await output.innerText()).hello, "world");
+  await field.fill("日本語");
+  await click("Run");
+  await page.getByText(/Invalid JSON/).waitFor();
+  await click("Encode Base64");
+  await click("Run");
+  await field.fill(await output.innerText());
+  await click("Decode Base64");
+  await click("Run");
+  assert.equal(await output.innerText(), "日本語");
+  await click("UUID");
+  await click("Run");
+  assert.match(await output.innerText(), /^[a-f0-9-]{36}$/);
+  await click("SHA-256");
+  await field.fill("abc");
+  await click("Run");
+  await page.getByText(/^ba7816bf/).waitFor();
   await click("Home");
   await click(".secrets");
   await page.getByLabel("Puzzle answer").fill("espresso");
@@ -219,8 +243,12 @@ try {
       cmd,
     );
   }
-  await run("cat ~/Documents/Skills.md", "TypeScript");
-  await run('cat "Personal/Bucket List.md"', "Ideas to explore");
+  await run("cat Developer/bugs.log", "espresso");
+  await run("open Developer/Inspector.app", "Opening Inspector.app");
+  await page.locator(".devPanel").waitFor();
+  await click("Close Files");
+  await page.locator("article.files").waitFor({ state: "detached" });
+  await run('cat "Personal/Japanese.md"', "Preply");
   await run("pwd", "/home/nicobar");
   await run("ls projects/", "fuda-cards.md");
   await run("cat fuda-cards.md", "Trading card scanner");
@@ -260,7 +288,7 @@ try {
     guestbook,
   );
   assert.equal(
-    await page.locator(".guestLink").getAttribute("href"),
+    await page.locator(".guestLink:not([download])").getAttribute("href"),
     guestbook,
   );
   for (const [slug, file, story] of [
@@ -382,7 +410,11 @@ try {
   assert.deepEqual(await win.boundingBox(), resized);
   await click("Close Terminal");
   await click("Contact");
-  assert.equal(await page.locator(".contact a").count(), 6);
+  assert.equal(
+    await page.locator(".contact [download]").getAttribute("download"),
+    "Contact.vcf",
+  );
+  assert.equal(await page.locator(".contact a").count(), 7);
   await click("Activity");
   await page.locator(".grid").waitFor({ timeout: 10000 });
   await page.setViewportSize({ width: 320, height: 640 });

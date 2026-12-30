@@ -1,12 +1,13 @@
-import { documents, folders, bookmarks, puzzleAnswer, card } from "./library";
+import { Inspector, Toolbox } from "./Developer";
+import { documents, folders, puzzleAnswer, stories } from "./library";
 import {
   FileText,
   LockKeyhole,
-  Download,
-  ContactRound,
-  Globe,
+  PanelsTopLeft,
+  Wrench,
+  Bug,
 } from "lucide-react";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import {
   ChevronLeft,
   ArrowUpRight,
@@ -15,7 +16,7 @@ import {
   BookOpen,
   ChevronRight,
 } from "lucide-react";
-import { projects, socials } from "./profile";
+import { projects } from "./profile";
 
 type Project = (typeof projects)[number];
 function screenshot({ id }: Project) {
@@ -27,6 +28,7 @@ export default function Files() {
   const [file, read] = useState("");
   const [attempt, guess] = useState("");
   const [unlocked, unlock] = useState(false);
+  const story = projects.find((p) => p.url === stories.get(file)?.url);
   const entries = Array.from(documents.keys()).filter(
     (path) => path.split("/").slice(0, -1).join("/") === folder,
   );
@@ -35,6 +37,17 @@ export default function Files() {
     read("");
     guess("");
   }
+  useEffect(() => {
+    function launch(event: Event) {
+      const path = (event as CustomEvent<string>).detail;
+      if (!documents.has(path)) return;
+      select(undefined);
+      enter("Developer");
+      read(path);
+    }
+    window.addEventListener("developer:open", launch);
+    return () => window.removeEventListener("developer:open", launch);
+  }, []);
   if (!active)
     return (
       <section className="finder">
@@ -53,33 +66,23 @@ export default function Files() {
         {file ? (
           <div className="documentPage" key={file}>
             <h2>{file.split("/").at(-1)}</h2>
-            {file.endsWith(".html") ? (
-              bookmarks.map(([title, url]) => (
+            {file === "Developer/Inspector.app" ? (
+              <Inspector />
+            ) : file === "Developer/Toolbox.app" ? (
+              <Toolbox />
+            ) : file.endsWith(".log") ? (
+              <pre className="bugLog">{documents.get(file)}</pre>
+            ) : story ? (
+              <>
+                <p>{story.origin}</p>
                 <a
-                  key={title}
-                  href={url}
+                  className="storyLink"
+                  href={story.url}
                   target="_blank"
                   rel="noopener noreferrer"
                 >
-                  {title}
-                  <ArrowUpRight size={15} />
-                </a>
-              ))
-            ) : file.endsWith(".vcf") ? (
-              <>
-                <p>
-                  Nicolò Bartelucci
-                  <br />
-                  {socials.Email.slice(7)}
-                </p>
-                <a
-                  download="Contact.vcf"
-                  href={
-                    "data:text/vcard;charset=utf-8," + encodeURIComponent(card)
-                  }
-                >
-                  <Download size={17} />
-                  Save contact
+                  <img src={screenshot(story)} alt={story.name + " preview"} />
+                  Open {story.name} <ArrowUpRight size={16} />
                 </a>
               </>
             ) : file === ".secrets" ? (
@@ -168,11 +171,13 @@ export default function Files() {
               const Icon =
                 path === ".secrets"
                   ? LockKeyhole
-                  : path.endsWith(".vcf")
-                    ? ContactRound
-                    : path.endsWith(".html")
-                      ? Globe
-                      : FileText;
+                  : path.endsWith("Inspector.app")
+                    ? PanelsTopLeft
+                    : path.endsWith(".app")
+                      ? Wrench
+                      : path.endsWith(".log")
+                        ? Bug
+                        : FileText;
               return (
                 <button key={path} onClick={() => read(path)}>
                   <Icon className="fileIcon" aria-hidden="true" />
