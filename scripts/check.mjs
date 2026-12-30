@@ -42,12 +42,21 @@ try {
   assert(await page.locator("article.about").isVisible());
   await click("Settings");
   const transparency = page.getByRole("slider", { name: "Window transparency" });
-  assert.equal(await transparency.inputValue(), "50");
-  await transparency.press("End");
-  assert.equal(await transparency.inputValue(), "90");
+  const displayed = () => transparency.getAttribute("aria-valuetext");
+  assert.equal(await displayed(), "50%");
+  await transparency.press("Home");
+  for (let i = 0; i <= 10; i++) {
+    if (i) await transparency.press("ArrowRight");
+    const label = Math.max(1, i * 10) + "%";
+    assert.equal(await displayed(), label);
+    assert.equal(await page.locator(".transparency span").innerText(), label);
+    assert.equal(await page.evaluate(() =>
+      document.documentElement.style.getPropertyValue("--transparency"),
+    ), (30 + i * 6) + "%");
+  }
   await click("Reset defaults");
   await transparency.press("ArrowRight");
-  assert.equal(await transparency.inputValue(), "55");
+  assert.equal(await displayed(), "60%");
   const appearance = () =>
     page.evaluate(() => getComputedStyle(document.documentElement).colorScheme);
   await page.emulateMedia({ colorScheme: "dark" });
@@ -84,7 +93,7 @@ try {
     "html[data-appearance=Dim][data-wall=Aurora][data-accent=Rose][data-term=Amber]",
   );
   await click("Settings");
-  assert.equal(await transparency.inputValue(), "55");
+  assert.equal(await displayed(), "60%");
   await transparency.press("ArrowLeft");
   const profile = page.locator("article.about .content");
   const original = await profile.innerText();

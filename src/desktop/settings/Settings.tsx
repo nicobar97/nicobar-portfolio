@@ -1,5 +1,5 @@
 import LanguageMenu from "./LanguageMenu";
-import { usePreferences, defaults } from "./usePreferences";
+import { usePreferences, defaults, transparency, transparencyLabel } from "./usePreferences";
 import { Settings as Gear, X, Monitor, Sun, Moon, Eclipse } from "lucide-react";
 import { useUI, languages, type Language } from "../../shared/i18n";
 const icons = { System: Monitor, Light: Sun, Dim: Eclipse, Dark: Moon };
@@ -76,14 +76,12 @@ export default function Settings({
         ))}
         <label className="transparency">
           {t("Window transparency")}
-          <span aria-hidden="true">{prefs.Transparency}%</span>
+          <span aria-hidden="true">{transparencyLabel(prefs.Transparency)}</span>
           <input
             type="range"
-            min={0}
-            max={90}
-            step={5}
+            {...transparency}
             value={prefs.Transparency}
-            aria-valuetext={prefs.Transparency + "%"}
+            aria-valuetext={transparencyLabel(prefs.Transparency)}
             onChange={(event) =>
               set({ ...prefs, Transparency: event.currentTarget.valueAsNumber })
             }

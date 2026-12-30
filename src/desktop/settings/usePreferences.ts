@@ -1,7 +1,14 @@
 import { useLayoutEffect, useState } from "react";
+// Store the physical transparency so existing preferences keep their meaning.
+export const transparency = { min: 30, max: 90, step: 6 } as const;
+export function transparencyLabel(value: number) {
+  const index = (value - transparency.min) / transparency.step;
+  return Math.max(1, index * 10) + "%";
+}
+
 export const defaults = {
   Appearance: "System",
-  Transparency: 50,
+  Transparency: 60,
   Wallpaper: "Twilight",
   Accent: "Violet",
   Terminal: "Dusk",
@@ -13,8 +20,11 @@ function read() {
       ...defaults,
       ...JSON.parse(localStorage.getItem(key) ?? "{}"),
     } as typeof defaults;
-    if (!Number.isFinite(prefs.Transparency) || prefs.Transparency < 0 || prefs.Transparency > 90)
-      prefs.Transparency = defaults.Transparency;
+    const { min, max, step } = transparency;
+    const value = prefs.Transparency;
+    prefs.Transparency = Number.isFinite(value) && value >= 0 && value <= max
+      ? min + Math.max(0, Math.round((value - min) / step)) * step
+      : defaults.Transparency;
     return prefs;
   } catch {
     return defaults;
