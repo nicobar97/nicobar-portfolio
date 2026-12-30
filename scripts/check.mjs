@@ -114,6 +114,15 @@ try {
             parseFloat(getComputedStyle(el.nextElementSibling).fontSize),
         ),
     );
+    const tech = page.locator(".technology span").first();
+    await tech.hover();
+    assert(
+      await tech
+        .locator("small")
+        .evaluate(
+          (el) => el.clientWidth >= el.scrollWidth && el.clientHeight < 30,
+        ),
+    );
     await page.screenshot({ path: "/tmp/site" + width + ".png" });
     assert.equal(await page.locator("nav button").count(), 5);
     await click("Contact");
@@ -386,11 +395,21 @@ try {
         el.scrollWidth <= el.clientWidth,
     ),
   );
+  for (const width of [1440, 390, 320]) {
+    await page.setViewportSize({ width, height: 900 });
+    const frame = page.locator("article.activity");
+    await click("Combined");
+    const before = await frame.boundingBox();
+    for (const name of ["Professional", "Personal", "Combined"]) {
+      await click(name);
+      assert.deepEqual(await frame.boundingBox(), before);
+    }
+  }
   const totals = [];
   for (const mode of ["Professional", "Personal", "Combined"]) {
     await click(mode);
     assert.equal(
-      await page.locator(".workLanguage").count(),
+      await page.locator(".workLanguage:visible").count(),
       mode === "Personal" ? 0 : 1,
     );
     if (mode !== "Personal")

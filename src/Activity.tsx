@@ -55,17 +55,19 @@ export default function Activity() {
           </div>
         </>
       )}
-      {mode !== "Personal" && days.length > 0 && (
-        <div className="workLanguage">
-          <FaJava size={19} />
-          Java ·{" "}
-          {days
-            .reduce((sum, d) => sum + d.Professional, 0)
-            .toLocaleString("en-US")}{" "}
-          professional contributions
-        </div>
-      )}
-      {mode !== "Professional" && <Languages />}
+      <div className="activityStats" data-mode={mode}>
+        {days.length > 0 && (
+          <div className="workLanguage">
+            <FaJava size={19} />
+            Java ·{" "}
+            {days
+              .reduce((sum, d) => sum + d.Professional, 0)
+              .toLocaleString("en-US")}{" "}
+            professional contributions
+          </div>
+        )}
+        <Languages />
+      </div>
       <div className="profiles">
         <a
           href={

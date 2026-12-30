@@ -1798,3 +1798,19 @@ main {
 .workLanguage svg {
   color: var(--accent);
 }
+.technology small {
+  white-space: nowrap;
+  overflow-wrap: normal;
+  width: max-content;
+}
+.activityStats[data-mode="Professional"] .languages,
+.activityStats[data-mode="Personal"] .workLanguage {
+  visibility: hidden;
+}
+.activityStats {
+  display: grid;
+  align-content: start;
+}
+.activityStats .languages {
+  margin: 6px 0;
+}
