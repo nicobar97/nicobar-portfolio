@@ -51,6 +51,15 @@ try {
             el.closest("article").getBoundingClientRect().bottom + 1,
         ),
     );
+    assert(
+      await page
+        .locator(".nameLine")
+        .evaluate(
+          (el) =>
+            el.scrollWidth <= el.parentElement.parentElement.clientWidth + 1 &&
+            getComputedStyle(el).animationName === "none",
+        ),
+    );
     await page.screenshot({ path: "/tmp/site" + width + ".png" });
     assert.equal(await page.locator("nav button").count(), 4);
     await click("Contact");
@@ -132,6 +141,8 @@ try {
   await input.press("Tab");
   assert.equal(await input.inputValue(), "open fuda-cards.md");
   await run("now", nowText);
+  await run("stack", "Java · Python");
+  await run("cat stack.txt", "Java · Python");
   const guestbook =
     "https://github.com/nicobar97/personal-portfolio-hub/discussions/1";
   await run("guestbook", "public reply");

@@ -3,7 +3,7 @@ import { projects, socials, now, projectNotes } from "./profile";
 export const home = "/home/nicobar";
 const about =
   "I’m Nicolò, a developer from Italy. I’m interested in APIs, interface design and learning Japanese.";
-const stack = "TypeScript · React · Swift · SwiftUI · Three.js";
+const stack = "TypeScript · Java · Python · React · Swift · SwiftUI · Three.js";
 const files = new Map<string, string>([
   [home + "/about.txt", about],
   [home + "/now.txt", now],

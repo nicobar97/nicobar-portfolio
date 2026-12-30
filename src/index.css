@@ -179,29 +179,75 @@ main {
   text-align: center;
   padding: 56px 18px;
 }
-code {
-  font: var(--mono);
-  display: inline-block;
-  color: var(--accent);
-  white-space: nowrap;
-  overflow: hidden;
-  width: 15ch;
-  animation: typing 1s steps(15);
+.intro {
+  container-type: inline-size;
 }
-@keyframes typing {
-  from {
-    width: 0;
+.intro h1 {
+  margin: 0 auto 16px;
+  font:
+    500 clamp(18px, 7cqi, 43px)/1.32 "IBM Plex Mono",
+    monospace;
+  text-align: left;
+  width: 22ch;
+  max-width: 100%;
+}
+.intro code {
+  font: inherit;
+}
+.intro code span {
+  display: block;
+  position: relative;
+  white-space: pre;
+  width: fit-content;
+}
+.hello {
+  color: var(--accent);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .intro code span {
+    overflow: hidden;
+    border-right: 2px solid transparent;
+    box-sizing: content-box;
+  }
+  .hello {
+    animation: hello 0.42s 0.25s steps(6) both;
+  }
+  .nameLine {
+    animation:
+      typeName 1.15s 0.78s steps(21) both,
+      blink 0.95s 1.93s step-end infinite;
   }
 }
-h1 {
-  font-size: clamp(34px, 7vw, 68px);
-  letter-spacing: -0.08em;
-  line-height: 1.13;
-  font-weight: 800;
-  margin: 10px 0 16px;
+@keyframes hello {
+  0% {
+    width: 0;
+    border-color: currentColor;
+  }
+  99% {
+    border-color: currentColor;
+  }
+  100% {
+    width: 6ch;
+    border-color: transparent;
+  }
 }
-h1 span {
-  color: var(--accent);
+@keyframes typeName {
+  0% {
+    width: 0;
+    border-color: transparent;
+  }
+  5% {
+    border-color: var(--accent);
+  }
+  100% {
+    width: 21ch;
+    border-color: var(--accent);
+  }
+}
+@keyframes blink {
+  50% {
+    border-color: transparent;
+  }
 }
 .intro p {
   max-width: 430px;
@@ -562,7 +608,6 @@ b {
   .running:after {
     animation: pop 0.3s;
   }
-  .intro h1,
   .intro p,
   .social,
   .entry,
@@ -1120,9 +1165,6 @@ main {
   justify-self: center;
 }
 @media (min-width: 901px) {
-  .window.about:not(.positioned, .full) h1 {
-    font-size: clamp(42px, 4.7vw, 60px);
-  }
   .window.about:not(.positioned, .full) .intro {
     padding: 38px 20px;
   }
@@ -1155,7 +1197,6 @@ main {
   }
   .intro h1 {
     margin: 4px 0 8px;
-    font-size: clamp(30px, 8.5vw, 52px);
   }
   .intro .social {
     gap: 6px 9px;

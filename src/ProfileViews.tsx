@@ -2,9 +2,11 @@ import { now, socials, guestbook } from "./profile";
 export function About() {
   return (
     <div className="intro">
-      <code>// hello, world</code>
-      <h1>
-        Nicolò Bartelucci<span>.</span>
+      <h1 aria-label="hello, i’m Nicolò Bartelucci">
+        <code aria-hidden="true">
+          <span className="hello">hello,</span>
+          <span className="nameLine">i’m Nicolò Bartelucci</span>
+        </code>
       </h1>
       <p>I like solving complex problems and making the result feel simple.</p>
       <details className="now">
