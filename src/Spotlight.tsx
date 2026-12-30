@@ -27,7 +27,7 @@ export default function Spotlight({
       Icon,
       action: () => open(id),
     })),
-    ...projects.map(([name, , url]) => ({
+    ...projects.map(({ name, url }) => ({
       name,
       kind: "Project",
       Icon: ArrowUpRight,

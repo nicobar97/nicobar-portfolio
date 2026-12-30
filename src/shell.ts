@@ -4,11 +4,12 @@ import {
   about,
   skills,
   education,
+  technologies,
   projectNotes,
 } from "./profile";
 
 export const home = "/home/nicobar";
-const stack = "TypeScript · Java · Python · React · Swift · SwiftUI · Three.js";
+const stack = technologies.join(" · ");
 const files = new Map<string, string>([
   [home + "/about.txt", about],
   [home + "/skills.txt", skills],
@@ -22,7 +23,7 @@ const files = new Map<string, string>([
   ],
   [home + "/.arcade", "Type arcade to unlock three games."],
   [home + "/.lights", "Run play to start Lights Out."],
-  ...projects.map(([name, desc, url]): [string, string] => [
+  ...projects.map(({ name, description: desc, url }): [string, string] => [
     home + "/projects/" + name.toLowerCase().replaceAll(" ", "-") + ".md",
     [name, desc, url].join("\n"),
   ]),

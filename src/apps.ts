@@ -1,3 +1,5 @@
+import Files from "./Files";
+import { FolderOpen } from "lucide-react";
 import {
   CircleUserRound,
   TerminalSquare,
@@ -15,6 +17,13 @@ export const apps = [
     name: "About me",
     Icon: CircleUserRound,
     View: About,
+  },
+  {
+    id: "files",
+    color: "#87d3ff",
+    name: "Files",
+    Icon: FolderOpen,
+    View: Files,
   },
   {
     id: "terminal",

@@ -10,21 +10,15 @@ const atlasStory =
 const kotobaStory =
   "I wanted to get more out of my Japanese lessons on Preply. I built Kotoba to turn my lesson notes into short exercises I could practice between sessions.";
 
-export const projects = [
-  [
-    "Fuda Cards",
-    "Trading card scanner and collection tracker",
-    "https://fudacards.com",
-  ],
-  [
-    "Redline",
-    "Native macOS API client",
-    socials.GitHub + "/redline-api-client",
-  ],
-  ["Straw Hat Atlas", atlasStory, "https://straw-hat-atlas.vercel.app"],
-  ["Kotoba", kotobaStory, "https://kotoba-nihongo-lessons.vercel.app"],
-];
-
+export const technologies = [
+  "TypeScript",
+  "Java",
+  "Python",
+  "React",
+  "Swift",
+  "SwiftUI",
+  "Three.js",
+] as const;
 export const about =
   "Software engineer focused on building full-stack products.";
 export const skills =
@@ -36,6 +30,11 @@ export const education = [
 ].join("\n");
 export const projectNotes = {
   redline: {
+    description: "Native macOS API client",
+    url: socials.GitHub + "/redline-api-client",
+    stack: "Swift · SwiftUI · OpenAPI",
+    origin:
+      "Testing an API often means changing examples and request defaults. Redline keeps those edits separate so the original contract stays intact.",
     name: "Redline",
     architecture:
       "The macOS client reads an OpenAPI document and turns its operations into editable requests. Local changes live in a separate OpenAPI Overlay.",
@@ -43,6 +42,11 @@ export const projectNotes = {
       "A new provider spec can replace the original without erasing local edits. When a path disappears, an overlay targeting it needs review.",
   },
   fuda: {
+    description: "Trading card scanner and collection tracker",
+    url: "https://fudacards.com",
+    stack: "Swift · SwiftUI · Web",
+    origin:
+      "A single card can have several printings. Fuda helps collectors identify the exact one they own before comparing prices.",
     name: "Fuda Cards",
     architecture:
       "The scanner matches cards against a catalog of printings. Collection entries and price comparisons depend on the specific printing, including its language and finish.",
@@ -50,6 +54,10 @@ export const projectNotes = {
       "Two cards with the same name can have very different prices. Checking an ambiguous variant adds a step, but keeps collection values tied to the right card.",
   },
   atlas: {
+    description: atlasStory,
+    url: "https://straw-hat-atlas.vercel.app",
+    source: socials.GitHub + "/straw-hat-atlas",
+    stack: "JavaScript · Three.js",
     name: "Straw Hat Atlas",
     origin: atlasStory,
     architecture:
@@ -58,6 +66,10 @@ export const projectNotes = {
       "Water 7 can appear twice without duplicating its model. Navigation needs to track the visit as well as the island to show the right chapter.",
   },
   kotoba: {
+    description: kotobaStory,
+    url: "https://kotoba-nihongo-lessons.vercel.app",
+    source: socials.GitHub + "/kotoba-nihongo-lessons",
+    stack: "React · TypeScript · Vite",
     name: "Kotoba",
     origin: kotobaStory,
     architecture:
@@ -68,3 +80,8 @@ export const projectNotes = {
 };
 export const guestbook =
   "https://github.com/nicobar97/personal-portfolio-hub/discussions/1";
+
+export const projects = Object.entries(projectNotes).map(([id, project]) => ({
+  id,
+  ...project,
+}));

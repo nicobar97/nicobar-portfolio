@@ -82,7 +82,7 @@ try {
         ),
     );
     await page.screenshot({ path: "/tmp/site" + width + ".png" });
-    assert.equal(await page.locator("nav button").count(), 4);
+    assert.equal(await page.locator("nav button").count(), 5);
     await click("Contact");
     await click("Minimize Contact");
     await click("About me");
@@ -100,6 +100,17 @@ try {
   );
   await click("Restore Activity");
   await click("About me");
+  await click("Files");
+  for (const name of ["Fuda Cards", "Redline", "Kotoba", "Straw Hat Atlas"]) {
+    await page.locator(".folders button").filter({ hasText: name }).click();
+    await page.locator(".readme img").evaluate((img) => img.decode());
+    assert.match(
+      await page.locator(".readme").innerText(),
+      /Architecture[\s\S]*Tradeoff/,
+    );
+    await click("Projects");
+  }
+  await click("Close Files");
   await page.keyboard.press("Meta+k");
   const box = page.getByRole("combobox");
   await box.fill("redline");
