@@ -31,16 +31,38 @@ try {
   await page.locator(".meter [aria-label=Swift]").waitFor();
   assert.equal(await page.locator(".meter [aria-label=Python]").count(), 0);
   await click("Settings");
+  const appearance = () =>
+    page.evaluate(() => getComputedStyle(document.documentElement).colorScheme);
+  await page.emulateMedia({ colorScheme: "dark" });
+  await click("Light");
+  assert.equal(await appearance(), "light");
+  await page.emulateMedia({ colorScheme: "light" });
+  await click("Dark");
+  assert.equal(await appearance(), "dark");
+  const glass = () =>
+    page
+      .locator("article.about")
+      .evaluate((el) => getComputedStyle(el).getPropertyValue("--glass"));
+  const dark = await glass();
+  await page.setViewportSize({ width: 320, height: 640 });
+  await click("Dim");
+  assert.notEqual(await glass(), dark);
+  assert(
+    await page
+      .locator(".settings")
+      .evaluate((el) => el.scrollWidth <= el.clientWidth),
+  );
+  await page.setViewportSize({ width: 1280, height: 720 });
   for (const option of ["Aurora", "Rose", "Amber"]) await click(option);
   await page.reload();
   await page.waitForSelector(
-    "html[data-wall=Aurora][data-accent=Rose][data-term=Amber]",
+    "html[data-appearance=Dim][data-wall=Aurora][data-accent=Rose][data-term=Amber]",
   );
   await click("Settings");
   await click("Reset defaults");
   await click("Close settings");
   await page.waitForSelector(
-    "html[data-wall=Twilight][data-accent=Violet][data-term=Dusk]",
+    "html[data-appearance=System][data-wall=Twilight][data-accent=Violet][data-term=Dusk]",
   );
   const languages = ["TypeScript", "Java", "Python", "Swift"];
   assert.deepEqual(

@@ -2,25 +2,30 @@
 @import "@fontsource/ibm-plex-mono/latin-500.css";
 :root {
   color-scheme: light dark;
-  --ink: #221e38;
-  --muted: #49445b;
-  --base: #fff;
-  --glass: #ffffff82;
-  --accent: #6044b4;
-  --zenith: #7289dd;
-  --dusk: #f6acb4;
+  --ink: light-dark(#221e38, #faf8ff);
+  --muted: light-dark(#49445b, #ddd9ee);
+  --base: light-dark(#fff, #100f1c);
+  --glass: light-dark(#ffffff82, #17142d94);
+  --accent: light-dark(#6044b4, #c5b1ff);
+  --zenith: light-dark(#7289dd, #111837);
+  --dusk: light-dark(#f6acb4, #815682);
   --mono: 500 15px/1.65 "IBM Plex Mono", monospace;
 }
-@media (prefers-color-scheme: dark) {
-  :root {
-    --ink: #faf8ff;
-    --muted: #ddd9ee;
-    --accent: #c5b1ff;
-    --base: #100f1c;
-    --glass: #17142d94;
-    --zenith: #111837;
-    --dusk: #815682;
-  }
+:root[data-appearance="Light"] {
+  color-scheme: light;
+}
+:root[data-appearance="Dark"],
+:root[data-appearance="Dim"] {
+  color-scheme: dark;
+}
+:root[data-appearance="Dim"] {
+  --ink: #f0f3ff;
+  --muted: #ced7e8;
+  --base: #283447;
+  --glass: #26354bda;
+  --accent: #d2c3ff;
+  --zenith: #344964;
+  --dusk: #846e8d;
 }
 * {
   box-sizing: border-box;
@@ -2274,5 +2279,44 @@ main:not(:has(.about:not([hidden]) ~ .activity:not([hidden])))
   .game.arcade > button {
     margin: 2px;
     padding: 9px 6px;
+  }
+}
+
+.settings .appearance {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  min-width: 0;
+}
+.settings .appearance button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+@media (max-width: 400px) {
+  .settings {
+    padding: 16px;
+    margin: auto;
+    max-height: 92dvh;
+  }
+  .settings fieldset button {
+    font-size: 12px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .wallpaper stop {
+    transition: stop-color 0.32s ease;
+  }
+  .settings .appearance button svg {
+    transition: transform 0.24s;
+  }
+  .settings .appearance button[aria-pressed="true"] svg {
+    transform: scale(1.12);
+  }
+  .spot,
+  .window {
+    transition:
+      background-color 0.28s,
+      color 0.22s,
+      box-shadow 0.3s;
   }
 }
