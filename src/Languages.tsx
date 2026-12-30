@@ -43,17 +43,7 @@ function summarize(mix: Mix) {
   const top = sorted.slice(0, 4);
   const other = 1 - top.reduce((t, [, s]) => t + s, 0);
   if (top.length && other > 0.0001) top.push(["Other", other]);
-  const rounded = top.map(([name, share]) => ({
-    name,
-    share,
-    percent: Math.floor(share * 100),
-  }));
-  const left = 100 - rounded.reduce((n, i) => n + i.percent, 0);
-  const order = [...rounded].sort(
-    (a, b) => b.share * 100 - b.percent - (a.share * 100 - a.percent),
-  );
-  for (const item of order.slice(0, left)) item.percent++;
-  return rounded;
+  return top;
 }
 type Props = {
   mode: "Professional" | "Combined" | "Personal";
@@ -91,50 +81,23 @@ export default function Languages({ mode, personal, professional }: Props) {
     Personal: items,
     Combined: weighted(items, personal, professional),
   };
+  const parts = summarize(mixes[mode]);
   return (
-    <div className="activityStats">
-      {Object.entries(mixes).map(([key, mix]) => {
-        const parts = summarize(mix);
-        return (
-          <section className="languages" key={key} aria-hidden={key !== mode}>
-            <div
-              title={
-                key === "Combined"
-                  ? "Weighted by personal and professional contribution totals"
-                  : undefined
-              }
-            >
-              Primary languages ·{" "}
-              {key === "Personal" ? "public repos" : "estimated"}
-            </div>
-            {parts.length ? (
-              <>
-                <div className="meter" aria-hidden="true">
-                  {parts.map(({ name, share }) => (
-                    <span
-                      key={name}
-                      style={{
-                        flex: share,
-                        background: colors[name] ?? "#53c8a9",
-                      }}
-                    />
-                  ))}
-                </div>
-                <div className="languageKey">
-                  {parts.map(({ name, percent }) => (
-                    <span key={name}>
-                      <span style={{ background: colors[name] ?? "#53c8a9" }} />
-                      {name} {percent || "<1"}%
-                    </span>
-                  ))}
-                </div>
-              </>
-            ) : (
-              <small>Language data unavailable</small>
-            )}
-          </section>
-        );
-      })}
-    </div>
+    <section className="languages" aria-label="Primary languages">
+      <div>
+        Primary languages · {mode === "Personal" ? "public repos" : "estimated"}
+      </div>
+      <div className="meter" key={mode}>
+        {parts.map(([name, share]) => (
+          <span
+            tabIndex={0}
+            role="img"
+            aria-label={name}
+            key={name}
+            style={{ flex: share, background: colors[name] ?? "#53c8a9" }}
+          />
+        ))}
+      </div>
+    </section>
   );
 }

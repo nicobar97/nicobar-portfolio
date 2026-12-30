@@ -28,15 +28,8 @@ try {
     }),
   );
   await page.goto("http://localhost:5187");
-  await page.locator(".languageKey:visible").waitFor();
-  assert.match(
-    await page.locator(".languageKey:visible").innerText(),
-    /Swift 33%/,
-  );
-  assert.doesNotMatch(
-    await page.locator(".languageKey:visible").innerText(),
-    /Python/,
-  );
+  await page.locator(".meter [aria-label=Swift]").waitFor();
+  assert.equal(await page.locator(".meter [aria-label=Python]").count(), 0);
   await click("Settings");
   for (const option of ["Aurora", "Rose", "Amber"]) await click(option);
   await page.reload();
@@ -414,16 +407,18 @@ try {
   const totals = [];
   for (const mode of ["Professional", "Personal", "Combined"]) {
     await click(mode);
-    const key = await page.locator(".languageKey:visible").innerText();
+    const java = await page
+      .locator(".meter [aria-label=Java]")
+      .evaluate((el) => Number(el.style.flexGrow));
     assert(
-      key.includes(
-        {
-          Professional: "Java 95%",
-          Personal: "Swift 67%",
-          Combined: "Java 64%",
-        }[mode],
-      ),
+      Math.abs(
+        java -
+          { Professional: 0.95, Personal: 1 / 3, Combined: (0.95 + 1 / 3) / 2 }[
+            mode
+          ],
+      ) < 0.001,
     );
+    assert.doesNotMatch(await page.locator(".languages").innerText(), /[0-9%]/);
     const label = await page.locator("#activity p").innerText();
     totals.push(Number(label.split(" ")[0].replaceAll(",", "")));
     assert(

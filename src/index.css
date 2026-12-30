@@ -1644,35 +1644,38 @@ main {
   font-size: 13px;
   font-weight: 700;
 }
-.meter,
-.languageKey,
-.languageKey > span {
-  display: flex;
-  align-items: center;
-}
 .meter {
-  height: 8px;
+  display: flex;
   gap: 3px;
-  border-radius: 20px;
-  overflow: hidden;
-  margin: 8px 0;
+  height: 9px;
+  margin: 9px 0;
 }
 .meter span {
-  height: 100%;
+  position: relative;
+  border-radius: 4px;
 }
-.languageKey {
-  gap: 4px 12px;
-  flex-wrap: wrap;
+.meter span:is(:hover, :focus-visible)::after {
+  content: attr(aria-label);
+  position: absolute;
+  bottom: 15px;
+  left: 50%;
+  translate: -50% 0;
+  white-space: nowrap;
+  overflow-wrap: normal;
+  padding: 5px 8px;
+  background: var(--ink);
+  color: var(--base);
+  border-radius: 8px;
   font-size: 12px;
-  color: var(--muted);
 }
-.languageKey > span {
-  gap: 5px;
+.meter span:first-child::after {
+  left: 0;
+  translate: none;
 }
-.languageKey span span {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
+.meter span:last-child::after {
+  left: auto;
+  right: 0;
+  translate: none;
 }
 @media (prefers-reduced-motion: no-preference) {
   .meter {
@@ -1697,10 +1700,6 @@ main {
   .languages {
     margin: 6px 0;
     font-size: 12px;
-  }
-  .languageKey {
-    font-size: 11px;
-    gap: 2px 8px;
   }
 }
 .filePath,
@@ -1791,27 +1790,4 @@ main {
   white-space: nowrap;
   overflow-wrap: normal;
   width: max-content;
-}
-
-.activityStats {
-  display: grid;
-}
-.activityStats .languages {
-  grid-area: 1/1;
-  min-width: 0;
-  margin: 6px 0;
-}
-.languages[aria-hidden="true"] {
-  visibility: hidden;
-}
-.languageKey > span {
-  white-space: nowrap;
-}
-@media (prefers-reduced-motion: no-preference) {
-  .languages[aria-hidden="false"] .meter {
-    animation: draw-bar 0.42s ease-out;
-  }
-  .languages[aria-hidden="true"] .meter {
-    animation: none;
-  }
 }
