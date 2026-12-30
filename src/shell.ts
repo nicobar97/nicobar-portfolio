@@ -1,3 +1,4 @@
+import { games, gameKeys, type Game } from "./games";
 import { folders, documents, puzzleAnswer } from "./library";
 import {
   projects,
@@ -29,7 +30,7 @@ const files = new Map<string, string>([
       .map(([name, url]) => name + " " + url)
       .join("\n"),
   ],
-  [home + "/.arcade", "Type arcade to unlock three games."],
+  [home + "/.arcade", "Type arcade to unlock six games."],
   [home + "/.lights", "Run play to start Lights Out."],
   ...projects.map(({ name, description: desc, url }): [string, string] => [
     home + "/projects/" + name.toLowerCase().replaceAll(" ", "-") + ".md",
@@ -45,6 +46,10 @@ const dirs = [
 ];
 const manuals = new Map(
   Object.entries({
+    ...Object.fromEntries(gameKeys.map((k) => [k, k + " — play " + games[k]])),
+    arcade: "arcade — choose a game",
+    games: "games — choose a game",
+    dyno: "dyno — play Dino dash",
     help: "help — portfolio and shell commands",
     skills: "skills — programming languages",
     education: "education — university degrees",
@@ -182,7 +187,7 @@ export type Result = {
     | "projects"
     | "contact"
     | "arcade"
-    | "game"
+    | Game
     | "activity"
     | "clear"
     | "exit";
@@ -207,7 +212,13 @@ export function execute(raw: string, cwd: string, history: string[]): Result {
     (dirs.includes(path) ? "Is a directory" : "No such file or directory");
   const text = (value: string) => ({ text: value });
   const usage = () => text(manuals.get(cmd) ?? "Try help");
+  const game = gameKeys.find((k) => k === cmd);
+  if (game) return { view: game };
   switch (cmd) {
+    case "dyno":
+      return { view: "dino" };
+    case "tic-tac-toe":
+      return { view: "tictactoe" };
     case "unlock":
       return text(
         args[0]?.toLowerCase() === puzzleAnswer
@@ -216,7 +227,7 @@ export function execute(raw: string, cwd: string, history: string[]): Result {
       );
     case "help":
       return text(
-        "Portfolio   about  skills  education  projects  stack\nConnect     contact  activity  guestbook\nFiles       ls  cd  pwd  tree  cat  open  grep  head  tail  wc\nSystem      whoami  hostname  uname  uptime  date\nShell       echo  history  man  clear  exit\n\nTry “cd projects”, then “ls”. Tab completes names.\nHint: ls -a reveals hidden files.",
+        "Portfolio   about  skills  education  projects  stack\nConnect     contact  activity  guestbook\nFiles       ls  cd  pwd  tree  cat  open  grep  head  tail  wc\nSystem      whoami  hostname  uname  uptime  date\nGames       arcade  snake  dino (dyno)  tictactoe  lights  pairs  relay\nShell       echo  history  man  clear  exit\n\nTry “cd projects”, then “ls”. Tab completes names.\nHint: ls -a reveals hidden files.",
       );
     case "skills":
       return text(stack);
@@ -261,7 +272,7 @@ export function execute(raw: string, cwd: string, history: string[]): Result {
 
     case ".lights":
     case "./.lights":
-      return { view: "game" };
+      return { view: "lights" };
     case "pwd":
       return text(cwd);
     case "cd": {

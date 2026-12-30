@@ -1,3 +1,5 @@
+import { gameKeys, games, type Game } from "./games";
+import { Runner, TicTacToe } from "./ActionGames";
 import { useState } from "react";
 import Lights from "./Lights";
 
@@ -112,30 +114,40 @@ export default function Arcade({
   direct,
   exit,
 }: {
-  direct: boolean;
+  direct: Game | "arcade";
   exit: () => void;
 }) {
-  const [game, select] = useState(direct ? "Lights out" : "");
+  const [game, select] = useState(direct);
   const [round, reset] = useState(0);
-  if (game === "Lights out")
-    return <Lights exit={direct ? exit : () => select("")} />;
+  if (game === "lights")
+    return (
+      <Lights exit={direct === "lights" ? exit : () => select("arcade")} />
+    );
   return (
     <div className="game arcade">
-      {!game ? (
+      {game === "arcade" ? (
         <>
-          <strong>Hidden arcade</strong>
+          <strong>Terminal arcade</strong>
           <p>Choose a game</p>
-          {["Lights out", "Sky pairs", "Signal relay"].map((name) => (
+          {gameKeys.map((name) => (
             <button key={name} onClick={() => select(name)}>
-              {name}
+              {games[name]}
             </button>
           ))}
         </>
       ) : (
         <>
-          {game === "Sky pairs" ? <Pairs key={round} /> : <Relay key={round} />}
+          {game === "pairs" ? (
+            <Pairs key={round} />
+          ) : game === "relay" ? (
+            <Relay key={round} />
+          ) : game === "tictactoe" ? (
+            <TicTacToe key={round} />
+          ) : (
+            <Runner key={round} game={game} />
+          )}
           <button onClick={() => reset(round + 1)}>New round</button>
-          <button onClick={() => select("")}>Arcade menu</button>
+          <button onClick={() => select("arcade")}>Arcade menu</button>
         </>
       )}
       <button onClick={exit}>Exit game</button>

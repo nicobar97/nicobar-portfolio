@@ -74,7 +74,7 @@ export default function Files() {
             ) : file === ".secrets" ? (
               unlocked ? (
                 <p role="status">
-                  ☕ Access granted. Run arcade in Terminal for three hidden
+                  ☕ Access granted. Run arcade in Terminal for six hidden
                   games.
                 </p>
               ) : (

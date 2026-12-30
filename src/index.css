@@ -2214,3 +2214,65 @@ main:not(:has(.about:not([hidden]) ~ .activity:not([hidden])))
     padding-block: 5px;
   }
 }
+.arcade .playfield {
+  display: block;
+  width: min(100%, 360px, 48dvh);
+  padding: 0;
+  margin: 10px auto;
+  background: #0d1026;
+  overflow: hidden;
+  border: 1px solid #ffffff25;
+  border-radius: 12px;
+  touch-action: manipulation;
+}
+.playfield svg {
+  display: block;
+  width: 100%;
+}
+.runner:focus {
+  outline: none;
+}
+.runner [role="status"] {
+  font-size: 12px;
+  margin: 6px auto;
+}
+.arcade .runner button:not(.playfield) {
+  margin: 3px;
+  padding: 8px;
+  min-width: 36px;
+  min-height: 40px;
+}
+.crosses {
+  display: grid;
+  grid-template-columns: repeat(3, 62px);
+  justify-content: center;
+  margin: 10px auto;
+}
+.arcade .crosses button {
+  height: 56px;
+  margin: 3px;
+  font-size: 23px;
+}
+.arcade .crosses button:disabled {
+  opacity: 1;
+  color: #92ffd6;
+}
+.crosses [data-mark="O"] {
+  color: #ffad84;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .crosses span:not(:empty) {
+    display: inline-block;
+    animation: slide 0.2s ease-out;
+  }
+}
+@media (max-width: 480px) {
+  .game.arcade {
+    padding: 10px 4px;
+    font-size: 12px;
+  }
+  .game.arcade > button {
+    margin: 2px;
+    padding: 9px 6px;
+  }
+}

@@ -336,7 +336,41 @@ try {
   }
   await page.locator(".tiles button").first().click();
   await click("Exit game");
-  await run("cat ~/.arcade", "three games");
+  await run("help", "tictactoe");
+  for (const width of [1280, 390]) {
+    await page.setViewportSize({ width, height: 844 });
+    async function launch(cmd) {
+      await input.fill(cmd);
+      await input.press("Enter");
+      await page.locator(".arcade").waitFor();
+    }
+    await launch("snake");
+    if (width === 390) await click("ArrowRight");
+    else await page.keyboard.press("ArrowRight");
+    await page.getByText("Snake · Score 1").waitFor();
+    await click("Pause");
+    await click("New round");
+    await click("ArrowUp");
+    await page.getByText("Game over").waitFor();
+    await click("Exit game");
+    await launch(width === 390 ? "dyno" : "dino");
+    if (width === 390) await click("Jump");
+    else await page.keyboard.press("Space");
+    await page.getByRole("button", { name: "Pause", exact: true }).waitFor();
+    await page.getByText("Game over").waitFor();
+    await click("Exit game");
+    await launch("tictactoe");
+    await click("Square 1");
+    await page.getByText("O", { exact: true }).waitFor();
+    await click("Square 2");
+    await click("Square 4");
+    await page.getByText("Computer wins").waitFor();
+    await click("New round");
+    assert.equal(await page.locator(".crosses button:enabled").count(), 9);
+    await click("Exit game");
+  }
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await run("cat ~/.arcade", "six games");
   await input.fill("arcade");
   await input.press("Enter");
   await click("Sky pairs");

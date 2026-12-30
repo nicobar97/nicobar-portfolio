@@ -1,3 +1,4 @@
+import { gameKeys, type Game } from "./games";
 import { flushSync } from "react-dom";
 import { useRef, useState, useEffect } from "react";
 import { ArrowUp, Trash2 } from "lucide-react";
@@ -64,7 +65,7 @@ export default function Terminal({
   const [entries, write] = useState<Entry[]>([]);
   const [cursor, setCursor] = useState(0);
   const [value, setValue] = useState("");
-  const [playing, setPlaying] = useState<"arcade" | "game" | null>(null);
+  const [playing, setPlaying] = useState<"arcade" | Game | null>(null);
   const input = useRef<HTMLInputElement>(null);
   const log = useRef<HTMLDivElement>(null);
   useEffect(() => {
@@ -89,8 +90,9 @@ export default function Terminal({
       close();
       return;
     }
-    if (result.view === "game" || result.view === "arcade") {
-      setPlaying(result.view);
+    const game = gameKeys.find((k) => k === result.view);
+    if (game || result.view === "arcade") {
+      setPlaying(game ?? "arcade");
       return;
     }
     if (result.cwd) setCwd(result.cwd);
@@ -112,7 +114,7 @@ export default function Terminal({
     <section className="terminal" aria-label="Interactive terminal">
       {playing ? (
         <Arcade
-          direct={playing === "game"}
+          direct={playing}
           exit={() => {
             setPlaying(null);
           }}
