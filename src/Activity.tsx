@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { ArrowUpRight } from "lucide-react";
 
 import { accounts, combine } from "./calendar";
-const modes = ["Professional", "Personal", "Combined"] as const;
+const modes = ["Professional", "Combined", "Personal"] as const;
 export default function Activity() {
   const [days, setDays] = useState<Awaited<ReturnType<typeof combine>>>([]);
   const [mode, setMode] = useState<(typeof modes)[number]>("Combined");

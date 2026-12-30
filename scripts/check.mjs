@@ -299,10 +299,19 @@ try {
   await page.locator(".grid").waitFor({ timeout: 10000 });
   await page.setViewportSize({ width: 320, height: 640 });
   const control = page.getByRole("group", { name: "Contribution source" });
+  assert.deepEqual(await control.getByRole("button").allTextContents(), [
+    "Professional",
+    "Combined",
+    "Personal",
+  ]);
+  assert.equal(
+    await control.locator("[aria-pressed=true]").innerText(),
+    "Combined",
+  );
   await control.getByRole("button", { name: "Combined" }).press("ArrowRight");
   assert.equal(
     await control.locator("[aria-pressed=true]").innerText(),
-    "Professional",
+    "Personal",
   );
   assert(
     await control.evaluate(
