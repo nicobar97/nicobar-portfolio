@@ -979,3 +979,17 @@ nav svg {
   margin-left: auto;
   color: var(--muted);
 }
+.now {
+  margin: 18px auto 0;
+  color: var(--accent);
+}
+.now summary {
+  cursor: pointer;
+  width: fit-content;
+  margin: auto;
+}
+.now p {
+  padding: 10px 0 0;
+  font-size: 15px;
+  line-height: 1.55;
+}

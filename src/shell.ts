@@ -1,4 +1,4 @@
-import { projects, socials } from "./profile";
+import { projects, socials, now } from "./profile";
 
 export const home = "/home/nicobar";
 const about =
@@ -6,6 +6,7 @@ const about =
 const stack = "TypeScript · React · Swift · SwiftUI · Three.js";
 const files = new Map<string, string>([
   [home + "/about.txt", about],
+  [home + "/now.txt", now],
   [home + "/stack.txt", stack],
   [
     home + "/contact.txt",
@@ -23,6 +24,7 @@ const dirs = ["/", "/home", home, home + "/projects"];
 const manuals = new Map(
   Object.entries({
     help: "help — portfolio and shell commands",
+    now: "now — what I’m exploring",
     ls: "ls [-la] [path] — list files, including hidden files with -a",
     cd: "cd [directory] — change directory. Try cd projects or cd ..",
     pwd: "pwd — print the current directory",
@@ -144,8 +146,10 @@ export function execute(raw: string, cwd: string, history: string[]): Result {
   switch (cmd) {
     case "help":
       return text(
-        "Portfolio   about  projects  stack  contact  activity\nFiles       ls  cd  pwd  tree  cat  grep  head  tail  wc\nSystem      whoami  hostname  uname  uptime  date\nShell       echo  history  man  clear  exit\n\nTry “cd projects”, then “ls”. Tab completes names.\nHint: ls -a reveals hidden files.",
+        "Portfolio   about  now  projects  stack  contact  activity\nFiles       ls  cd  pwd  tree  cat  grep  head  tail  wc\nSystem      whoami  hostname  uname  uptime  date\nShell       echo  history  man  clear  exit\n\nTry “cd projects”, then “ls”. Tab completes names.\nHint: ls -a reveals hidden files.",
       );
+    case "now":
+      return text(now);
     case "about":
       return text(about);
     case "stack":

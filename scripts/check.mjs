@@ -8,6 +8,10 @@ try {
   const click = (name) =>
     page.getByRole("button", { name, exact: true }).click();
   await page.goto("http://localhost:5187");
+  await page.locator(".now summary").click();
+  const nowText = await page.locator(".now p").innerText();
+  assert(nowText.includes("keyboard"));
+  await page.locator(".now summary").click();
   for (const width of [1440, 390, 320]) {
     await page.setViewportSize({ width, height: width === 320 ? 640 : 900 });
     await page.emulateMedia({
@@ -73,6 +77,7 @@ try {
     );
   }
   await run("pwd", "/home/nicobar");
+  await run("now", nowText);
   await run("ls -a", ".lights");
   await run("cd projects", "cd projects");
   await run("pwd", "/home/nicobar/projects");

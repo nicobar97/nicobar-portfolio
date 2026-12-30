@@ -27,3 +27,6 @@ export const projects = [
     "https://kotoba-nihongo-lessons.vercel.app",
   ],
 ];
+
+export const now =
+  "I’m exploring how keyboard shortcuts and window management can make this portfolio easier to navigate on the web.";
