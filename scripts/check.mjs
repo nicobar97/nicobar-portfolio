@@ -130,6 +130,7 @@ try {
   await click("Restore Activity");
   await click("About me");
   await click("Files");
+  assert.equal(await page.locator(".folders img").count(), 0);
   await click("Projects");
   assert.equal(await page.locator(".fileRow").count(), 4);
   for (const name of ["Fuda Cards", "Redline", "Kotoba", "Straw Hat Atlas"]) {

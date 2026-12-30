@@ -61,9 +61,7 @@ export default function Files() {
         ) : (
           <div className="folders">
             <button aria-label="Projects" onClick={() => enter(true)}>
-              <span className="folderArt">
-                <img src="/projects/atlas.jpg" alt="" />
-              </span>
+              <span className="folderArt" aria-hidden="true" />
               Projects<small>{projects.length} shortcuts</small>
             </button>
           </div>

@@ -1487,17 +1487,6 @@ main {
   background: #82d6fc;
   border-radius: 10px 12px 0 0;
 }
-.folderArt img {
-  width: 88%;
-  height: 90%;
-  position: absolute;
-  left: 6%;
-  top: 3%;
-  object-fit: cover;
-  border-radius: 6px;
-  transform: rotate(-4deg);
-  box-shadow: 0 0 0 2px #fff9;
-}
 .folderArt:after {
   content: "";
   position: absolute;
@@ -1527,11 +1516,11 @@ main {
   border-radius: 12px;
 }
 @media (prefers-reduced-motion: no-preference) {
-  .folderArt img {
+  .folderArt {
     transition: transform 0.28s;
   }
-  .folders button:hover img {
-    transform: translateY(-13%) rotate(2deg);
+  .folders button:hover .folderArt {
+    transform: translateY(-3px);
   }
   .finder,
   .readme {
