@@ -51,6 +51,14 @@ export default function Terminal({
   useEffect(() => {
     if (log.current) log.current.scrollTop = log.current.scrollHeight;
   }, [entries, playing]);
+  useEffect(() => {
+    function command(event: Event) {
+      setPlaying(false);
+      run((event as CustomEvent<string>).detail);
+    }
+    window.addEventListener("portfolio-command", command);
+    return () => window.removeEventListener("portfolio-command", command);
+  });
   function run(raw: string) {
     const cmd = raw.trim();
     if (!cmd) return;

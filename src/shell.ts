@@ -83,7 +83,7 @@ function tree(path: string, indent = ""): string {
 }
 export const prompt = (cwd: string) =>
   cwd.replace(/^\/home\/nicobar(?=\/|$)/, "~");
-const commands = [
+export const commands = [
   ...new Set([
     ...manuals.keys(),
     "whoami",

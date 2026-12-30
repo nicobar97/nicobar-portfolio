@@ -25,6 +25,19 @@ try {
         .evaluate((el) => el.scrollWidth <= el.clientWidth),
     );
   }
+  await page.keyboard.press("Meta+k");
+  const box = page.getByRole("combobox");
+  await box.fill("redline");
+  assert.match(await page.getByRole("option").innerText(), /Project/);
+  await box.press("Escape");
+  await click("Spotlight");
+  await box.fill("pwd");
+  await box.press("Enter");
+  await page.getByText("/home/nicobar", { exact: false }).first().waitFor();
+  await page.keyboard.press("Control+k");
+  await box.fill("Contact");
+  await box.press("Enter");
+  await page.locator("article.contact.active").waitFor();
   await click("Terminal");
   for (const colorScheme of ["dark", "light"]) {
     await page.emulateMedia({ colorScheme });

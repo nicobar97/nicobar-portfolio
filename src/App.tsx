@@ -1,3 +1,4 @@
+import Spotlight from "./Spotlight";
 import { edges, useWindowBounds } from "./useWindowBounds";
 import Dock from "./Dock";
 import { useEffect, useRef, useState } from "react";
@@ -187,6 +188,15 @@ export default function App() {
           <Command size={19} />
           nicobar
         </button>
+        <Spotlight
+          open={open}
+          run={(command) => {
+            flushSync(() => open("terminal"));
+            window.dispatchEvent(
+              new CustomEvent("portfolio-command", { detail: command }),
+            );
+          }}
+        />
         <button
           className="desktop"
           aria-label="Show desktop"
