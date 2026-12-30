@@ -1,0 +1,143 @@
+import { chromium } from "playwright";
+import assert from "node:assert/strict";
+const browser = await chromium.launch();
+try {
+  const page = await browser.newPage();
+  page.setDefaultTimeout(4500);
+  page.on("pageerror", console.error);
+  const click = (name) =>
+    page.getByRole("button", { name, exact: true }).click();
+  await page.goto("http://localhost:5187");
+  for (const width of [1440, 390, 320]) {
+    await page.setViewportSize({ width, height: width === 320 ? 640 : 900 });
+    await page.emulateMedia({
+      colorScheme: width === 390 ? "light" : "dark",
+      reducedMotion: "reduce",
+    });
+    await page.screenshot({ path: "/tmp/site" + width + ".png" });
+    assert.equal(await page.locator("nav button").count(), 4);
+    await click("Contact");
+    await click("Minimize Contact");
+    await click("About me");
+    assert(
+      await page
+        .locator("nav")
+        .evaluate((el) => el.scrollWidth <= el.clientWidth),
+    );
+  }
+  await click("Terminal");
+  for (const colorScheme of ["dark", "light"]) {
+    await page.emulateMedia({ colorScheme });
+    const headerStyles = await page
+      .locator("article.about,article.terminal")
+      .evaluateAll((nodes) =>
+        nodes.map((node) => {
+          const title = getComputedStyle(node.querySelector(".title"));
+          const button = getComputedStyle(
+            node.querySelector(".controls button"),
+          );
+          return [
+            getComputedStyle(node).backgroundColor,
+            title.color,
+            title.font,
+            title.height,
+            button.backgroundColor,
+            button.width,
+            button.height,
+          ];
+        }),
+      );
+    assert.equal(headerStyles.length, 2);
+    assert.deepEqual(headerStyles[0], headerStyles[1]);
+  }
+  const input = page.getByLabel("Terminal command");
+  async function run(cmd, expected) {
+    await input.fill(cmd);
+    await input.press("Enter");
+    assert(
+      (await page.locator(".entry").last().innerText()).includes(expected),
+      cmd,
+    );
+  }
+  await run("pwd", "/home/nicobar");
+  await run("ls -a", ".lights");
+  await run("cd projects", "cd projects");
+  await run("pwd", "/home/nicobar/projects");
+  await run("ls", "redline.md");
+  await input.fill("cat red");
+  await input.press("Tab");
+  assert.equal(await input.inputValue(), "cat redline.md");
+  await run("grep -i swift ../stack.txt", "SwiftUI");
+  await run("cat redline.md", "Native macOS");
+  await run("sudo ls", "espresso");
+  await run("cd ..", "cd ..");
+  await run("history", "sudo ls");
+  await click("Clear terminal");
+  for (const cmd of ["help", "projects", "ls -a", "play"]) {
+    await input.fill(cmd);
+    await input.press("Enter");
+    if (cmd === "projects")
+      assert.equal(await page.locator(".log a").count(), 5);
+  }
+  await page.locator(".tiles button").first().click();
+  await click("Exit game");
+  await click("Clear terminal");
+  await page.setViewportSize({ width: 1280, height: 850 });
+  await click("Terminal");
+  const title = page.locator(".window.terminal .title");
+  const rect = await title.boundingBox();
+  await page.mouse.move(rect.x + 240, rect.y + 20);
+  await page.mouse.down();
+  await page.mouse.move(rect.x + 310, rect.y + 60);
+  await page.mouse.up();
+  assert(Math.abs((await title.boundingBox()).x - rect.x - 70) < 2);
+  const win = page.locator("article.terminal");
+  assert.equal(rect.height, 32);
+  for (const edge of ["n", "ne", "e", "se", "s", "sw", "w", "nw"]) {
+    const before = await win.boundingBox();
+    const handle = await win.locator(".handle." + edge).boundingBox();
+    const x = handle.x + handle.width / 2,
+      y = handle.y + handle.height / 2;
+    await page.mouse.move(x, y);
+    await page.mouse.down();
+    await page.mouse.move(
+      x + (edge.includes("e") ? 10 : -10),
+      y + (edge.includes("s") ? 10 : -10),
+    );
+    await page.mouse.up();
+    const after = await win.boundingBox();
+    assert(
+      Math.abs(after.width - before.width - (/[ew]/.test(edge) ? 10 : 0)) < 1,
+      edge + " width",
+    );
+    assert(
+      Math.abs(after.height - before.height - (/[ns]/.test(edge) ? 10 : 0)) < 1,
+      edge + " height",
+    );
+  }
+  const resized = await win.boundingBox();
+  await click("Maximize Terminal");
+  await click("Restore Terminal");
+  assert.deepEqual(await win.boundingBox(), resized);
+  await click("Close Terminal");
+  await click("Contact");
+  assert.equal(await page.locator(".contact a").count(), 5);
+  await click("Activity");
+  await page.locator(".grid").waitFor({ timeout: 10000 });
+  await page.setViewportSize({ width: 320, height: 640 });
+  const totals = [];
+  for (const mode of ["Professional", "Personal", "Combined"]) {
+    await click(mode);
+    const label = await page.locator("#activity p").innerText();
+    totals.push(Number(label.split(" ")[0].replaceAll(",", "")));
+    assert(
+      await page
+        .locator(".activity .content")
+        .evaluate((el) => el.scrollWidth <= el.clientWidth),
+    );
+  }
+  assert.equal(totals[0] + totals[1], totals[2]);
+  console.log(totals);
+} finally {
+  await browser.close();
+}

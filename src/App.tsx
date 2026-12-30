@@ -1,0 +1,218 @@
+import { edges, useWindowBounds } from "./useWindowBounds";
+import Dock from "./Dock";
+import { useEffect, useRef, useState } from "react";
+import { Command, Minus, Maximize2, X, LayoutGrid } from "lucide-react";
+import { apps, type AppId } from "./apps";
+import { flushSync } from "react-dom";
+import Wallpaper from "./Wallpaper";
+
+function Clock() {
+  const [now, setNow] = useState(() => new Date());
+  useEffect(() => {
+    const timer = setInterval(() => setNow(new Date()), 10000);
+    return () => clearInterval(timer);
+  }, []);
+  return (
+    <time>
+      {now.toLocaleString("en-GB", {
+        weekday: "short",
+        day: "numeric",
+        month: "short",
+        hour: "2-digit",
+        minute: "2-digit",
+      })}
+    </time>
+  );
+}
+type App = (typeof apps)[number];
+type Props = {
+  app: App;
+  active: boolean;
+  layer: number;
+  open: (id: AppId) => void;
+  close: () => void;
+  minimize: () => void;
+};
+function WindowFrame({
+  app: { id, name, View },
+  active,
+  layer,
+  open,
+  close,
+  minimize,
+}: Props) {
+  const [full, maximize] = useState(false);
+  const { bind, style, positioned } = useWindowBounds();
+  const frame = useRef<HTMLElement>(null);
+  function resize() {
+    const node = frame.current!;
+    const before = node.getBoundingClientRect();
+    flushSync(() => maximize(!full));
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const after = node.getBoundingClientRect();
+    node.animate(
+      [
+        {
+          translate:
+            before.x +
+            before.width / 2 -
+            after.x -
+            after.width / 2 +
+            "px " +
+            (before.y + before.height / 2 - after.y - after.height / 2) +
+            "px",
+          scale:
+            before.width / after.width + " " + before.height / after.height,
+        },
+        { translate: "0px 0px", scale: "1" },
+      ],
+      { duration: 310, easing: "cubic-bezier(.2,.8,.2,1)" },
+    );
+  }
+  return (
+    <article
+      ref={frame}
+      data-app={id}
+      aria-label={name}
+      hidden={layer === 0}
+      className={
+        "window " +
+        id +
+        (active ? " active" : "") +
+        (full ? " full" : positioned ? " positioned" : "")
+      }
+      style={{ ...style, zIndex: layer }}
+      onPointerDown={() => open(id)}
+      onFocus={() => open(id)}
+    >
+      <div
+        className="title"
+        onDoubleClick={(e) => {
+          if (e.target === e.currentTarget) resize();
+        }}
+        {...(!full && bind("move"))}
+      >
+        <div className="controls">
+          <button aria-label={"Close " + name} onClick={close}>
+            <X />
+          </button>
+          <button aria-label={"Minimize " + name} onClick={minimize}>
+            <Minus />
+          </button>
+          <button
+            aria-label={(full ? "Restore " : "Maximize ") + name}
+            onClick={resize}
+          >
+            <Maximize2 />
+          </button>
+        </div>
+        {name}
+      </div>
+      <div className="content">
+        <View open={open} close={close} />
+      </div>
+      {!full &&
+        edges.map((edge) => (
+          <div
+            key={edge}
+            aria-hidden="true"
+            className={"handle " + edge}
+            {...bind(edge)}
+          />
+        ))}
+    </article>
+  );
+}
+export default function App() {
+  const [running, setRunning] = useState<AppId[]>(["about"]);
+  const [visible, setVisible] = useState<AppId[]>(["about"]);
+  const active = visible.at(-1);
+  const exits = useRef(new Map<AppId, Animation>());
+  function dismiss(id: AppId, close = false) {
+    const node = document.querySelector<HTMLElement>('[data-app="' + id + '"]');
+    const icon = document.getElementById("dock-" + id);
+    const finish = () => {
+      exits.current.delete(id);
+      minimize(id);
+      if (close) setRunning((ids) => ids.filter((i) => i !== id));
+    };
+    exits.current.get(id)?.cancel();
+    if (
+      !node ||
+      !icon ||
+      !node.offsetWidth ||
+      matchMedia("(prefers-reduced-motion: reduce)").matches
+    )
+      return finish();
+    const from = node.getBoundingClientRect(),
+      to = icon.getBoundingClientRect();
+    const target =
+      to.x +
+      to.width / 2 -
+      from.x -
+      from.width / 2 +
+      "px " +
+      (to.y - from.y - from.height / 2) +
+      "px";
+    const animation = node.animate(
+      [
+        { opacity: 1, scale: "1", translate: "0px 0px" },
+        {
+          opacity: 0,
+          scale: close ? ".88" : ".11",
+          translate: close ? "0px 14px" : target,
+        },
+      ],
+      { duration: close ? 165 : 295, easing: "cubic-bezier(.55,0,.8,.35)" },
+    );
+    exits.current.set(id, animation);
+    animation.onfinish = finish;
+  }
+  function open(id: AppId) {
+    exits.current.get(id)?.cancel();
+    exits.current.delete(id);
+    setRunning((ids) => (ids.includes(id) ? ids : [...ids, id]));
+    setVisible((ids) =>
+      ids.at(-1) === id ? ids : [...ids.filter((i) => i !== id), id],
+    );
+  }
+  function minimize(id: AppId) {
+    setVisible((ids) => ids.filter((i) => i !== id));
+  }
+  return (
+    <>
+      <Wallpaper />
+      <header>
+        <button className="brand" onClick={() => open("about")}>
+          <Command size={19} />
+          nicobar
+        </button>
+        <button
+          className="desktop"
+          aria-label="Show desktop"
+          title="Show desktop"
+          onClick={() => visible.forEach((id) => dismiss(id))}
+        >
+          <LayoutGrid size={17} />
+        </button>
+        <Clock />
+      </header>
+      <main>
+        {apps
+          .filter((app) => running.includes(app.id))
+          .map((app) => (
+            <WindowFrame
+              key={app.id}
+              app={app}
+              active={active === app.id}
+              layer={visible.indexOf(app.id) + 1}
+              open={open}
+              minimize={() => dismiss(app.id)}
+              close={() => dismiss(app.id, true)}
+            />
+          ))}
+      </main>
+      <Dock active={active} running={running} open={open} />
+    </>
+  );
+}

@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 370" fill="#fafaf6" stroke="#214bff" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round">
+<defs>
+<pattern id="dots" width="5" height="5" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.15" fill="#214bff" stroke="none"/></pattern>
+<pattern id="keys" width="18" height="12" patternUnits="userSpaceOnUse"><rect x="1" y="1" width="14" height="9" rx="2" stroke-width="2"/></pattern>
+<path id="star" d="M0-22Q1-1 17 0Q1 2 0 22Q-2 2-17 0Q-2-2 0-22Z"/>
+</defs>
+<path stroke="none" fill="url(#dots)" d="M15 302L290 228 447 288 228 361Z"/>
+<path d="M302 232C469 226 317 298 403 300C461 302 408 342 369 314" fill="none"/>
+<path d="M140 230v31l134 23 62-29v-29Z"/>
+<path d="M275 283v-25l61-26v23Z" fill="#214bff"/>
+<path d="M108 60Q108 51 120 48L201 29Q208 27 217 29L355 46Q365 48 365 59L357 233Q357 240 350 243L279 273 115 244Z"/>
+<path d="M280 66L361 50 355 239 276 272Z" fill="url(#dots)" stroke="none"/>
+<path d="M108 61Q108 49 121 51L273 67Q285 68 284 81L283 262Q283 276 270 273L116 247Q105 246 105 232Z"/>
+<g transform="matrix(1 .13 -.015 1 124 72)">
+<rect width="143" height="111" rx="15"/>
+<rect x="7" y="7" width="129" height="97" rx="18" fill="#214bff"/>
+<g stroke="#fafaf6" stroke-width="7"><path d="M51 34v13m39-13v13M44 65q26 30 54 0" fill="none"/></g>
+<path d="M68 142h69" stroke-width="7"/>
+<rect y="134" width="18" height="19" rx="3" fill="#214bff"/>
+<path d="M123 153h11"/>
+</g>
+<path d="M299 93v33m7-35v33m7-35v33m7-35v33m7-35v33m7-35v33m7-35v33m7-35v33" stroke-width="4"/>
+<path d="M34 298l74-32 174 30v13l-69 36-179-33Z"/>
+<path d="M34 298l179 33 69-35m-69 35v14"/>
+<path d="M213 345v-14l69-35v13Z" fill="#214bff"/>
+<g transform="matrix(.96 .17 -1.2 .57 113 270)"><rect width="162" height="48" fill="url(#keys)" stroke="none"/><rect x="36" y="37" width="86" height="9" rx="2" stroke-width="2"/></g>
+<path d="M316 307q25-24 50-8 12 12 1 22l-21 11q-45-1-30-25Z"/>
+<path d="M315 308q-2 12 29 14l26-15m-38-11q25 1 26 17m-11-13 9-5"/>
+<use href="#star" x="59" y="127"/><use href="#star" transform="translate(394 171) scale(.8)"/>
+<path d="M63 200h18m-9-9v18M391 80h15m-7-8v16M75 61l-17-8m28-8L75 28m32 10V19"/>
+<circle cx="40" cy="239" r="3"/><circle cx="421" cy="136" r="3"/>
+</svg>
