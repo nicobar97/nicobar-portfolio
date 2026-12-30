@@ -1787,30 +1787,31 @@ main {
   color: var(--accent);
   font-weight: 750;
 }
-.workLanguage {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  color: var(--muted);
-  font-size: 13px;
-  margin: 6px 0;
-}
-.workLanguage svg {
-  color: var(--accent);
-}
 .technology small {
   white-space: nowrap;
   overflow-wrap: normal;
   width: max-content;
 }
-.activityStats[data-mode="Professional"] .languages,
-.activityStats[data-mode="Personal"] .workLanguage {
-  visibility: hidden;
-}
+
 .activityStats {
   display: grid;
-  align-content: start;
 }
 .activityStats .languages {
+  grid-area: 1/1;
+  min-width: 0;
   margin: 6px 0;
+}
+.languages[aria-hidden="true"] {
+  visibility: hidden;
+}
+.languageKey > span {
+  white-space: nowrap;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .languages[aria-hidden="false"] .meter {
+    animation: draw-bar 0.42s ease-out;
+  }
+  .languages[aria-hidden="true"] .meter {
+    animation: none;
+  }
 }

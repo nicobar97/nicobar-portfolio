@@ -28,9 +28,15 @@ try {
     }),
   );
   await page.goto("http://localhost:5187");
-  await page.locator(".languageKey").waitFor();
-  assert.match(await page.locator(".languageKey").innerText(), /Swift 2/);
-  assert.doesNotMatch(await page.locator(".languageKey").innerText(), /Python/);
+  await page.locator(".languageKey:visible").waitFor();
+  assert.match(
+    await page.locator(".languageKey:visible").innerText(),
+    /Swift 33%/,
+  );
+  assert.doesNotMatch(
+    await page.locator(".languageKey:visible").innerText(),
+    /Python/,
+  );
   await click("Settings");
   for (const option of ["Aurora", "Rose", "Amber"]) await click(option);
   await page.reload();
@@ -408,15 +414,16 @@ try {
   const totals = [];
   for (const mode of ["Professional", "Personal", "Combined"]) {
     await click(mode);
-    assert.equal(
-      await page.locator(".workLanguage:visible").count(),
-      mode === "Personal" ? 0 : 1,
+    const key = await page.locator(".languageKey:visible").innerText();
+    assert(
+      key.includes(
+        {
+          Professional: "Java 95%",
+          Personal: "Swift 67%",
+          Combined: "Java 64%",
+        }[mode],
+      ),
     );
-    if (mode !== "Personal")
-      assert.match(
-        await page.locator(".workLanguage").innerText(),
-        /Java · 1,009 professional contributions/,
-      );
     const label = await page.locator("#activity p").innerText();
     totals.push(Number(label.split(" ")[0].replaceAll(",", "")));
     assert(
