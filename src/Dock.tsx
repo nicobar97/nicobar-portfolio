@@ -1,9 +1,9 @@
 import { useState, type CSSProperties } from "react";
 import { apps, type AppId } from "./apps";
 
-type Props = { active?: AppId; running: AppId[]; open: (id: AppId) => void };
+type Props = { active?: AppId; running: AppId[]; onSelect: (id: AppId) => void };
 
-export default function Dock({ active, running, open }: Props) {
+export default function Dock({ active, running, onSelect }: Props) {
   const [hover, setHover] = useState<AppId>();
   const index = apps.findIndex((app) => app.id === (hover ?? active));
   return (
@@ -53,7 +53,7 @@ export default function Dock({ active, running, open }: Props) {
             onFocus={(e) => {
               if (e.target.matches(":focus-visible")) setHover(id);
             }}
-            onClick={() => open(id)}
+            onClick={() => onSelect(id)}
           >
             <span style={{ color }} id={"dock-" + id}>
               <Icon aria-hidden="true" strokeWidth={1.75} />

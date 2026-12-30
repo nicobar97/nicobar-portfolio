@@ -1,1 +1,13 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40"><rect width="40" height="40" rx="10" fill="#007acc"/><path stroke="white" stroke-width="4" fill="none" d="M10 30V10l14 20V10m5 18h4"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <style>
+    path { stroke: #18181b; }
+    @media (prefers-color-scheme: dark) {
+      path { stroke: #fafafa; }
+    }
+  </style>
+  <path fill="none" stroke-width="3.5" d="
+    M11 11 H7 A4 4 0 1 1 11 7
+    V25 A4 4 0 1 1 7 21
+    H25 A4 4 0 1 1 21 25
+    V7 A4 4 0 1 1 25 11 Z"/>
+</svg>

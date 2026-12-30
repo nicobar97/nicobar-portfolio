@@ -130,7 +130,14 @@ try {
     await page.screenshot({ path: "/tmp/site" + width + ".png" });
     assert.equal(await page.locator("nav button").count(), 6);
     await click("Contact");
+    await click("Contact");
+    const contact = page.locator('article[data-app="contact"]');
+    assert.equal(await contact.getAttribute("hidden"), "");
+    await click("Contact");
+    assert(await contact.isVisible());
     await click("Minimize Contact");
+    await click("About me");
+    assert(await page.locator("article.about").isHidden());
     await click("About me");
     assert(
       await page
@@ -375,6 +382,8 @@ try {
   await page.setViewportSize({ width: 1280, height: 850 });
   await click("Terminal");
   const title = page.locator(".window.terminal .title");
+  assert(await title.isHidden());
+  await click("Terminal");
   const rect = await title.boundingBox();
   await page.mouse.move(rect.x + 240, rect.y + 20);
   await page.mouse.down();

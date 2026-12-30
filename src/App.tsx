@@ -226,6 +226,10 @@ export default function App() {
       ids.at(-1) === id ? ids : [...ids.filter((i) => i !== id), id],
     );
   }
+  function toggleDockWindow(id: AppId) {
+    if (active === id && !exits.current.has(id)) dismiss(id);
+    else open(id);
+  }
   function minimize(id: AppId) {
     setVisible((ids) => ids.filter((i) => i !== id));
   }
@@ -274,7 +278,7 @@ export default function App() {
             />
           ))}
       </main>
-      <Dock active={active} running={running} open={open} />
+      <Dock active={active} running={running} onSelect={toggleDockWindow} />
     </>
   );
 }
