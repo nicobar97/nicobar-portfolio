@@ -1,8 +1,12 @@
+:root {
+  --ocean: light-dark(#00618a, #84ddff);
+  --rose: light-dark(#98245a, #ffa0c9);
+}
 :root[data-accent="Ocean"] {
-  --accent: light-dark(#00618a, #84ddff);
+  --accent: var(--ocean);
 }
 :root[data-accent="Rose"] {
-  --accent: light-dark(#98245a, #ffa0c9);
+  --accent: var(--rose);
 }
 :root[data-term="Amber"] {
   --console: #211704f7;

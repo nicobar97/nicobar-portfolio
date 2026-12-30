@@ -597,6 +597,7 @@ try {
   }
   const charts = new Set();
   await page.locator(".overview polygon").waitFor();
+  const colors = new Set();
   const totals = [];
   for (const mode of ["Professional", "Personal", "Combined"]) {
     await click(mode);
@@ -626,6 +627,13 @@ try {
     charts.add(await chart.getAttribute("aria-label"));
     await page.waitForTimeout(460);
     assert.match(await chart.textContent(), /Commits/);
+    const color = await page.locator(".grid b").first().evaluate(
+      (el) => getComputedStyle(el).backgroundColor,
+    );
+    assert.equal(await chart.locator("g").first().evaluate(
+      (el) => getComputedStyle(el).stroke,
+    ), color);
+    colors.add(color);
 
     totals.push(Number(label.split(" ")[0].replaceAll(",", "")));
     assert(
@@ -634,6 +642,7 @@ try {
         .evaluate((el) => el.scrollWidth <= el.clientWidth),
     );
   }
+  assert.equal(colors.size, 3);
   assert.equal(charts.size, 3);
   assert.equal(totals[0] + totals[1], totals[2]);
   await page.route("**/api/github", (route) => route.fulfill({ status: 503 }));

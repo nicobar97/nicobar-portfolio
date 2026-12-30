@@ -15,7 +15,7 @@ export default function Activity() {
   const { data, days, mode, setMode, stats, split } = useActivity();
   const { total } = stats;
   return (
-    <section id="activity" aria-busy={data === undefined}>
+    <section id="activity" data-source={mode} aria-busy={data === undefined}>
       <div className="row">
         <h2 aria-label={t("GitHub activity")}>
           <FaGithub aria-hidden="true" />

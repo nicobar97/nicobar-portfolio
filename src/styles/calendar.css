@@ -1,3 +1,14 @@
+#activity[data-source="Professional"] :is(.grid, .overview svg) {
+  --accent: var(--ocean);
+}
+#activity[data-source="Personal"] :is(.grid, .overview svg) {
+  --accent: var(--rose);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .overview svg :is(g, polygon) {
+    transition: stroke 220ms, fill 220ms;
+  }
+}
 .grid {
   position: relative;
   cursor: crosshair;
