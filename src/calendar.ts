@@ -1,34 +1,49 @@
+import type { Snapshot } from "./activityTypes";
+export type { Snapshot, Days } from "./activityTypes";
+declare const __ACTIVITY_BACKUP__: Snapshot | null;
 export const accounts = ["nicobar97", "nicolobartelucci-satispay"];
-type Day = { date: string; count: number };
-
-async function load(user: string, signal: AbortSignal): Promise<Day[]> {
-  const response = await fetch(
-    "https://github-contributions-api.jogruber.de/v4/" + user + "?y=last",
-    { signal },
+const key = "nicobar.activity.v1";
+function valid(value: Snapshot) {
+  return (
+    Array.isArray(value?.days) &&
+    value.days.length >= 365 &&
+    value.days.every(
+      (d) =>
+        Number.isSafeInteger(d?.Combined) &&
+        Number.isFinite(Date.parse(d.date)),
+    ) &&
+    Array.isArray(value.languages) &&
+    (value.personal === null || Array.isArray(value.personal)) &&
+    (value.work === null || Array.isArray(value.work))
   );
-  if (!response.ok) throw Error(response.statusText);
-  const { contributions: days } = await response.json();
-  if (
-    !Array.isArray(days) ||
-    days.length < 365 ||
-    days.some(
-      (d) => !Number.isInteger(d.count) || !/^\d{4}-\d{2}-\d{2}$/.test(d.date),
-    )
-  )
-    throw Error("Invalid calendar");
-  return days;
 }
-export async function combine(signal: AbortSignal) {
-  const [personal, work] = await Promise.all(
-    accounts.map((name) => load(name, signal)),
-  );
-  return personal.map(({ date, count }, i) => {
-    if (work[i]?.date !== date) throw Error("Calendar mismatch");
-    return {
-      date,
-      Personal: count,
-      Professional: work[i].count,
-      Combined: count + work[i].count,
-    };
-  });
+export async function loadActivity(signal: AbortSignal) {
+  try {
+    const response = await fetch("/api/github", { signal });
+    if (!response.ok) throw Error("Unavailable");
+    const data: Snapshot = await response.json();
+    if (!valid(data)) throw Error("Invalid response");
+    const backup = __ACTIVITY_BACKUP__;
+    if (!data.personal && backup?.personal) {
+      data.personal = backup.personal;
+      data.personalAsOf = backup.days.at(-1)?.date;
+    }
+    if (!data.languages.length && backup) data.languages = backup.languages;
+    if (!data.work && backup) data.work = backup.work;
+    try {
+      localStorage.setItem(key, JSON.stringify(data));
+    } catch {
+      /* Storage optional */
+    }
+    return data;
+  } catch {
+    try {
+      const data: Snapshot = JSON.parse(localStorage.getItem(key) ?? "null");
+      if (valid(data)) return data;
+    } catch {
+      /* Storage optional */
+    }
+    if (__ACTIVITY_BACKUP__) return __ACTIVITY_BACKUP__;
+    throw Error("No saved activity");
+  }
 }

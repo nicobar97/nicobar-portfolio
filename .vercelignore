@@ -1,0 +1,5 @@
+.env*
+.travel-preview
+.git
+node_modules
+dist

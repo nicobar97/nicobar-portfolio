@@ -1,16 +1,20 @@
 # nicobar
 
-Run `npm ci` and `npm run dev -- --port 5187`. Build with `npm run build` and serve dist as static files. No server credentials are needed.
+Run `npm ci` and `npm run dev -- --port 5187`. Vite serves the same /api/github handler as Vercel. Static-only hosts can display the build snapshot when available.
 
 ## Adding apps
 
 Create a React component and register its unique id, label, icon, color and view in src/apps.ts. The shell handles the dock, positioning and window controls. Views can accept an open callback to launch another app. Minimizing keeps the component mounted. Closing unmounts it.
 
-Edit links and projects in src/profile.ts. The terminal includes a puzzle discoverable via ls -a. Activity loads public daily counts from github-contributions-api.jogruber.de and falls back to a GitHub link.
+Edit links and projects in src/profile.ts. The terminal includes a puzzle discoverable via ls -a. Activity fetches /api/github. Vercel caches successes for six hours, allows an hour of background revalidation and requests stale responses on errors for seven days. The browser also saves the last successful response.
+
+The function reads GitHub public contribution pages and public repository languages without credentials. A server-only GITHUB_TOKEN optionally enables GitHub GraphQL. Vite uses the local GitHub CLI when available to generate a build fallback with aggregate counts. GitHub omits personal type percentages from the public profile, so token-free deployments label that chart with its build data date. No scheduled refresh or manually edited data files are needed.
+
+For a production build with the snapshot, sign in with gh locally and run `npx vercel pull --yes --environment=production` followed by `npx vercel build --prod`. When publishing is authorized, deploy with `npx vercel deploy --prebuilt --prod`. The current Vercel project is nicobar-portfolio. Git pushes to nicobar-desktop are separate from deployment.
 
 ## Checks
 
-Run npm run lint. With Vite running on port 5187, run npx playwright install chromium then node scripts/check.mjs. The live activity check requires network access.
+Run npm run lint. With Vite running on port 5187, run npx playwright install chromium then node scripts/check.mjs. The browser suite mocks /api/github, including outages. Run node scripts/github.mjs with Node 24+ for live token-free integration checks.
 
 ## Desktop features
 

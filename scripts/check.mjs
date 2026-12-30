@@ -7,24 +7,22 @@ try {
   page.on("pageerror", console.error);
   const click = (name) =>
     page.getByRole("button", { name, exact: true }).click();
-  await page.route("https://github-contributions-api.jogruber.de/**", (route) =>
+  await page.route("**/api/github", (route) =>
     route.fulfill({
       json: {
-        contributions: Array.from({ length: 365 }, (_, i) => ({
-          date: new Date(Date.UTC(2026, 0, i + 1)).toISOString().slice(0, 10),
-          count: ((i * 17) % 23) % 7,
-        })),
+        days: Array.from({ length: 365 }, (_, i) => {
+          const count = ((i * 17) % 23) % 7;
+          return {
+            date: new Date(Date.UTC(2026, 0, i + 1)).toISOString().slice(0, 10),
+            Personal: count,
+            Professional: count,
+            Combined: count * 2,
+          };
+        }),
+        languages: ["Swift", "Swift", "Java"],
+        work: [44, 14, 17, 25],
+        personal: [0, 0, 0, 307],
       },
-    }),
-  );
-  await page.route("https://api.github.com/users/*/repos**", (route) =>
-    route.fulfill({
-      json: [
-        { language: "Swift" },
-        { language: "Swift" },
-        { language: "Java" },
-        { language: "Python", fork: true },
-      ],
     }),
   );
   await page.goto("http://localhost:5187");
@@ -580,6 +578,14 @@ try {
   }
   assert.equal(charts.size, 3);
   assert.equal(totals[0] + totals[1], totals[2]);
+  await page.route("**/api/github", (route) => route.fulfill({ status: 503 }));
+  await page.reload();
+  await page.locator(".grid").waitFor();
+  await page.evaluate(() => localStorage.removeItem("nicobar.activity.v1"));
+  await page.reload();
+  await page.getByText("Activity is temporarily unavailable.").waitFor();
+  await click("Terminal");
+  await page.getByLabel("Terminal command").waitFor();
   console.log(totals);
 } finally {
   await browser.close();

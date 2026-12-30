@@ -6,17 +6,22 @@ import SegmentedControl from "./SegmentedControl";
 import { useEffect, useState } from "react";
 import { ArrowUpRight } from "lucide-react";
 
-import { accounts, combine } from "./calendar";
+import { accounts, loadActivity, type Snapshot } from "./calendar";
 const modes = ["Professional", "Combined", "Personal"] as const;
 export default function Activity() {
-  const [days, setDays] = useState<Awaited<ReturnType<typeof combine>>>([]);
+  const [data, setData] = useState<Snapshot | null>();
+  const days = data?.days ?? [];
   const [mode, setMode] = useState<(typeof modes)[number]>("Combined");
   useEffect(() => {
     const controller = new AbortController();
-    combine(AbortSignal.any([controller.signal, AbortSignal.timeout(9000)]))
-      .then(setDays)
+    loadActivity(
+      AbortSignal.any([controller.signal, AbortSignal.timeout(9000)]),
+    )
+      .then((value) => {
+        if (!controller.signal.aborted) setData(value);
+      })
       .catch(() => {
-        /* Keep profile links available offline. */
+        if (!controller.signal.aborted) setData(null);
       });
     return () => controller.abort();
   }, []);
@@ -45,12 +50,27 @@ export default function Activity() {
           <ContributionGrid days={days} mode={mode} />
         </>
       )}
-      <Languages
-        mode={mode}
-        personal={days.reduce((n, d) => n + d.Personal, 0)}
-        professional={days.reduce((n, d) => n + d.Professional, 0)}
-      />
-      {!!days.length && <Overview days={days} mode={mode} />}
+      {data === null && (
+        <div role="status">Activity is temporarily unavailable.</div>
+      )}
+      {data && (
+        <>
+          {" "}
+          <Languages
+            languages={data.languages}
+            mode={mode}
+            personal={days.reduce((n, d) => n + d.Personal, 0)}
+            professional={days.reduce((n, d) => n + d.Professional, 0)}
+          />
+          <Overview
+            days={days}
+            mode={mode}
+            personalAsOf={data.personalAsOf}
+            personal={data.personal}
+            professional={data.work}
+          />{" "}
+        </>
+      )}
       <div className="profiles">
         <a
           href={

@@ -1,6 +1,6 @@
 import { useState, type PointerEvent } from "react";
-import type { combine } from "./calendar";
-type Days = Awaited<ReturnType<typeof combine>>;
+import type { Days } from "./calendar";
+
 const format = new Intl.DateTimeFormat("en-US", {
   weekday: "short",
   month: "short",

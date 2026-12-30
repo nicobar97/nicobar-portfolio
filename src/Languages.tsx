@@ -1,6 +1,3 @@
-import { useState, useEffect } from "react";
-import { accounts } from "./calendar";
-type Repo = { fork: boolean; language: string | null };
 type Mix = [string, number][];
 const colors: Record<string, string> = {
   Java: "#ffae66",
@@ -14,14 +11,13 @@ const work: Mix = [
   ["Java", 0.95],
   ["Other", 0.05],
 ];
-function distribution(repos: Repo[]): Mix {
+function distribution(languages: string[]): Mix {
   const counts = new Map<string, number>();
   let total = 0;
-  for (const { fork, language } of repos)
-    if (!fork && language) {
-      total++;
-      counts.set(language, (counts.get(language) ?? 0) + 1);
-    }
+  for (const language of languages) {
+    total++;
+    counts.set(language, (counts.get(language) ?? 0) + 1);
+  }
   return Array.from(counts, ([name, count]) => [name, count / total]);
 }
 function weighted(items: Mix, personal: number, professional: number): Mix {
@@ -46,36 +42,18 @@ function summarize(mix: Mix) {
   return top;
 }
 type Props = {
+  languages: string[];
   mode: "Professional" | "Combined" | "Personal";
   personal: number;
   professional: number;
 };
-export default function Languages({ mode, personal, professional }: Props) {
-  const [items, set] = useState<[string, number][]>([]);
-  useEffect(() => {
-    const controller = new AbortController();
-    async function read() {
-      const repos: Repo[] = [];
-      for (let page = 1; ; page++) {
-        const response = await fetch(
-          "https://api.github.com/users/" +
-            accounts[0] +
-            "/repos?per_page=100&page=" +
-            page,
-          { signal: controller.signal },
-        );
-        if (!response.ok) return;
-        const batch: Repo[] = await response.json();
-        repos.push(...batch);
-        if (batch.length < 100) break;
-      }
-      set(distribution(repos));
-    }
-    read().catch(() => {
-      /* The contribution graph works independently. */
-    });
-    return () => controller.abort();
-  }, []);
+export default function Languages({
+  languages,
+  mode,
+  personal,
+  professional,
+}: Props) {
+  const items = distribution(languages);
   const mixes = {
     Professional: work,
     Personal: items,

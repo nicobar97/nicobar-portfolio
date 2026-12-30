@@ -1,7 +1,5 @@
 import { useEffect, useRef, useState, useMemo } from "react";
-declare const __PERSONAL_COUNTS__: number[] | null;
-import type { combine } from "./calendar";
-declare const __WORK_SPLIT__: number[] | null;
+import type { Days } from "./calendar";
 const labels = ["Code review", "Issues", "Pull requests", "Commits"];
 function Breakdown({ target }: { target: number[] }) {
   const current = useRef([0, 0, 0, 0]);
@@ -80,12 +78,18 @@ function Breakdown({ target }: { target: number[] }) {
     </svg>
   );
 }
-type Days = Awaited<ReturnType<typeof combine>>;
+
 export default function Overview({
   days,
   mode,
+  personal,
+  professional,
+  personalAsOf,
 }: {
   days: Days;
+  personalAsOf?: string;
+  personal: number[] | null;
+  professional: number[] | null;
   mode: Exclude<keyof Days[number], "date">;
 }) {
   let active = 0,
@@ -102,8 +106,6 @@ export default function Overview({
     peak = Math.max(peak, count);
   }
   const split = useMemo(() => {
-    const personal = __PERSONAL_COUNTS__,
-      professional = __WORK_SPLIT__;
     const counts =
       mode === "Personal"
         ? personal
@@ -116,7 +118,7 @@ export default function Overview({
     return counts && total
       ? counts.map((v) => (100 * v) / total)
       : [0, 0, 0, 0];
-  }, [mode, work]);
+  }, [mode, work, personal, professional]);
   return (
     <section className="overview" aria-label="Activity overview">
       <div className="overviewBody">
@@ -144,7 +146,9 @@ export default function Overview({
               : mode === "Professional"
                 ? "Professional · GitHub"
                 : mode === "Personal"
-                  ? "Personal · known types only"
+                  ? personalAsOf
+                    ? "Personal · known types " + personalAsOf
+                    : "Personal · known types only"
                   : "Combined · estimated from known types"}
           </figcaption>
         </figure>
