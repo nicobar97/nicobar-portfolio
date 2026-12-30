@@ -35,7 +35,7 @@ export default function Activity() {
       </div>
       {!!days.length && (
         <>
-          <p aria-live="polite">
+          <p key={mode} aria-live="polite">
             {days.reduce((sum, d) => sum + d[mode], 0).toLocaleString("en-US")}{" "}
             contributions in the last year
           </p>

@@ -1224,3 +1224,141 @@ main {
     max-height: none;
   }
 }
+
+@media (prefers-reduced-motion: no-preference) {
+  .spot,
+  .spot::backdrop {
+    transition:
+      opacity 0.17s,
+      translate 0.22s,
+      display 0.22s allow-discrete,
+      overlay 0.22s allow-discrete;
+  }
+  .spot:not([open]),
+  .spot:not([open])::backdrop {
+    opacity: 0;
+  }
+  .spot:not([open]) {
+    translate: 0 -10px;
+  }
+  @starting-style {
+    .spot[open],
+    .spot[open]::backdrop {
+      opacity: 0;
+    }
+    .spot[open] {
+      translate: 0 -10px;
+    }
+  }
+  header button,
+  .settings button,
+  #hits button,
+  .now summary,
+  .channels a,
+  .guestLink,
+  .log a,
+  .social a,
+  #activity a,
+  #activity button,
+  .arcade button {
+    transition:
+      color 0.18s,
+      background-color 0.2s,
+      scale 0.16s,
+      translate 0.18s,
+      transform 0.2s,
+      opacity 0.18s;
+  }
+  :is(header, .content, .spot) :is(button:enabled, a, summary):active {
+    scale: 0.95;
+  }
+  :is(header, .content, .spot) :is(button:enabled, a, summary):focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 3px;
+  }
+  .title:active {
+    cursor: grabbing;
+  }
+  .window.active .title {
+    animation: focus-window 0.28s ease-out;
+  }
+  .wallpaper,
+  .wallpaper > g {
+    transition: filter 0.48s;
+  }
+  .wallpaper stop {
+    transition: stop-color 0.48s;
+  }
+  .terminal form {
+    transition:
+      border-color 0.2s,
+      box-shadow 0.2s;
+  }
+  .terminal form:focus-within {
+    box-shadow: 0 0 0 3px #bfaff51a;
+  }
+  .window.terminal > .content,
+  .terminal :is(label, .entry, strong) {
+    transition:
+      background-color 0.28s,
+      color 0.28s;
+  }
+  .now::details-content {
+    overflow: hidden;
+    interpolate-size: allow-keywords;
+    block-size: 0;
+    opacity: 0;
+    transition:
+      block-size 0.3s ease,
+      opacity 0.25s,
+      content-visibility 0.3s allow-discrete;
+  }
+  .now[open]::details-content {
+    block-size: auto;
+    opacity: 1;
+  }
+  .channels a,
+  .signal,
+  #activity p,
+  .game > strong,
+  .tiles,
+  .pairs {
+    animation: rise 0.24s ease-out backwards;
+  }
+  .channels a:nth-child(even) {
+    animation-delay: 0.06s;
+  }
+  .pairs button span {
+    animation: flip-card 0.22s ease-out;
+  }
+  .tiles button[aria-pressed="true"] {
+    animation: pop 0.2s;
+  }
+  .badge svg,
+  .guestLink svg,
+  .profiles svg {
+    transition: transform 0.23s;
+  }
+  .channels a:hover .badge svg {
+    transform: rotate(-8deg) scale(1.09);
+  }
+  .guestLink:hover svg:last-child,
+  .profiles a:hover svg {
+    transform: translate(2px, -2px);
+  }
+  .now summary:hover,
+  header button:hover {
+    translate: 0 -1px;
+  }
+}
+@keyframes focus-window {
+  from {
+    background: #ffffff25;
+  }
+}
+@keyframes flip-card {
+  from {
+    transform: rotateY(85deg);
+    opacity: 0.2;
+  }
+}

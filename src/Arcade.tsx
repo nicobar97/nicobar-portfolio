@@ -48,7 +48,7 @@ function Pairs() {
               }
               onClick={() => pick(i)}
             >
-              {visible ? value : "?"}
+              <span key={String(visible)}>{visible ? value : "?"}</span>
             </button>
           );
         })}
@@ -74,7 +74,9 @@ function Relay() {
     <>
       <strong>Signal relay · Target {goal}</strong>
       <p>Start at 1. Reach the target in five moves or fewer.</p>
-      <div className="signal">{path.join(" → ")}</div>
+      <div key={path.length} className="signal">
+        {path.join(" → ")}
+      </div>
       <div className="operations">
         {[
           ["Add 3", current + 3],

@@ -21,6 +21,7 @@ try {
     "html[data-wall=Twilight][data-accent=Violet][data-term=Dusk]",
   );
   await page.locator(".now summary").click();
+  await page.locator(".now p").waitFor();
   const nowText = await page.locator(".now p").innerText();
   assert(nowText.includes("keyboard"));
   await page.locator(".now summary").click();
