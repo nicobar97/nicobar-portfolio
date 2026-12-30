@@ -1,0 +1,46 @@
+#activity[aria-busy="true"] {
+  --placeholder: color-mix(in srgb, var(--ink) 14%, transparent);
+}
+#activity .loadingLine {
+  background: linear-gradient(var(--placeholder) 0 0) left center / 100% 0.72em
+    no-repeat;
+  border-radius: 8px;
+  width: min(65%, 250px);
+}
+#activity .loadingCalendar b,
+.loadingLanguages .meter {
+  background: var(--placeholder);
+  border-radius: 2px;
+}
+#activity .loadingLanguages span.loadingLine {
+  width: 80%;
+}
+#activity .loadingOverview dd.loadingLine {
+  width: 40%;
+}
+#activity .loadingOverview figcaption {
+  margin: auto;
+}
+.loadingOverview svg {
+  color: var(--placeholder);
+}
+@media (prefers-reduced-motion: no-preference) {
+  #activity[aria-busy="true"] > [aria-hidden="true"] {
+    animation: activity-pulse 1.4s ease-in-out infinite alternate;
+  }
+  @keyframes activity-pulse {
+    from {
+      opacity: 0.55;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+}
+@media (max-width: 700px) {
+  @container (max-width:335px) {
+    #activity .languageKey {
+      min-height: calc(2lh + 4px);
+    }
+  }
+}

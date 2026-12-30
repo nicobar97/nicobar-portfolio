@@ -1,3 +1,4 @@
+import ActivitySkeleton from "./ActivitySkeleton";
 import { useUI } from "./i18n";
 import ContributionGrid from "./ContributionGrid";
 import Overview from "./Overview";
@@ -29,13 +30,13 @@ export default function Activity() {
     return () => controller.abort();
   }, []);
   return (
-    <section id="activity">
+    <section id="activity" aria-busy={data === undefined}>
       <div className="row">
         <h2 aria-label={t("GitHub activity")}>
           <FaGithub aria-hidden="true" />
           <span>{t("GitHub activity")}</span>
         </h2>
-        {!!days.length && (
+        {data !== null && (
           <SegmentedControl
             label={t("Contribution source")}
             options={modes}
@@ -45,6 +46,7 @@ export default function Activity() {
           />
         )}
       </div>
+      {data === undefined && <ActivitySkeleton />}
       {!!days.length && (
         <>
           <p key={mode} aria-live="polite">
