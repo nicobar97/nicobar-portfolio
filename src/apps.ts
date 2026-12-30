@@ -1,5 +1,4 @@
-import Experiences from "./Experiences";
-import Files from "./Files";
+import { lazy } from "react";
 import { BriefcaseBusiness, FolderOpen } from "lucide-react";
 import {
   CircleUserRound,
@@ -11,6 +10,8 @@ import { About, Contact } from "./ProfileViews";
 import Activity from "./Activity";
 import Terminal from "./Terminal";
 
+const Experiences = lazy(() => import("./Experiences"));
+const Files = lazy(() => import("./Files"));
 export const apps = [
   {
     id: "about",

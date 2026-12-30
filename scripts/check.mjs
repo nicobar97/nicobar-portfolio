@@ -31,7 +31,9 @@ try {
   await click("Wallpaper time");
   const slider = page.getByRole("slider", { name: "Wallpaper time" });
   await slider.press("Home");
-  await page.waitForSelector('.wallpaper[data-phase="night"][data-preview="true"]');
+  await page.waitForSelector(
+    '.wallpaper[data-phase="night"][data-preview="true"]',
+  );
   assert(await page.locator("article.about").isHidden());
   await slider.fill("720");
   await page.waitForSelector('.wallpaper[data-phase="day"]');
@@ -58,7 +60,10 @@ try {
   assert(await page.locator(".wallpaper .pagoda").isVisible());
   assert.equal(await page.locator(".pagoda use").count(), 5);
   await click("Midnight");
-  assert.equal(await page.locator("html").getAttribute("data-wall"), "Midnight");
+  assert.equal(
+    await page.locator("html").getAttribute("data-wall"),
+    "Midnight",
+  );
   assert.notEqual(await glass(), dark);
   assert(
     await page
@@ -76,7 +81,10 @@ try {
   const original = await profile.innerText();
   await click("Italiano");
   await page.waitForSelector('html[lang="it"] article[aria-label="Chi sono"]');
-  assert.equal(await profile.innerText(), original);
+  assert.equal(
+    await profile.innerText(),
+    original.replace("Projects", "Progetti"),
+  );
   await page.keyboard.press("Escape");
   await click("Lavoro");
   await click("Lingua · Italiano");
@@ -117,6 +125,7 @@ try {
   assert.equal(await page.locator(".intro details").count(), 0);
   await page.emulateMedia({ reducedMotion: "reduce" });
   await click("Experiences");
+  await page.locator(".career").waitFor();
   assert.equal(await page.locator(".career details").count(), 3);
   await page.locator(".career summary").nth(1).click();
   assert.match(await page.locator(".career").innerText(), /500 monthly/);

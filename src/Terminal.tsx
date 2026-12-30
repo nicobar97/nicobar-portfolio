@@ -1,10 +1,10 @@
 import { gameKeys, type Game } from "./games";
-import { flushSync } from "react-dom";
+import { lazy } from "react";
 import { useRef, useState, useEffect, useLayoutEffect } from "react";
 import { ArrowUp, Trash2 } from "lucide-react";
 import { projects, socials, guestbook } from "./profile";
 import type { AppId } from "./apps";
-import Arcade from "./Arcade";
+const Arcade = lazy(() => import("./Arcade"));
 
 import { execute, complete, home, prompt, type Result } from "./shell";
 type Entry = { cmd: string; dir: string; result: Result };
@@ -107,10 +107,10 @@ export default function Terminal({
         : [...entries.slice(-39), { cmd, dir: cwd, result }],
     );
     if (result.developerApp) {
-      flushSync(() => open("files"));
-      window.dispatchEvent(
-        new CustomEvent("developer:open", { detail: result.developerApp }),
-      );
+      const hash = "#/" + result.developerApp;
+      if (location.hash === hash)
+        window.dispatchEvent(new HashChangeEvent("hashchange"));
+      else location.hash = hash;
     } else if (result.view === "activity") open("activity");
     else input.current?.focus({ preventScroll: true });
   }

@@ -1,3 +1,4 @@
+import { WindowContent } from "./WindowContent";
 import { destination } from "./destination";
 import { useEffectEvent } from "react";
 import { useUI } from "./i18n";
@@ -182,7 +183,9 @@ function WindowFrame({
         className="content"
         lang={id === "terminal" || id === "about" ? "en" : undefined}
       >
-        <View active={active} open={open} close={close} />
+        <WindowContent name={name}>
+          <View active={active} open={open} close={close} />
+        </WindowContent>
       </div>
       {!full &&
         edges.map((edge) => (

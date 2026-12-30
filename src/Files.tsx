@@ -31,8 +31,11 @@ export default function Files() {
   const [active, select] = useState<Project | undefined>(
     target?.app === "files" ? target.project : undefined,
   );
-  const [folder, enter] = useState(target?.app === "files" ? "Projects" : "");
-  const [file, read] = useState("");
+  const tool = target?.app === "files" ? target.developer : undefined;
+  const [folder, enter] = useState(
+    tool ? "Developer" : target?.app === "files" ? "Projects" : "",
+  );
+  const [file, read] = useState(tool ?? "");
   const [attempt, guess] = useState("");
   const [unlocked, unlock] = useState(false);
   const entries = Array.from(documents.keys()).filter(
@@ -44,25 +47,15 @@ export default function Files() {
     guess("");
   }
   useEffect(() => {
-    function launch(event: Event) {
-      const path = (event as CustomEvent<string>).detail;
-      if (!documents.has(path)) return;
-      select(undefined);
-      enter("Developer");
-      read(path);
-    }
     function follow() {
       const link = destination();
       if (link?.app !== "files") return;
-      navigate("Projects");
+      navigate(link.developer ? "Developer" : "Projects");
+      if (link.developer) read(link.developer);
       select(link.project);
     }
     window.addEventListener("hashchange", follow);
-    window.addEventListener("developer:open", launch);
-    return () => {
-      window.removeEventListener("hashchange", follow);
-      window.removeEventListener("developer:open", launch);
-    };
+    return () => window.removeEventListener("hashchange", follow);
   }, []);
   if (!active)
     return (
