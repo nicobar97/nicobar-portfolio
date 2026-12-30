@@ -97,7 +97,6 @@
     .desktop:hover {
       transform: scale(1.14);
     }
-    .social a:hover,
     .shortcuts button:hover,
     .brand:hover {
       transform: translateY(-2px);

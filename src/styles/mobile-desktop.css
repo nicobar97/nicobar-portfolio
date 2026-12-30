@@ -31,6 +31,8 @@
     margin-top: 6px;
   }
   .intro .social a {
+    padding: 0 3px;
+    margin: 0 -3px;
     min-height: 22px;
   }
   .intro .technology {
