@@ -80,7 +80,7 @@ export default function Settings({
           <input
             type="range"
             min={0}
-            max={65}
+            max={90}
             step={5}
             value={prefs.Transparency}
             aria-valuetext={prefs.Transparency + "%"}

@@ -13,7 +13,7 @@ function read() {
       ...defaults,
       ...JSON.parse(localStorage.getItem(key) ?? "{}"),
     } as typeof defaults;
-    if (!Number.isFinite(prefs.Transparency) || prefs.Transparency < 0 || prefs.Transparency > 65)
+    if (!Number.isFinite(prefs.Transparency) || prefs.Transparency < 0 || prefs.Transparency > 90)
       prefs.Transparency = defaults.Transparency;
     return prefs;
   } catch {

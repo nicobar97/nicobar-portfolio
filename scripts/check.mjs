@@ -43,6 +43,9 @@ try {
   await click("Settings");
   const transparency = page.getByRole("slider", { name: "Window transparency" });
   assert.equal(await transparency.inputValue(), "50");
+  await transparency.press("End");
+  assert.equal(await transparency.inputValue(), "90");
+  await click("Reset defaults");
   await transparency.press("ArrowRight");
   assert.equal(await transparency.inputValue(), "55");
   const appearance = () =>
