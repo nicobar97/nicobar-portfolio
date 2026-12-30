@@ -1,5 +1,12 @@
 import { useState } from "react";
-import { ChevronLeft, ArrowUpRight, FolderOpen } from "lucide-react";
+import {
+  ChevronLeft,
+  ArrowUpRight,
+  House,
+  FileSymlink,
+  BookOpen,
+  ChevronRight,
+} from "lucide-react";
 import { projects } from "./profile";
 
 type Project = (typeof projects)[number];
@@ -8,23 +15,59 @@ function screenshot({ id }: Project) {
 }
 export default function Files() {
   const [active, select] = useState<Project>();
+  const [inside, enter] = useState(false);
   if (!active)
     return (
       <section className="finder">
-        <h2>
-          <FolderOpen size={22} /> Personal projects
-        </h2>
-        <div className="folders">
-          {projects.map((project) => (
-            <button key={project.id} onClick={() => select(project)}>
-              <span className="folderArt">
-                <img src={screenshot(project)} alt="" />
-              </span>
-              {project.name}
-              <small>{project.stack}</small>
-            </button>
-          ))}
+        <div className="filePath">
+          <button onClick={() => enter(false)}>
+            <House size={16} />
+            Home
+          </button>
+          {inside && (
+            <>
+              <ChevronRight size={14} />
+              Projects
+            </>
+          )}
         </div>
+        {inside ? (
+          <div className="fileList">
+            {projects.map((project) => (
+              <div key={project.id} className="fileRow">
+                <a
+                  href={project.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={project.name + ".url"}
+                >
+                  <FileSymlink size={28} />
+                  <span>
+                    {project.name}.url
+                    <small>{new URL(project.url).hostname}</small>
+                  </span>
+                  <ArrowUpRight size={15} />
+                </a>
+                <button
+                  aria-label={"Read about " + project.name}
+                  onClick={() => select(project)}
+                >
+                  <BookOpen size={15} />
+                  README
+                </button>
+              </div>
+            ))}
+          </div>
+        ) : (
+          <div className="folders">
+            <button aria-label="Projects" onClick={() => enter(true)}>
+              <span className="folderArt">
+                <img src="/projects/atlas.jpg" alt="" />
+              </span>
+              Projects<small>{projects.length} shortcuts</small>
+            </button>
+          </div>
+        )}
       </section>
     );
   return (

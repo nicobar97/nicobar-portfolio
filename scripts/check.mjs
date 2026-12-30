@@ -130,8 +130,13 @@ try {
   await click("Restore Activity");
   await click("About me");
   await click("Files");
+  await click("Projects");
+  assert.equal(await page.locator(".fileRow").count(), 4);
   for (const name of ["Fuda Cards", "Redline", "Kotoba", "Straw Hat Atlas"]) {
-    await page.locator(".folders button").filter({ hasText: name }).click();
+    const file = page.getByRole("link", { name: name + ".url" });
+    assert.match(await file.getAttribute("href"), /^https:\/\//);
+    assert.equal(await file.getAttribute("target"), "_blank");
+    await click("Read about " + name);
     await page.locator(".readme img").evaluate((img) => img.decode());
     assert.match(
       await page.locator(".readme").innerText(),
@@ -139,6 +144,8 @@ try {
     );
     await click("Projects");
   }
+  await click("Home");
+  await page.locator(".folders").waitFor();
   await click("Close Files");
   await page.keyboard.press("Meta+k");
   const box = page.getByRole("combobox");
