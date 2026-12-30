@@ -57,6 +57,13 @@ for (const engine of [chromium, webkit]) {
         [0, 0, 0, 0, 0, 0],
         engine.name() + " " + width + "x" + height,
       );
+      await click("Experiences");
+      await page.locator(".career").waitFor();
+      const scroll = await page.locator("article.experiences .content").evaluate((el) => {
+        el.scrollTop = 100;
+        return [el.scrollWidth - el.clientWidth, el.scrollTop > 0, getComputedStyle(el).overflowX];
+      });
+      assert.deepEqual(scroll, [0, true, "hidden"], engine.name() + " " + width);
     }
   } finally {
     await browser.close();

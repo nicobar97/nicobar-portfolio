@@ -86,7 +86,9 @@ main {
   opacity: 1;
 }
 .content {
-  overflow: auto;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior-x: none;
   max-height: calc(100dvh - 240px);
   overflow-wrap: anywhere;
 }

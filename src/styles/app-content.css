@@ -32,7 +32,9 @@
 }
 .log {
   height: 175px;
-  overflow: auto;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior-x: none;
   padding: 24px 30px 8px;
   white-space: pre-wrap;
   overflow-wrap: anywhere;
