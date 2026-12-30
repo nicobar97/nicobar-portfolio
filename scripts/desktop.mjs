@@ -51,7 +51,9 @@ try {
   await page.locator("article.files .controls button:focus").waitFor();
   await page.keyboard.press("Enter");
   await page.locator("nav button[data-app-id=files]:focus").waitFor();
-  await page.locator(".projectShortcut").click();
+  await page.locator(".projectShortcut").focus();
+  await page.keyboard.press("Enter");
+  await page.locator("article.files:focus").waitFor();
   await page.locator("article.files.active .fileList").waitFor();
   assert.equal(await page.locator(".fileRow").count(), 4);
   await click("Close Files");

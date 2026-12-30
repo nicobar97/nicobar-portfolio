@@ -342,7 +342,7 @@ function Desktop({
   }
   const follow = useEffectEvent(() => {
     const target = destination();
-    if (target) open(target.app);
+    if (target) launch(target.app);
   });
   useEffect(() => {
     window.addEventListener("hashchange", follow);
