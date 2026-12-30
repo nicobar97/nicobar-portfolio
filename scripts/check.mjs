@@ -47,12 +47,13 @@ try {
     await page.locator(".technology small").allTextContents(),
     languages,
   );
-  await page.locator(".degree summary").click();
-  assert.match(
-    await page.locator(".degree div").innerText(),
-    /Bologna[\s\S]*2022[\s\S]*2019/,
-  );
-  await page.locator(".degree summary").click();
+  assert.equal(await page.locator(".intro details").count(), 0);
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await click("Experiences");
+  assert.equal(await page.locator(".career details").count(), 3);
+  await page.locator(".career summary").nth(1).click();
+  assert.match(await page.locator(".career").innerText(), /500 monthly/);
+  await click("Close Experiences");
   const pitch = await page.locator(".intro p").innerText();
   assert(pitch.includes("full-stack products"));
   for (const width of [1440, 430, 390, 320]) {
@@ -123,7 +124,7 @@ try {
         ),
     );
     await page.screenshot({ path: "/tmp/site" + width + ".png" });
-    assert.equal(await page.locator("nav button").count(), 5);
+    assert.equal(await page.locator("nav button").count(), 6);
     await click("Contact");
     await click("Minimize Contact");
     await click("About me");

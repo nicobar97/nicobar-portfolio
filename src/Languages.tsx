@@ -98,7 +98,7 @@ export default function Languages({ mode, personal, professional }: Props) {
           />
         ))}
       </div>
-      <div className="languageKey">
+      <div className="languageKey" key={"labels-" + mode}>
         {parts.map(([name]) => (
           <span key={name}>
             <span style={{ background: colors[name] ?? "#53c8a9" }} />

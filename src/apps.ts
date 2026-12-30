@@ -1,5 +1,6 @@
+import Experiences from "./Experiences";
 import Files from "./Files";
-import { FolderOpen } from "lucide-react";
+import { BriefcaseBusiness, FolderOpen } from "lucide-react";
 import {
   CircleUserRound,
   TerminalSquare,
@@ -24,6 +25,13 @@ export const apps = [
     name: "Files",
     Icon: FolderOpen,
     View: Files,
+  },
+  {
+    id: "experiences",
+    name: "Experiences",
+    Icon: BriefcaseBusiness,
+    color: "#ffacbb",
+    View: Experiences,
   },
   {
     id: "terminal",

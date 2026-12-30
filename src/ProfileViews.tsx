@@ -1,7 +1,7 @@
 import { FaJava, FaPython } from "react-icons/fa6";
 import { SiTypescript, SiSwift } from "react-icons/si";
-import { GraduationCap, ChevronDown } from "lucide-react";
-import { technologies, education, about, socials, guestbook } from "./profile";
+
+import { technologies, about, socials, guestbook } from "./profile";
 const icons = {
   Java: FaJava,
   Python: FaPython,
@@ -29,20 +29,6 @@ export function About() {
           );
         })}
       </div>
-      <details
-        className="degree"
-        onToggle={(event) => {
-          if (event.currentTarget.open)
-            event.currentTarget.scrollIntoView({ block: "nearest" });
-        }}
-      >
-        <summary>
-          <GraduationCap size={17} />
-          Education
-          <ChevronDown size={14} />
-        </summary>
-        <div>{education}</div>
-      </details>
       <div className="social">
         {Object.entries(socials).map(([name, url]) => (
           <a key={name} href={url}>
