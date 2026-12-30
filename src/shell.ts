@@ -1,3 +1,4 @@
+import { folders, documents, puzzleAnswer } from "./library";
 import {
   projects,
   socials,
@@ -10,6 +11,14 @@ import {
 export const home = "/home/nicobar";
 const stack = technologies.join(" · ");
 const files = new Map<string, string>([
+  ...Array.from(documents, ([path, content]): [string, string] => [
+    home + "/" + path.replace(/^Projects\//, "projects/"),
+    content,
+  ]),
+  [
+    home + "/.clue",
+    "What Italian coffee does sudo report incidents to? Try sudo ls.",
+  ],
   [home + "/about.txt", about],
   [home + "/skills.txt", stack],
   [home + "/education.txt", education],
@@ -27,7 +36,13 @@ const files = new Map<string, string>([
     [name, desc, url].join("\n"),
   ]),
 ]);
-const dirs = ["/", "/home", home, home + "/projects"];
+const dirs = [
+  "/",
+  "/home",
+  home,
+  home + "/projects",
+  ...folders.slice(1).map((folder) => home + "/" + folder),
+];
 const manuals = new Map(
   Object.entries({
     help: "help — portfolio and shell commands",
@@ -62,7 +77,13 @@ function resolve(cwd: string, arg: string) {
     if (piece === "..") parts.pop();
     else if (piece && piece !== ".") parts.push(piece);
   }
-  return "/" + parts.join("/");
+  const candidate = "/" + parts.join("/");
+  if (files.has(candidate) || dirs.includes(candidate)) return candidate;
+  return (
+    [...dirs, ...files.keys()].find(
+      (path) => path.toLowerCase() === candidate.toLowerCase(),
+    ) ?? candidate
+  );
 }
 function filePath(cwd: string, arg: string) {
   const direct = resolve(cwd, arg);
@@ -73,7 +94,7 @@ function filePath(cwd: string, arg: string) {
     dirs.includes(direct)
   )
     return direct;
-  const candidate = home + "/projects/" + arg;
+  const candidate = resolve(home + "/projects", arg);
   return files.has(candidate) ? candidate : direct;
 }
 function children(path: string) {
@@ -170,6 +191,12 @@ export function execute(raw: string, cwd: string, history: string[]): Result {
     (word) => word.replace(/^(['"])(.*)\1$/, "$2"),
   );
   const cmd = first?.toLowerCase();
+  if (
+    (cmd === "open" || cmd === "cat") &&
+    args.length > 1 &&
+    files.has(filePath(cwd, args.join(" ")))
+  )
+    args.splice(0, args.length, args.join(" "));
   const target = resolve(cwd, args.at(-1) ?? ".");
   const missing = (path: string) =>
     cmd +
@@ -180,6 +207,12 @@ export function execute(raw: string, cwd: string, history: string[]): Result {
   const text = (value: string) => ({ text: value });
   const usage = () => text(manuals.get(cmd) ?? "Try help");
   switch (cmd) {
+    case "unlock":
+      return text(
+        args[0]?.toLowerCase() === puzzleAnswer
+          ? "Access granted. Run arcade."
+          : "Try cat ~/.clue",
+      );
     case "help":
       return text(
         "Portfolio   about  skills  education  projects  stack\nConnect     contact  activity  guestbook\nFiles       ls  cd  pwd  tree  cat  open  grep  head  tail  wc\nSystem      whoami  hostname  uname  uptime  date\nShell       echo  history  man  clear  exit\n\nTry “cd projects”, then “ls”. Tab completes names.\nHint: ls -a reveals hidden files.",
@@ -274,6 +307,7 @@ export function execute(raw: string, cwd: string, history: string[]): Result {
       const file = files.get(path);
       if (!file) return text(missing(path));
       if (path === home + "/contact.txt") return { view: "contact" };
+      if (path.endsWith(".url")) return { link: file, text: name(path) };
       if (path.startsWith(home + "/projects/")) {
         const [title, , link] = file.split("\n");
         return { ...execute("projects " + title, cwd, history), link };

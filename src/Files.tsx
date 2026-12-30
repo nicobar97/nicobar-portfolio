@@ -1,3 +1,11 @@
+import { documents, folders, bookmarks, puzzleAnswer, card } from "./library";
+import {
+  FileText,
+  LockKeyhole,
+  Download,
+  ContactRound,
+  Globe,
+} from "lucide-react";
 import { useState } from "react";
 import {
   ChevronLeft,
@@ -7,7 +15,7 @@ import {
   BookOpen,
   ChevronRight,
 } from "lucide-react";
-import { projects } from "./profile";
+import { projects, socials } from "./profile";
 
 type Project = (typeof projects)[number];
 function screenshot({ id }: Project) {
@@ -15,23 +23,100 @@ function screenshot({ id }: Project) {
 }
 export default function Files() {
   const [active, select] = useState<Project>();
-  const [inside, enter] = useState(false);
+  const [folder, enter] = useState("");
+  const [file, read] = useState("");
+  const [attempt, guess] = useState("");
+  const [unlocked, unlock] = useState(false);
+  const entries = Array.from(documents.keys()).filter(
+    (path) => path.split("/").slice(0, -1).join("/") === folder,
+  );
+  function navigate(path: string) {
+    enter(path);
+    read("");
+    guess("");
+  }
   if (!active)
     return (
       <section className="finder">
         <div className="filePath">
-          <button onClick={() => enter(false)}>
+          <button onClick={() => navigate("")}>
             <House size={16} />
             Home
           </button>
-          {inside && (
+          {folder && (
             <>
               <ChevronRight size={14} />
-              Projects
+              <button onClick={() => navigate(folder)}>{folder}</button>
             </>
           )}
         </div>
-        {inside ? (
+        {file ? (
+          <div className="documentPage" key={file}>
+            <h2>{file.split("/").at(-1)}</h2>
+            {file.endsWith(".html") ? (
+              bookmarks.map(([title, url]) => (
+                <a
+                  key={title}
+                  href={url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  {title}
+                  <ArrowUpRight size={15} />
+                </a>
+              ))
+            ) : file.endsWith(".vcf") ? (
+              <>
+                <p>
+                  Nicolò Bartelucci
+                  <br />
+                  {socials.Email.slice(7)}
+                </p>
+                <a
+                  download="Contact.vcf"
+                  href={
+                    "data:text/vcard;charset=utf-8," + encodeURIComponent(card)
+                  }
+                >
+                  <Download size={17} />
+                  Save contact
+                </a>
+              </>
+            ) : file === ".secrets" ? (
+              unlocked ? (
+                <p role="status">
+                  ☕ Access granted. Run arcade in Terminal for three hidden
+                  games.
+                </p>
+              ) : (
+                <>
+                  <p>{documents.get(file)}</p>
+                  <form
+                    onSubmit={(e) => {
+                      e.preventDefault();
+                      const value = String(
+                        new FormData(e.currentTarget).get("code"),
+                      );
+                      unlock(value.trim().toLowerCase() === puzzleAnswer);
+                      guess("Try another brew.");
+                    }}
+                  >
+                    <input
+                      name="code"
+                      required
+                      placeholder="Puzzle answer"
+                      aria-label="Puzzle answer"
+                    />
+                    <button>Unlock</button>
+                  </form>
+                  <p role="status">{attempt}</p>
+                </>
+              )
+            ) : (
+              <p>{documents.get(file)}</p>
+            )}
+          </div>
+        ) : folder === "Projects" ? (
           <div className="fileList">
             {projects.map((project) => (
               <div key={project.id} className="fileRow">
@@ -59,11 +144,42 @@ export default function Files() {
             ))}
           </div>
         ) : (
-          <div className="folders">
-            <button aria-label="Projects" onClick={() => enter(true)}>
-              <span className="folderArt" aria-hidden="true" />
-              Projects<small>{projects.length} shortcuts</small>
-            </button>
+          <div className="folders" key={folder}>
+            {!folder &&
+              folders.map((dir) => (
+                <button
+                  key={dir}
+                  aria-label={dir}
+                  onClick={() => navigate(dir)}
+                >
+                  <span className="folderArt" aria-hidden="true" />
+                  {dir}
+                  <small>
+                    {
+                      Array.from(documents.keys()).filter((k) =>
+                        k.startsWith(dir + "/"),
+                      ).length
+                    }{" "}
+                    items
+                  </small>
+                </button>
+              ))}
+            {entries.map((path) => {
+              const Icon =
+                path === ".secrets"
+                  ? LockKeyhole
+                  : path.endsWith(".vcf")
+                    ? ContactRound
+                    : path.endsWith(".html")
+                      ? Globe
+                      : FileText;
+              return (
+                <button key={path} onClick={() => read(path)}>
+                  <Icon className="fileIcon" aria-hidden="true" />
+                  {path.split("/").at(-1)}
+                </button>
+              );
+            })}
           </div>
         )}
       </section>

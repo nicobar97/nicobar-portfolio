@@ -160,6 +160,17 @@ try {
   }
   await click("Home");
   await page.locator(".folders").waitFor();
+  await click("Documents");
+  await click("Contact.vcf");
+  assert.equal(
+    await page.locator(".documentPage a").getAttribute("download"),
+    "Contact.vcf",
+  );
+  await click("Home");
+  await click(".secrets");
+  await page.getByLabel("Puzzle answer").fill("espresso");
+  await click("Unlock");
+  await page.getByText(/Access granted/).waitFor();
   await click("Close Files");
   await page.keyboard.press("Meta+k");
   const box = page.getByRole("combobox");
@@ -208,6 +219,8 @@ try {
       cmd,
     );
   }
+  await run("cat ~/Documents/Skills.md", "TypeScript");
+  await run('cat "Personal/Bucket List.md"', "Ideas to explore");
   await run("pwd", "/home/nicobar");
   await run("ls projects/", "fuda-cards.md");
   await run("cat fuda-cards.md", "Trading card scanner");

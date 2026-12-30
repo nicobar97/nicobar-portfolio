@@ -1880,3 +1880,78 @@ main {
     animation-delay: 0.12s;
   }
 }
+.folders {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+.folders button {
+  font-size: 14px;
+}
+.folders .folderArt {
+  width: min(96px, 80%);
+}
+.fileIcon {
+  width: 60px;
+  height: 60px;
+  margin: 10px auto;
+  color: var(--accent);
+  stroke-width: 1.35;
+}
+.documentPage {
+  padding-top: 18px;
+}
+.documentPage p {
+  white-space: pre-line;
+  font-size: 16px;
+  line-height: 1.7;
+  margin: 16px 0;
+}
+.documentPage a {
+  display: flex;
+  width: fit-content;
+  margin: 14px 0;
+  color: var(--accent);
+}
+.documentPage form {
+  margin: 0;
+  padding: 14px;
+  background: #8882;
+}
+.documentPage input {
+  color: inherit;
+  caret-color: currentColor;
+}
+.documentPage input::placeholder {
+  color: var(--muted);
+}
+.documentPage button {
+  padding: 9px 14px;
+  border-radius: 10px;
+}
+@container (max-width:405px) {
+  .folders {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .fileList,
+  .folders,
+  .documentPage,
+  .documentPage [role="status"] {
+    animation: rise 0.23s ease-out;
+  }
+  .folders button,
+  .fileRow {
+    animation: rise 0.28s ease-out backwards;
+  }
+  .folders button:nth-child(2n),
+  .fileRow:nth-child(2n) {
+    animation-delay: 0.06s;
+  }
+  .fileIcon {
+    transition: transform 0.23s;
+  }
+  .folders button:hover .fileIcon {
+    transform: translateY(-4px);
+  }
+}
