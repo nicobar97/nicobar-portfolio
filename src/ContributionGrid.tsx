@@ -1,13 +1,14 @@
+import { useUI } from "./i18n";
 import { useState, type PointerEvent } from "react";
 import type { Days } from "./calendar";
 
-const format = new Intl.DateTimeFormat("en-US", {
+const dateOptions: Intl.DateTimeFormatOptions = {
   weekday: "short",
   month: "short",
   day: "numeric",
   year: "numeric",
   timeZone: "UTC",
-});
+};
 export default function ContributionGrid({
   days,
   mode,
@@ -15,16 +16,22 @@ export default function ContributionGrid({
   days: Days;
   mode: Exclude<keyof Days[number], "date">;
 }) {
+  const { language, t } = useUI();
   const last = days.length - 1;
   const [index, select] = useState(last);
   const [visible, show] = useState(false);
   const day = days[index];
-  const label = format.format(new Date(day.date));
-  const count = day[mode] + " contribution" + (day[mode] === 1 ? "" : "s");
+  const label = new Date(day.date).toLocaleDateString(language, dateOptions);
+  const count = t(
+    day[mode] === 1 ? "% contribution" : "% contributions",
+    String(day[mode]),
+  );
   const detail =
     mode === "Combined"
-      ? day.Professional + " professional · " + day.Personal + " personal"
-      : mode;
+      ? t("% professional", String(day.Professional)) +
+        " · " +
+        t("% personal", String(day.Personal))
+      : t(mode);
   const columns = Math.ceil(days.length / 7);
   function inspect(event: PointerEvent<HTMLDivElement>) {
     const rect = event.currentTarget.getBoundingClientRect();
@@ -45,7 +52,7 @@ export default function ContributionGrid({
     <div
       className="grid"
       role="slider"
-      aria-label="Daily contributions"
+      aria-label={t("Daily contributions")}
       tabIndex={0}
       aria-valuemin={0}
       aria-valuemax={last}

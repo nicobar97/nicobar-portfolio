@@ -1,3 +1,4 @@
+import { useUI } from "./i18n";
 import ContributionGrid from "./ContributionGrid";
 import Overview from "./Overview";
 import Languages from "./Languages";
@@ -9,9 +10,11 @@ import { ArrowUpRight } from "lucide-react";
 import { accounts, loadActivity, type Snapshot } from "./calendar";
 const modes = ["Professional", "Combined", "Personal"] as const;
 export default function Activity() {
+  const { t, language } = useUI();
   const [data, setData] = useState<Snapshot | null>();
   const days = data?.days ?? [];
   const [mode, setMode] = useState<(typeof modes)[number]>("Combined");
+  const total = days.reduce((sum, d) => sum + d[mode], 0);
   useEffect(() => {
     const controller = new AbortController();
     loadActivity(
@@ -28,14 +31,15 @@ export default function Activity() {
   return (
     <section id="activity">
       <div className="row">
-        <h2 aria-label="GitHub activity">
+        <h2 aria-label={t("GitHub activity")}>
           <FaGithub aria-hidden="true" />
-          <span>GitHub activity</span>
+          <span>{t("GitHub activity")}</span>
         </h2>
         {!!days.length && (
           <SegmentedControl
-            label="Contribution source"
+            label={t("Contribution source")}
             options={modes}
+            display={t}
             value={mode}
             onChange={setMode}
           />
@@ -44,14 +48,18 @@ export default function Activity() {
       {!!days.length && (
         <>
           <p key={mode} aria-live="polite">
-            {days.reduce((sum, d) => sum + d[mode], 0).toLocaleString("en-US")}{" "}
-            contributions in the last year
+            {t(
+              total === 1
+                ? "% contribution in the last year"
+                : "% contributions in the last year",
+              total.toLocaleString(language),
+            )}
           </p>
           <ContributionGrid days={days} mode={mode} />
         </>
       )}
       {data === null && (
-        <div role="status">Activity is temporarily unavailable.</div>
+        <div role="status">{t("Activity is temporarily unavailable.")}</div>
       )}
       {data && (
         <>
@@ -77,7 +85,7 @@ export default function Activity() {
             "https://github.com/" + accounts[mode === "Professional" ? 1 : 0]
           }
         >
-          View GitHub profile <ArrowUpRight />
+          {t("View GitHub profile")} <ArrowUpRight />
         </a>
       </div>
     </section>

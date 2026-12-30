@@ -1,3 +1,4 @@
+import { useUI } from "./i18n";
 import { useState } from "react";
 import { Copy, ChevronRight } from "lucide-react";
 
@@ -70,10 +71,11 @@ const actions = {
 };
 type Tool = keyof typeof actions;
 export function Toolbox() {
+  const { t } = useUI();
   const [input, edit] = useState('{"hello":"world"}');
   const [tool, set] = useState<Tool>("Format JSON");
   const [output, show] = useState("");
-  const [status, notify] = useState("");
+  const [status, notify] = useState<import("./i18n").Label | "">("");
   const [busy, wait] = useState(false);
   async function run() {
     wait(true);
@@ -107,13 +109,13 @@ export function Toolbox() {
               notify("");
             }}
           >
-            {name}
+            {name === "SHA-256" || name === "UUID" ? name : t(name)}
           </button>
         ))}
       </div>
       {tool !== "UUID" && (
         <textarea
-          aria-label="Tool input"
+          aria-label={t("Tool input")}
           disabled={busy}
           spellCheck={false}
           value={input}
@@ -127,7 +129,7 @@ export function Toolbox() {
       <div className="devActions">
         <button disabled={busy} onClick={run}>
           <ChevronRight size={16} />
-          Run
+          {t("Run")}
         </button>
         {output && (
           <button
@@ -141,13 +143,13 @@ export function Toolbox() {
             }}
           >
             <Copy size={14} />
-            Copy
+            {t("Copy")}
           </button>
         )}
-        <small>Runs locally</small>
+        <small>{t("Runs locally")}</small>
       </div>
       <output>{output}</output>
-      <span role="status">{status}</span>
+      <span role="status">{status && t(status)}</span>
     </div>
   );
 }

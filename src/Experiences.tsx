@@ -1,3 +1,4 @@
+import { useUI } from "./i18n";
 import {
   BriefcaseBusiness,
   ChevronDown,
@@ -62,15 +63,16 @@ const roles = [
   },
 ];
 export default function Experiences() {
+  const { t } = useUI();
   return (
     <section className="career">
-      <h2>Experiences</h2>
-      <p>
+      <h2>{t("Experiences")}</h2>
+      <p lang="en">
         I build distributed backend systems for fintech products, from technical
         design through deployment and iteration after launch.
       </p>
       {roles.map(({ company, role, dates, location, Icon, work }, i) => (
-        <details key={company} open={i === 0}>
+        <details lang="en" key={company} open={i === 0}>
           <summary>
             <Icon aria-hidden="true" />
             <div>
@@ -86,20 +88,20 @@ export default function Experiences() {
             {work.map(([title, text]) => (
               <div key={title}>
                 <h4>{title}</h4>
-                <p>{text}</p>
+                <p lang="en">{text}</p>
               </div>
             ))}
           </div>
         </details>
       ))}
-      <h3>Core skills</h3>
-      <p>
+      <h3>{t("Core skills")}</h3>
+      <p lang="en">
         Microservices, domain-driven design, API design, databases, cloud
         services, security architecture, agile development and technical
         documentation.
       </p>
-      <h3>Languages</h3>
-      <p>Italian · Native　 English · C1　 Japanese · A1</p>
+      <h3>{t("Languages")}</h3>
+      <p lang="en">Italian · Native　 English · C1　 Japanese · A1</p>
     </section>
   );
 }

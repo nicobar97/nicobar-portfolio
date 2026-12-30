@@ -1,3 +1,4 @@
+import { useUI } from "./i18n";
 import { card } from "./library";
 import { Download } from "lucide-react";
 import { FaJava, FaPython } from "react-icons/fa6";
@@ -57,9 +58,10 @@ const profiles = [
 ] as const;
 declare const __GUESTBOOK_REPLIES__: { author: string; text: string }[];
 export function Contact() {
+  const { t } = useUI();
   return (
     <section className="contacts">
-      <h2>Get in touch</h2>
+      <h2>{t("Get in touch")}</h2>
       <div className="channels">
         {profiles.map(([name, Icon, label]) => (
           <a key={name} href={socials[name]}>
@@ -80,7 +82,7 @@ export function Contact() {
         href={"data:text/vcard;charset=utf-8," + encodeURIComponent(card)}
       >
         <Download size={17} />
-        Save contact
+        {t("Save contact")}
       </a>
       <a
         className="guestLink"
@@ -88,7 +90,8 @@ export function Contact() {
         target="_blank"
         rel="noopener noreferrer"
       >
-        <BookOpen size={19} /> Sign the guestbook <ArrowUpRight size={16} />
+        <BookOpen size={19} /> {t("Sign the guestbook")}{" "}
+        <ArrowUpRight size={16} />
       </a>
       {__GUESTBOOK_REPLIES__.map(({ author, text }, index) => (
         <blockquote className="guestReply" key={index}>
@@ -96,7 +99,7 @@ export function Contact() {
         </blockquote>
       ))}
       <p className="guestNote">
-        Read messages or leave a public reply on GitHub.
+        {t("Read messages or leave a public reply on GitHub.")}
       </p>
     </section>
   );

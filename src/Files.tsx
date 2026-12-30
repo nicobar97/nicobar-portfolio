@@ -1,3 +1,4 @@
+import { useUI } from "./i18n";
 import { Inspector, Toolbox } from "./Developer";
 import { documents, folders, puzzleAnswer } from "./library";
 import {
@@ -23,6 +24,7 @@ function screenshot({ id }: Project) {
   return "/projects/" + id + (id === "redline" ? ".png" : ".jpg");
 }
 export default function Files() {
+  const { t, language } = useUI();
   const [active, select] = useState<Project>();
   const [folder, enter] = useState("");
   const [file, read] = useState("");
@@ -53,7 +55,7 @@ export default function Files() {
         <div className="filePath">
           <button onClick={() => navigate("")}>
             <House size={16} />
-            Home
+            {t("Home")}
           </button>
           {folder && (
             <>
@@ -63,7 +65,11 @@ export default function Files() {
           )}
         </div>
         {file ? (
-          <div className="documentPage" key={file}>
+          <div
+            lang={file.endsWith("Toolbox.app") ? language : "en"}
+            className="documentPage"
+            key={file}
+          >
             <h2>{file.split("/").at(-1)}</h2>
             {file === "Developer/Inspector.app" ? (
               <Inspector />
@@ -123,7 +129,7 @@ export default function Files() {
                   <ArrowUpRight size={15} />
                 </a>
                 <button
-                  aria-label={"Read about " + project.name}
+                  aria-label={t("Read about %", project.name)}
                   onClick={() => select(project)}
                 >
                   <BookOpen size={15} />
@@ -149,7 +155,7 @@ export default function Files() {
                         k.startsWith(dir + "/"),
                       ).length
                     }{" "}
-                    items
+                    {t("items")}
                   </small>
                 </button>
               ))}
@@ -176,7 +182,7 @@ export default function Files() {
       </section>
     );
   return (
-    <section className="readme">
+    <section lang="en" className="readme">
       <button onClick={() => select(undefined)}>
         <ChevronLeft size={16} /> Projects
       </button>
@@ -185,12 +191,12 @@ export default function Files() {
       <p>{active.origin}</p>
       <div className="projectLinks">
         <a href={active.url} target="_blank" rel="noopener noreferrer">
-          {active.id === "redline" ? "View on GitHub" : "Visit project"}{" "}
+          {t(active.id === "redline" ? "View on GitHub" : "Visit project")}{" "}
           <ArrowUpRight size={15} />
         </a>
         {"source" in active && (
           <a href={active.source} target="_blank" rel="noopener noreferrer">
-            Source code <ArrowUpRight size={15} />
+            {t("Source code")} <ArrowUpRight size={15} />
           </a>
         )}
       </div>

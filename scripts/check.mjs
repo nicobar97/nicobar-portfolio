@@ -57,7 +57,39 @@ try {
     "html[data-appearance=Dim][data-wall=Aurora][data-accent=Rose][data-term=Amber]",
   );
   await click("Settings");
-  await click("Reset defaults");
+  const profile = page.locator("article.about .content");
+  const original = await profile.innerText();
+  await click("Italiano");
+  await page.waitForSelector('html[lang="it"] article[aria-label="Chi sono"]');
+  assert.equal(await profile.innerText(), original);
+  await page.keyboard.press("Escape");
+  await click("Lavoro");
+  await click("Lingua · Italiano");
+  await page.waitForSelector("#language-list button:focus");
+  await page.keyboard.press("ArrowDown");
+  await page.keyboard.press("Enter");
+  await page.waitForSelector(
+    'html[lang="ja"] .segments button[aria-pressed="true"]',
+  );
+  assert.equal(
+    await page.locator('.segments button[aria-pressed="true"]').innerText(),
+    "仕事",
+  );
+  assert.match(await page.locator(".overview").innerText(), /活動の概要/);
+  assert.match(
+    await page.locator(".grid").getAttribute("aria-valuetext"),
+    /件のコントリビューション/,
+  );
+  await page.keyboard.press("Control+k");
+  await page.getByRole("combobox").fill("ターミナル");
+  await page.keyboard.press("Enter");
+  await page.getByLabel("Terminal command").waitFor();
+  await page.reload();
+  await page.waitForSelector(
+    'html[lang="ja"] nav[aria-label="アプリケーション"]',
+  );
+  await click("設定");
+  await click("デフォルトに戻す");
   await click("Close settings");
   await page.waitForSelector(
     "html[data-appearance=System][data-wall=Twilight][data-accent=Violet][data-term=Dusk]",

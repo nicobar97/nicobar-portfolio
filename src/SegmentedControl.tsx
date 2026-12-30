@@ -2,12 +2,14 @@ import type { CSSProperties } from "react";
 
 type Props<T extends string> = {
   label: string;
+  display: (value: T) => string;
   options: readonly T[];
   value: T;
   onChange: (value: T) => void;
 };
 export default function SegmentedControl<T extends string>({
   label,
+  display,
   options,
   value,
   onChange,
@@ -46,7 +48,7 @@ export default function SegmentedControl<T extends string>({
             onChange(options[next]);
           }}
         >
-          {option}
+          {display(option)}
         </button>
       ))}
     </div>

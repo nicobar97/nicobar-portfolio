@@ -1,3 +1,4 @@
+import { useUI } from "./i18n";
 import { useEffect, useRef, useState } from "react";
 import { Settings2, Search, SquareTerminal, ArrowUpRight } from "lucide-react";
 import { apps, type AppId } from "./apps";
@@ -11,36 +12,41 @@ export default function Spotlight({
   open: (id: AppId) => void;
   run: (command: string) => void;
 }) {
+  const { t } = useUI();
   const dialog = useRef<HTMLDialogElement>(null);
   const [query, search] = useState("");
   const [index, focus] = useState(0);
   const items = [
     {
-      name: "Settings",
-      kind: "App",
+      name: t("Settings"),
+      alias: "Settings",
+      kind: t("App"),
       Icon: Settings2,
       action: () => document.getElementById("settings")?.click(),
     },
     ...apps.map(({ name, id, Icon }) => ({
-      name,
-      kind: "App",
+      name: t(name),
+      alias: name,
+      kind: t("App"),
       Icon,
       action: () => open(id),
     })),
     ...projects.map(({ name, url }) => ({
       name,
-      kind: "Project",
+      kind: t("Project"),
       Icon: ArrowUpRight,
       action: () => window.open(url, "_blank", "noopener,noreferrer"),
     })),
     ...commands.map((name) => ({
       name,
-      kind: "Command",
+      kind: t("Command"),
       Icon: SquareTerminal,
       action: () => run(name),
     })),
   ].filter((item) =>
-    item.name.toLowerCase().includes(query.trim().toLowerCase()),
+    [item.name, "alias" in item ? item.alias : ""].some((label) =>
+      label.toLowerCase().includes(query.trim().toLowerCase()),
+    ),
   );
   function toggle() {
     const node = dialog.current!;
@@ -91,11 +97,11 @@ export default function Spotlight({
         <div>
           <input
             role="combobox"
-            aria-label="Search portfolio"
+            aria-label={t("Search portfolio")}
             aria-controls="hits"
             aria-expanded="true"
             aria-activedescendant={items.length ? "hit-" + index : undefined}
-            placeholder="Search apps, projects and commands…"
+            placeholder={t("Search apps, projects and commands…")}
             value={query}
             onChange={(e) => {
               search(e.target.value);
@@ -127,7 +133,7 @@ export default function Spotlight({
                 <small>{kind}</small>
               </button>
             ))}
-            {!items.length && <p>No results</p>}
+            {!items.length && <p>{t("No results")}</p>}
           </div>
         </div>
       </dialog>

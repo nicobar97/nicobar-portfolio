@@ -1,3 +1,5 @@
+import { useUI } from "./i18n";
+import { LanguageContext, type Language } from "./i18n";
 import Settings from "./Settings";
 import Spotlight from "./Spotlight";
 import { edges, useWindowBounds } from "./useWindowBounds";
@@ -9,6 +11,7 @@ import { flushSync } from "react-dom";
 import Wallpaper from "./Wallpaper";
 
 function Clock() {
+  const { language } = useUI();
   const [now, setNow] = useState(() => new Date());
   useEffect(() => {
     const timer = setInterval(() => setNow(new Date()), 10000);
@@ -16,7 +19,7 @@ function Clock() {
   }, []);
   return (
     <time>
-      {now.toLocaleString("en-GB", {
+      {now.toLocaleString(language === "en" ? "en-GB" : language, {
         weekday: "short",
         day: "numeric",
         month: "short",
@@ -36,13 +39,15 @@ type Props = {
   minimize: () => void;
 };
 function WindowFrame({
-  app: { id, name, View },
+  app: { id, name: label, View },
   active,
   layer,
   open,
   close,
   minimize,
 }: Props) {
+  const { t } = useUI();
+  const name = t(label);
   const [full, maximize] = useState(false);
   const { bind, style, positioned } = useWindowBounds();
   const frame = useRef<HTMLElement>(null);
@@ -95,14 +100,14 @@ function WindowFrame({
         {...(!full && bind("move"))}
       >
         <div className="controls">
-          <button aria-label={"Close " + name} onClick={close}>
+          <button aria-label={t("Close %", name)} onClick={close}>
             <X />
           </button>
-          <button aria-label={"Minimize " + name} onClick={minimize}>
+          <button aria-label={t("Minimize %", name)} onClick={minimize}>
             <Minus />
           </button>
           <button
-            aria-label={(full ? "Restore " : "Maximize ") + name}
+            aria-label={t(full ? "Restore %" : "Maximize %", name)}
             onClick={resize}
           >
             <Maximize2 />
@@ -110,7 +115,10 @@ function WindowFrame({
         </div>
         {name}
       </div>
-      <div className="content">
+      <div
+        className="content"
+        lang={id === "terminal" || id === "about" ? "en" : undefined}
+      >
         <View active={active} open={open} close={close} />
       </div>
       {!full &&
@@ -126,11 +134,41 @@ function WindowFrame({
   );
 }
 export default function App() {
+  const [language, setLanguage] = useState<Language>(() => {
+    try {
+      const saved = localStorage.getItem("nicobar.language");
+      if (saved === "it" || saved === "ja") return saved;
+    } catch {
+      /* Storage may be disabled. */
+    }
+    return "en";
+  });
+  useEffect(() => {
+    document.documentElement.lang = language;
+    try {
+      localStorage.setItem("nicobar.language", language);
+    } catch {
+      /* Session only. */
+    }
+  }, [language]);
+  return (
+    <LanguageContext value={language}>
+      <Desktop setLanguage={setLanguage} />
+    </LanguageContext>
+  );
+}
+
+function Desktop({
+  setLanguage,
+}: {
+  setLanguage: (language: Language) => void;
+}) {
+  const { t } = useUI();
   const [running, setRunning] = useState<AppId[]>(["activity", "about"]);
   const [visible, setVisible] = useState<AppId[]>(["activity", "about"]);
   const [snapshot, remember] = useState<AppId[]>([]);
   const active = visible.at(-1);
-  const desktopLabel = snapshot.length ? "Restore windows" : "Show desktop";
+  const desktopLabel = t(snapshot.length ? "Restore windows" : "Show desktop");
   const exits = useRef(new Map<AppId, Animation>());
   function dismiss(id: AppId, close = false) {
     const node = document.querySelector<HTMLElement>('[data-app="' + id + '"]');
@@ -260,7 +298,7 @@ export default function App() {
         >
           <LayoutGrid size={17} />
         </button>
-        <Settings />
+        <Settings setLanguage={setLanguage} />
         <Clock />
       </header>
       <main>

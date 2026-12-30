@@ -1,7 +1,15 @@
+import { useUI } from "./i18n";
 import { useEffect, useRef, useState, useMemo } from "react";
 import type { Days } from "./calendar";
-const labels = ["Code review", "Issues", "Pull requests", "Commits"];
+
 function Breakdown({ target }: { target: number[] }) {
+  const { t } = useUI();
+  const labels = [
+    t("Code review"),
+    t("Issues"),
+    t("Pull requests"),
+    t("Commits"),
+  ];
   const current = useRef([0, 0, 0, 0]);
   const [values, set] = useState([0, 0, 0, 0]);
   useEffect(() => {
@@ -92,6 +100,7 @@ export default function Overview({
   professional: number[] | null;
   mode: Exclude<keyof Days[number], "date">;
 }) {
+  const { t, language } = useUI();
   let active = 0,
     streak = 0,
     longest = 0,
@@ -120,16 +129,19 @@ export default function Overview({
       : [0, 0, 0, 0];
   }, [mode, work, personal, professional]);
   return (
-    <section className="overview" aria-label="Activity overview">
+    <section className="overview" aria-label={t("Activity overview")}>
       <div className="overviewBody">
         <div>
-          <h3>Activity overview</h3>
+          <h3>{t("Activity overview")}</h3>
           <dl key={mode}>
             {" "}
             {[
-              ["Active days", active],
-              ["Longest streak", longest + (longest === 1 ? " day" : " days")],
-              ["Most in a day", peak],
+              [t("Active days"), active],
+              [
+                t("Longest streak"),
+                t(longest === 1 ? "% day" : "% days", String(longest)),
+              ],
+              [t("Most in a day"), peak],
             ].map(([label, value]) => (
               <div key={label}>
                 <dt>{label}</dt>
@@ -142,14 +154,19 @@ export default function Overview({
           <Breakdown target={split} />
           <figcaption key={mode}>
             {!split.some(Boolean)
-              ? "Breakdown unavailable"
+              ? t("Breakdown unavailable")
               : mode === "Professional"
-                ? "Professional · GitHub"
+                ? t("Professional · GitHub")
                 : mode === "Personal"
                   ? personalAsOf
-                    ? "Personal · known types " + personalAsOf
-                    : "Personal · known types only"
-                  : "Combined · estimated from known types"}
+                    ? t(
+                        "Personal · known types %",
+                        new Date(personalAsOf).toLocaleDateString(language, {
+                          timeZone: "UTC",
+                        }),
+                      )
+                    : t("Personal · known types only")
+                  : t("Combined · estimated from known types")}
           </figcaption>
         </figure>
       </div>

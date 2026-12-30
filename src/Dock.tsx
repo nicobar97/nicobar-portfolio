@@ -1,14 +1,20 @@
+import { useUI } from "./i18n";
 import { useState, type CSSProperties } from "react";
 import { apps, type AppId } from "./apps";
 
-type Props = { active?: AppId; running: AppId[]; onSelect: (id: AppId) => void };
+type Props = {
+  active?: AppId;
+  running: AppId[];
+  onSelect: (id: AppId) => void;
+};
 
 export default function Dock({ active, running, onSelect }: Props) {
+  const { t } = useUI();
   const [hover, setHover] = useState<AppId>();
   const index = apps.findIndex((app) => app.id === (hover ?? active));
   return (
     <nav
-      aria-label="Applications"
+      aria-label={t("Applications")}
       onPointerLeave={() => setHover(undefined)}
       onBlur={() => setHover(undefined)}
     >
@@ -44,7 +50,8 @@ export default function Dock({ active, running, onSelect }: Props) {
         {apps.map(({ id, name, Icon, color }) => (
           <button
             key={id}
-            aria-label={name}
+            data-app-id={id}
+            aria-label={t(name)}
             aria-pressed={active === id}
             className={running.includes(id) ? "running" : ""}
             onPointerEnter={(e) => {
@@ -58,7 +65,7 @@ export default function Dock({ active, running, onSelect }: Props) {
             <span style={{ color }} id={"dock-" + id}>
               <Icon aria-hidden="true" strokeWidth={1.75} />
             </span>
-            {name}
+            {t(name)}
           </button>
         ))}
       </div>

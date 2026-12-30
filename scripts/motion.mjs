@@ -8,6 +8,13 @@ try {
   const click = (name) =>
     page.getByRole("button", { name, exact: true }).click();
   await click("Settings");
+  for (const selector of ["#settings svg", "#control-center"]) {
+    assert(
+      await page
+        .locator(selector)
+        .evaluate((el) => el.getAnimations().length > 0),
+    );
+  }
   await click("Aurora");
   assert(
     await page
@@ -48,6 +55,14 @@ try {
     assert.equal(start.width, end.width);
   }
   await page.emulateMedia({ reducedMotion: "reduce" });
+  await click("Settings");
+  assert.equal(
+    await page
+      .locator("#control-center")
+      .evaluate((el) => el.getAnimations({ subtree: true }).length),
+    0,
+  );
+  await click("Close settings");
   await page.waitForTimeout(850);
   assert.equal(
     await page.evaluate(
