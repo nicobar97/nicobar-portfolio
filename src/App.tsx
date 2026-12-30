@@ -5,28 +5,88 @@ import Spotlight from "./Spotlight";
 import { edges, useWindowBounds } from "./useWindowBounds";
 import Dock from "./Dock";
 import { useEffect, useRef, useState } from "react";
-import { Command, Minus, Maximize2, X, LayoutGrid } from "lucide-react";
+import { Command, Minus, Maximize2, X, LayoutGrid, Clock3 } from "lucide-react";
 import { apps, type AppId } from "./apps";
 import { flushSync } from "react-dom";
 import Wallpaper from "./Wallpaper";
 
-function Clock() {
-  const { language } = useUI();
+function DesktopHeader({ children }: { children: React.ReactNode }) {
+  const { language, t } = useUI();
   const [now, setNow] = useState(() => new Date());
+  const [preview, setPreview] = useState<number | null>(null);
   useEffect(() => {
-    const timer = setInterval(() => setNow(new Date()), 10000);
-    return () => clearInterval(timer);
+    const sync = () => setNow(new Date());
+    const timer = setInterval(sync, 10000);
+    document.addEventListener("visibilitychange", sync);
+    return () => {
+      clearInterval(timer);
+      document.removeEventListener("visibilitychange", sync);
+    };
   }, []);
+  const minute = preview ?? now.getHours() * 60 + now.getMinutes();
+  const time = [Math.floor(minute / 60), minute % 60]
+    .map((n) => String(n).padStart(2, "0"))
+    .join(":");
+  const label = t("Wallpaper time");
   return (
-    <time>
-      {now.toLocaleString(language === "en" ? "en-GB" : language, {
-        weekday: "short",
-        day: "numeric",
-        month: "short",
-        hour: "2-digit",
-        minute: "2-digit",
-      })}
-    </time>
+    <>
+      <Wallpaper minute={minute} preview={preview !== null} />
+      <header>
+        {children}
+        <button
+          className="clockButton"
+          title={label}
+          aria-label={label}
+          popoverTarget="time-preview"
+        >
+          <Clock3 size={16} />
+          <time>
+            {now.toLocaleString(language === "en" ? "en-GB" : language, {
+              weekday: "short",
+              day: "numeric",
+              month: "short",
+              hour: "2-digit",
+              minute: "2-digit",
+            })}
+          </time>
+        </button>
+        <div
+          id="time-preview"
+          className="panel timePreview"
+          popover="auto"
+          role="dialog"
+          aria-label={label}
+          onToggle={(event) => {
+            if (event.newState === "closed") setPreview(null);
+            else event.currentTarget.querySelector("input")?.focus();
+          }}
+        >
+          <div className="row">
+            <label htmlFor="wall-minute">{label}</label>
+            <strong>{time}</strong>
+          </div>
+          <input
+            id="wall-minute"
+            type="range"
+            min="0"
+            max="1439"
+            value={minute}
+            aria-valuetext={time}
+            onChange={(event) => setPreview(event.target.valueAsNumber)}
+          />
+          <div className="row" aria-hidden="true">
+            <span>00</span>
+            <span>06</span>
+            <span>12</span>
+            <span>18</span>
+            <span>24</span>
+          </div>
+          <button popoverTarget="time-preview" popoverTargetAction="hide">
+            {t("Back to local time")}
+          </button>
+        </div>
+      </header>
+    </>
   );
 }
 type App = (typeof apps)[number];
@@ -273,8 +333,7 @@ function Desktop({
   }
   return (
     <>
-      <Wallpaper />
-      <header>
+      <DesktopHeader>
         <button className="brand" onClick={() => open("about")}>
           <Command size={19} />
           nicobar.dev
@@ -299,8 +358,7 @@ function Desktop({
           <LayoutGrid size={17} />
         </button>
         <Settings setLanguage={setLanguage} />
-        <Clock />
-      </header>
+      </DesktopHeader>
       <main>
         {apps
           .filter((app) => running.includes(app.id))

@@ -15,12 +15,8 @@ try {
         .evaluate((el) => el.getAnimations().length > 0),
     );
   }
-  await click("Aurora");
-  assert(
-    await page
-      .locator(".wallpaper")
-      .evaluate((el) => el.getAnimations().length > 0),
-  );
+  const clouds = page.locator(".wallpaper .clouds");
+  assert(await clouds.evaluate((el) => el.getAnimations().length > 0));
   await click("Close settings");
   await page.keyboard.press("Control+k");
   await page.getByRole("combobox").fill("whoami");
@@ -55,6 +51,7 @@ try {
     assert.equal(start.width, end.width);
   }
   await page.emulateMedia({ reducedMotion: "reduce" });
+  assert.equal(await clouds.evaluate((el) => el.getAnimations().length), 0);
   await click("Settings");
   assert.equal(
     await page
@@ -72,6 +69,38 @@ try {
     ),
     0,
   );
+  const scene = await browser.newPage({
+    timezoneId: "UTC",
+    reducedMotion: "no-preference",
+  });
+  const atHour = (hour) => new Date(Date.UTC(2026, 0, 1, hour));
+  await scene.clock.setFixedTime(atHour(4));
+  await scene.goto("http://localhost:5187");
+  for (const [hour, phase, animation] of [
+    [5, "sunrise", "morning-mist"],
+    [8, "day", "crossing"],
+    [17, "sunset", "golden-hour"],
+    [20, "night", "meteor-pass"],
+  ]) {
+    await scene.clock.setFixedTime(atHour(hour));
+    await scene.evaluate(() =>
+      document.dispatchEvent(new Event("visibilitychange")),
+    );
+    const wallpaper = scene.locator(`.wallpaper[data-phase="${phase}"]`);
+    await wallpaper.waitFor({ timeout: 3000 });
+    const names = await wallpaper.evaluate((el) =>
+      el.getAnimations({ subtree: true }).map((a) => a.animationName),
+    );
+    assert(names.includes(animation), phase);
+    await scene.emulateMedia({ reducedMotion: "reduce" });
+    assert.equal(
+      await wallpaper.evaluate(
+        (el) => el.getAnimations({ subtree: true }).length,
+      ),
+      0,
+    );
+    await scene.emulateMedia({ reducedMotion: "no-preference" });
+  }
   console.log("Motion and reduced motion passed");
 } finally {
   await browser.close();

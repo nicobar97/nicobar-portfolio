@@ -7,8 +7,6 @@
   --base: light-dark(#fff, #100f1c);
   --glass: light-dark(#ffffff82, #17142d94);
   --accent: light-dark(#6044b4, #c5b1ff);
-  --zenith: light-dark(#7289dd, #111837);
-  --dusk: light-dark(#f6acb4, #815682);
   --mono: 500 15px/1.65 "IBM Plex Mono", monospace;
 }
 :root[data-appearance="Light"] {
@@ -24,8 +22,6 @@
   --base: #283447;
   --glass: #26354bda;
   --accent: #d2c3ff;
-  --zenith: #344964;
-  --dusk: #846e8d;
 }
 * {
   box-sizing: border-box;
@@ -50,6 +46,7 @@ body {
   overflow: hidden;
 }
 .wallpaper {
+  pointer-events: none;
   position: fixed;
   inset: 0;
   width: 100%;
@@ -567,9 +564,6 @@ b {
     transition: none;
   }
 }
-.meteor {
-  opacity: 0;
-}
 .controls button {
   box-shadow:
     inset 0 1px 2px #fff9,
@@ -643,16 +637,6 @@ b {
   .content button:active {
     transform: scale(0.93);
   }
-  .twinkle {
-    animation: twinkle 4s ease-in-out infinite alternate;
-  }
-  .glow {
-    animation: breathe 9s ease-in-out infinite alternate;
-    transform-origin: 1270px 440px;
-  }
-  .meteor {
-    animation: shoot 19s linear infinite;
-  }
   .lens {
     transition:
       color 0.25s,
@@ -715,35 +699,6 @@ b {
   }
 }
 
-@keyframes twinkle {
-  from {
-    opacity: 0.15;
-  }
-  to {
-    opacity: 1;
-  }
-}
-@keyframes breathe {
-  to {
-    transform: scale(1.15);
-    opacity: 0.72;
-  }
-}
-@keyframes shoot {
-  0%,
-  74% {
-    opacity: 0;
-    transform: translate(1150px, 30px);
-  }
-  75% {
-    opacity: 0.85;
-  }
-  79%,
-  100% {
-    opacity: 0;
-    transform: translate(550px, 245px);
-  }
-}
 nav svg {
   filter: drop-shadow(
     0 1px 5px color-mix(in srgb, currentColor 26%, transparent)
@@ -1180,17 +1135,6 @@ nav svg {
 :root[data-accent="Rose"] {
   --accent: light-dark(#98245a, #ffa0c9);
 }
-:root[data-wall="Aurora"] .wallpaper {
-  filter: hue-rotate(256deg) saturate(1.25);
-}
-:root[data-wall="Midnight"] .wallpaper {
-  --zenith: #05081f;
-  --dusk: #1d3477;
-  filter: brightness(0.7) saturate(0.8);
-}
-:root[data-wall="Midnight"] .wallpaper > g {
-  filter: hue-rotate(-35deg);
-}
 :root[data-term="Amber"] {
   --console: #211704f7;
   --phosphor: #ffcf74;
@@ -1491,13 +1435,6 @@ main:not(:has(.about:not([hidden]) ~ .activity:not([hidden])))
   }
   .window.active .title {
     animation: focus-window 0.28s ease-out;
-  }
-  .wallpaper,
-  .wallpaper > g {
-    transition: filter 0.48s;
-  }
-  .wallpaper stop {
-    transition: stop-color 0.48s;
   }
   .terminal form {
     transition:
@@ -2483,9 +2420,6 @@ main:not(:has(.about:not([hidden]) ~ .activity:not([hidden])))
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .wallpaper stop {
-    transition: stop-color 0.32s ease;
-  }
   .settings .pref-appearance button svg {
     transition: transform 0.24s;
   }
@@ -2542,4 +2476,35 @@ main:not(:has(.about:not([hidden]) ~ .activity:not([hidden])))
     opacity: 0;
     transform: translateY(4px);
   }
+}
+
+@media (min-width: 481px) {
+  .clockButton svg {display: none;}
+}
+.timePreview {
+  width: min(292px, calc(100vw - 16px));
+  padding: 16px;
+  border-radius: 18px;
+  font-variant-numeric: tabular-nums;
+}
+.timePreview .row {justify-content: space-between;}
+.timePreview strong {font-size: 17px;}
+.timePreview input {
+  display: block;
+  width: 100%;
+  margin: 8px 0 0;
+  height: 30px;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+.timePreview input:focus-visible {outline: 2px solid var(--accent);outline-offset: 2px;}
+.timePreview .row[aria-hidden] {font-size: 11px;color: var(--muted);}
+.timePreview button {margin-top: 14px; color: var(--accent); font-weight: 750;}
+.timePreview :is(label, strong) {
+  color: var(--ink);
+  font-weight: 750;
+}
+header:has(#time-preview:popover-open) + main {
+  visibility: hidden;
+  pointer-events: none;
 }

@@ -1,0 +1,214 @@
+.wallpaper .stars {
+  fill: light-dark(#ffffff66, #ffffffbf);
+}
+.windows {
+  fill: light-dark(transparent, #ffdb9a);
+}
+.fuji {
+  transform: translate(60px, 106px) scale(0.92);
+}
+.pagoda {
+  transform: translate(1350px, 460px) scale(0.86);
+}
+@media (max-aspect-ratio: 6/5) {
+  .pagoda {
+    transform: translate(1140px, 500px) scale(0.78);
+  }
+}
+@media (max-aspect-ratio: 9/10) {
+  .fuji {
+    transform: translate(246px, 125px) scale(0.78);
+  }
+  .pagoda {
+    transform: translate(990px, 560px) scale(0.73);
+  }
+}
+@media (max-aspect-ratio: 3/5) {
+  .orb {
+    transform: translate(-75px, -50px);
+  }
+  .pagoda {
+    transform: translate(919px, 580px) scale(0.68);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .wallpaper stop {
+    transition: stop-color 0.6s;
+  }
+  .wallpaper path {
+    transition: fill 0.6s;
+  }
+  .clouds {
+    animation: cloud-drift 65s ease-in-out infinite alternate;
+  }
+  .flicker {
+    animation: window-lights 9s ease-in-out infinite alternate;
+  }
+}
+@keyframes cloud-drift {
+  to {
+    transform: translateX(100px);
+  }
+}
+@keyframes window-lights {
+  from {
+    opacity: 0.45;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+[data-wall="Aurora"] .wallpaper {
+  --sky-top: light-dark(#25577e, #071435);
+  --sky-middle: light-dark(#80edcb, #207577);
+  --horizon: light-dark(#ffedbf, #69c5aa);
+  --peak: light-dark(#43668c, #17264c);
+  --foot: light-dark(#9fdace, #427783);
+  --ridge: light-dark(#598798, #275363);
+  --hills: light-dark(#3d6677, #203b55);
+  --city: light-dark(#31565f, #152e45);
+  --foreground: light-dark(#20374c, #101932);
+}
+[data-wall="Midnight"] .wallpaper {
+  color-scheme: dark;
+  --sky-top: #05081f;
+  --sky-middle: #233976;
+  --horizon: #7875ae;
+  --foot: #424e89;
+  --ridge: #31366a;
+  --hills: #232850;
+  --city: #171736;
+  --foreground: #0c0e29;
+}
+
+.wallpaper[data-phase="day"],
+.wallpaper[data-phase="sunrise"],
+.wallpaper[data-phase="sunset"] {
+  color-scheme: light;
+}
+.wallpaper[data-phase="night"] {
+  color-scheme: dark;
+}
+[data-wall="Twilight"] .wallpaper[data-phase="day"] {
+  --sky-middle: #adc9f1;
+  --horizon: #ffd5ba;
+}
+[data-wall="Twilight"] .wallpaper[data-phase="night"] {
+  --sky-middle: #383567;
+  --horizon: #836487;
+}
+.wallpaper[data-phase="sunrise"] {
+  --disc: #fff3c9;
+}
+.wallpaper[data-phase="sunset"] {
+  --disc: #ffce90;
+}
+.wallpaper[data-phase="sunset"] .windows {
+  fill: #ffca88;
+}
+.wallpaper[data-phase="sunset"] #sky stop:last-child {
+  stop-color: #ff996e;
+}
+.wallpaper[data-phase="sunrise"] #sky stop:last-child {
+  stop-color: #ffdfae;
+}
+.wallpaper .shooting-star,
+.wallpaper .birds {
+  opacity: 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .wallpaper .celestial {
+    transition: transform 1s ease;
+  }
+  .wallpaper[data-phase="sunrise"] .clouds {
+    animation: morning-mist 22s ease-in-out infinite;
+  }
+  .wallpaper .birds {
+    animation: crossing 38s linear infinite -11s;
+  }
+  .wallpaper[data-phase="sunset"] .halo {
+    animation: golden-hour 8s ease-in-out infinite alternate;
+  }
+  .wallpaper[data-phase="sunset"] .clouds {
+    animation-direction: alternate-reverse;
+    animation-duration: 35s;
+  }
+  .wallpaper[data-phase="night"] .stars circle:nth-child(3n) {
+    animation: starlight 4s ease-in-out infinite alternate;
+  }
+  .wallpaper[data-phase="night"] .stars circle:nth-child(5n) {
+    animation: starlight 7s ease-in-out infinite alternate-reverse;
+  }
+  .wallpaper .shooting-star {
+    animation: meteor-pass 26s linear infinite -18s;
+  }
+}
+@keyframes morning-mist {
+  0%,
+  100% {
+    opacity: 0;
+  }
+  40% {
+    opacity: 0.44;
+  }
+  from {
+    transform: translate(-45px, 60px);
+  }
+  to {
+    transform: translate(60px, -15px);
+  }
+}
+@keyframes crossing {
+  from {
+    transform: translate(380px, 295px);
+  }
+  10%,
+  65% {
+    opacity: 0.62;
+  }
+  80%,
+  to {
+    transform: translate(1200px, 160px);
+    opacity: 0;
+  }
+}
+@keyframes golden-hour {
+  from {
+    opacity: 0.65;
+    transform: scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1.3);
+  }
+}
+@keyframes starlight {
+  to {
+    opacity: 0.15;
+  }
+}
+@keyframes meteor-pass {
+  0%,
+  80% {
+    transform: translate(1100px, 130px);
+    opacity: 0;
+  }
+  82% {
+    opacity: 0.8;
+  }
+  85%,
+  100% {
+    transform: translate(580px, 354px);
+    opacity: 0;
+  }
+}
+.wallpaper[data-preview="true"] .celestial {
+  transition: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .wallpaper * {
+    transition: none !important;
+    animation: none !important;
+  }
+}

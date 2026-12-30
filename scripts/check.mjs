@@ -28,6 +28,16 @@ try {
   await page.goto("http://localhost:5187");
   await page.locator(".meter [aria-label=Swift]").waitFor();
   assert.equal(await page.locator(".meter [aria-label=Python]").count(), 0);
+  await click("Wallpaper time");
+  const slider = page.getByRole("slider", { name: "Wallpaper time" });
+  await slider.press("Home");
+  await page.waitForSelector('.wallpaper[data-phase="night"][data-preview="true"]');
+  assert(await page.locator("article.about").isHidden());
+  await slider.fill("720");
+  await page.waitForSelector('.wallpaper[data-phase="day"]');
+  await click("Back to local time");
+  await page.waitForSelector('.wallpaper[data-preview="false"]');
+  assert(await page.locator("article.about").isVisible());
   await click("Settings");
   const appearance = () =>
     page.evaluate(() => getComputedStyle(document.documentElement).colorScheme);
@@ -44,6 +54,11 @@ try {
   const dark = await glass();
   await page.setViewportSize({ width: 320, height: 640 });
   await click("Dim");
+  assert(await page.locator(".wallpaper .fuji").isVisible());
+  assert(await page.locator(".wallpaper .pagoda").isVisible());
+  assert.equal(await page.locator(".pagoda use").count(), 5);
+  await click("Midnight");
+  assert.equal(await page.locator("html").getAttribute("data-wall"), "Midnight");
   assert.notEqual(await glass(), dark);
   assert(
     await page
