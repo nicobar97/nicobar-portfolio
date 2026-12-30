@@ -51,6 +51,10 @@ try {
   await page.locator("article.files .controls button:focus").waitFor();
   await page.keyboard.press("Enter");
   await page.locator("nav button[data-app-id=files]:focus").waitFor();
+  await page.locator(".projectShortcut").click();
+  await page.locator("article.files.active .fileList").waitFor();
+  assert.equal(await page.locator(".fileRow").count(), 4);
+  await click("Close Files");
   await page.context().grantPermissions(["clipboard-read", "clipboard-write"]);
   for (const [path, title] of [
     ["projects/fuda", "Fuda Cards"],

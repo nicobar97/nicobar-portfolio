@@ -108,6 +108,7 @@ const it = {
   "Search portfolio": "Cerca nel portfolio",
   "Search apps, projects and commands…": "Cerca app, progetti e comandi…",
   "No results": "Nessun risultato",
+  Projects: "Progetti",
   Home: "Inizio",
   items: "elementi",
   "Read about %": "Informazioni su %",
@@ -216,6 +217,7 @@ const ja: Record<Label, string> = {
   "Search apps, projects and commands…":
     "アプリ、プロジェクト、コマンドを検索…",
   "No results": "該当する項目がありません",
+  Projects: "プロジェクト",
   Home: "ホーム",
   items: "項目",
   "Read about %": "%の詳細",

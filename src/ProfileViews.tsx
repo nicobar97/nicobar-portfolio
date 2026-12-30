@@ -1,3 +1,5 @@
+import "./project-shortcut.css";
+import { FolderOpen } from "lucide-react";
 import { useUI } from "./i18n";
 import { card } from "./library";
 import { Download } from "lucide-react";
@@ -12,6 +14,7 @@ const icons = {
   Swift: SiSwift,
 };
 export function About() {
+  const { t, language } = useUI();
   return (
     <div className="intro">
       <h1 aria-label="hello, i’m Nicolò Bartelucci">
@@ -21,7 +24,18 @@ export function About() {
         </code>
       </h1>
       <p>{about}</p>
-      <div className="technology" aria-label="Programming languages">
+      <div className="technology">
+        <a
+          className="projectShortcut"
+          lang={language}
+          href="#/projects"
+          onClick={() => {
+            if (location.hash === "#/projects")
+              window.dispatchEvent(new HashChangeEvent("hashchange"));
+          }}
+        >
+          <FolderOpen size={16} /> {t("Projects")}
+        </a>
         {technologies.map((name) => {
           const Icon = icons[name];
           return (

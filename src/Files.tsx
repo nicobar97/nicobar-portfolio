@@ -139,7 +139,7 @@ export default function Files() {
                   <FileSymlink size={28} />
                   <span>
                     {project.name}.url
-                    <small>{new URL(project.url).hostname}</small>
+                    <small>{project.stack}</small>
                   </span>
                   <ArrowUpRight size={15} />
                 </a>
