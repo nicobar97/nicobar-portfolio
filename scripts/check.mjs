@@ -130,6 +130,48 @@ try {
   }
   await page.locator(".tiles button").first().click();
   await click("Exit game");
+  await run("cat ~/.arcade", "three games");
+  await input.fill("arcade");
+  await input.press("Enter");
+  await click("Sky pairs");
+  const cards = page.locator(".pairs button");
+  assert.equal(await cards.count(), 12);
+  const known = new Map();
+  for (let i = 0; i < 12; i++) {
+    await cards.nth(i).click();
+    const symbol = await cards.nth(i).innerText();
+    known.set(symbol, [...(known.get(symbol) ?? []), i]);
+  }
+  for (const [a, b] of known.values()) {
+    if (await cards.nth(a).isDisabled()) continue;
+    await cards.nth(a).click();
+    await cards.nth(b).click();
+  }
+  await page.getByText("All pairs found!").waitFor();
+  await click("Arcade menu");
+  await click("Signal relay");
+  const goal = Number(
+    (await page.locator(".arcade strong").innerText()).split(" ").at(-1),
+  );
+  function solve(n, depth) {
+    if (n === goal) return [];
+    if (depth === 5 || n > goal) return null;
+    for (const [action, next] of [
+      ["Double", n * 2],
+      ["Add 3", n + 3],
+    ]) {
+      const steps = solve(next, depth + 1);
+      if (steps) return [action, ...steps];
+    }
+    return null;
+  }
+  await click("Double");
+  await click("Undo");
+  for (const action of solve(1, 0)) await click(action);
+  await page.getByText("Signal received!").waitFor();
+  await click("New round");
+  assert.equal(await page.locator(".signal").innerText(), "1");
+  await click("Exit game");
   await click("Clear terminal");
   await page.setViewportSize({ width: 1280, height: 850 });
   await click("Terminal");

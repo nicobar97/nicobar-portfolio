@@ -14,6 +14,7 @@ const files = new Map<string, string>([
       .map(([name, url]) => name + " " + url)
       .join("\n"),
   ],
+  [home + "/.arcade", "Type arcade to unlock three games."],
   [home + "/.lights", "Run play to start Lights Out."],
   ...projects.map(([name, desc, url]): [string, string] => [
     home + "/projects/" + name.toLowerCase().replaceAll(" ", "-") + ".md",
@@ -134,6 +135,7 @@ export type Result = {
     | "guestbook"
     | "projects"
     | "contact"
+    | "arcade"
     | "game"
     | "activity"
     | "clear"
@@ -188,9 +190,14 @@ export function execute(raw: string, cwd: string, history: string[]): Result {
     case "contact":
     case "socials":
       return { view: "contact" };
+    case "arcade":
+    case "games":
+    case "./.arcade":
+    case ".arcade":
+      return { view: "arcade" };
     case "play":
     case "game":
-    case "games":
+
     case ".lights":
     case "./.lights":
       return { view: "game" };

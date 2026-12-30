@@ -1072,3 +1072,34 @@ nav svg {
   font-size: 13px;
   color: var(--muted);
 }
+.arcade button {
+  margin: 5px;
+}
+.arcade button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+.pairs {
+  display: grid;
+  grid-template-columns: repeat(4, 48px);
+  justify-content: center;
+  margin: 10px auto;
+}
+.pairs button {
+  margin: 2px;
+  justify-content: center;
+  height: 44px;
+  font-size: 21px;
+}
+.pairs button:disabled {
+  background: #75ffde32;
+  color: #9df2d8;
+}
+.signal {
+  font-size: 20px;
+  margin: 18px auto;
+  color: var(--phosphor, #9df2d8);
+}
+.operations {
+  margin: 8px auto;
+}

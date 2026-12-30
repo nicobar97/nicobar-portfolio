@@ -11,3 +11,9 @@ Edit links and projects in src/profile.ts. The terminal includes a puzzle discov
 ## Checks
 
 Run npm run lint. With Vite running on port 5187, run npx playwright install chromium then node scripts/check.mjs. The live activity check requires network access.
+
+## Desktop features
+
+Press Command-K or Ctrl-K to search. Settings in the menu bar stores appearance preferences in this browser. The Now note and project descriptions live in src/profile.ts. Run projects redline, projects fuda, projects kotoba or projects atlas in Terminal. Contact and the guestbook command link to the public GitHub discussion.
+
+Run ls -a and cat ~/.arcade to find the games. The play command opens Lights Out directly. The arcade command also offers Sky Pairs and Signal Relay.

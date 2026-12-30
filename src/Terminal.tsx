@@ -2,7 +2,7 @@ import { useRef, useState, useEffect } from "react";
 import { ArrowUp, Trash2 } from "lucide-react";
 import { projects, socials, guestbook } from "./profile";
 import type { AppId } from "./apps";
-import Lights from "./Lights";
+import Arcade from "./Arcade";
 
 import { execute, complete, home, prompt, type Result } from "./shell";
 type Entry = { cmd: string; dir: string; result: Result };
@@ -52,7 +52,7 @@ export default function Terminal({
   const [entries, write] = useState<Entry[]>([]);
   const [cursor, setCursor] = useState(0);
   const [value, setValue] = useState("");
-  const [playing, setPlaying] = useState(false);
+  const [playing, setPlaying] = useState<"arcade" | "game" | null>(null);
   const input = useRef<HTMLInputElement>(null);
   const log = useRef<HTMLDivElement>(null);
   useEffect(() => {
@@ -60,7 +60,7 @@ export default function Terminal({
   }, [entries, playing]);
   useEffect(() => {
     function command(event: Event) {
-      setPlaying(false);
+      setPlaying(null);
       run((event as CustomEvent<string>).detail);
     }
     window.addEventListener("portfolio-command", command);
@@ -77,8 +77,8 @@ export default function Terminal({
       close();
       return;
     }
-    if (result.view === "game") {
-      setPlaying(true);
+    if (result.view === "game" || result.view === "arcade") {
+      setPlaying(result.view);
       return;
     }
     if (result.cwd) setCwd(result.cwd);
@@ -93,9 +93,10 @@ export default function Terminal({
   return (
     <section className="terminal" aria-label="Interactive terminal">
       {playing ? (
-        <Lights
+        <Arcade
+          direct={playing === "game"}
           exit={() => {
-            setPlaying(false);
+            setPlaying(null);
           }}
         />
       ) : (
