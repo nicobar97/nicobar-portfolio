@@ -1063,3 +1063,12 @@ nav svg {
     display: none;
   }
 }
+.guestLink {
+  margin: 20px 0 5px;
+  color: var(--accent);
+  font-weight: 750;
+}
+.guestNote {
+  font-size: 13px;
+  color: var(--muted);
+}

@@ -1,4 +1,4 @@
-import { now, socials } from "./profile";
+import { now, socials, guestbook } from "./profile";
 export function About() {
   return (
     <div className="intro">
@@ -27,7 +27,7 @@ import {
   FaXTwitter,
   FaInstagram,
 } from "react-icons/fa6";
-import { ArrowUpRight, Mail } from "lucide-react";
+import { ArrowUpRight, Mail, BookOpen } from "lucide-react";
 const profiles = [
   ["GitHub", FaGithub, "nicobar97"],
   ["LinkedIn", FaLinkedinIn, "Nicolò Bartelucci"],
@@ -53,6 +53,17 @@ export function Contact() {
           </a>
         ))}
       </div>
+      <a
+        className="guestLink"
+        href={guestbook}
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        <BookOpen size={19} /> Sign the guestbook <ArrowUpRight size={16} />
+      </a>
+      <p className="guestNote">
+        Read messages or leave a public reply on GitHub.
+      </p>
     </section>
   );
 }

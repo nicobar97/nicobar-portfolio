@@ -60,3 +60,5 @@ export const projectNotes = {
       "Practice starts without an account or an API request. Progress stays in one browser and can be lost when site data is cleared.",
   },
 };
+export const guestbook =
+  "https://github.com/nicobar97/personal-portfolio-hub/discussions/1";

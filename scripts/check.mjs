@@ -90,6 +90,17 @@ try {
   }
   await run("pwd", "/home/nicobar");
   await run("now", nowText);
+  const guestbook =
+    "https://github.com/nicobar97/personal-portfolio-hub/discussions/1";
+  await run("guestbook", "public reply");
+  assert.equal(
+    await page.locator(".entry").last().locator("a").getAttribute("href"),
+    guestbook,
+  );
+  assert.equal(
+    await page.locator(".guestLink").getAttribute("href"),
+    guestbook,
+  );
   for (const slug of ["redline", "atlas", "kotoba", "fuda"]) {
     await run("projects " + slug, "Tradeoff");
     assert.match(
@@ -159,7 +170,7 @@ try {
   assert.deepEqual(await win.boundingBox(), resized);
   await click("Close Terminal");
   await click("Contact");
-  assert.equal(await page.locator(".contact a").count(), 5);
+  assert.equal(await page.locator(".contact a").count(), 6);
   await click("Activity");
   await page.locator(".grid").waitFor({ timeout: 10000 });
   await page.setViewportSize({ width: 320, height: 640 });

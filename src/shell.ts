@@ -25,6 +25,7 @@ const manuals = new Map(
   Object.entries({
     help: "help — portfolio and shell commands",
     now: "now — what I’m exploring",
+    guestbook: "guestbook — leave a public reply on GitHub",
     ls: "ls [-la] [path] — list files, including hidden files with -a",
     cd: "cd [directory] — change directory. Try cd projects or cd ..",
     pwd: "pwd — print the current directory",
@@ -129,7 +130,14 @@ export function complete(line: string, cwd: string) {
 export type Result = {
   text?: string;
   cwd?: string;
-  view?: "projects" | "contact" | "game" | "activity" | "clear" | "exit";
+  view?:
+    | "guestbook"
+    | "projects"
+    | "contact"
+    | "game"
+    | "activity"
+    | "clear"
+    | "exit";
 };
 export function execute(raw: string, cwd: string, history: string[]): Result {
   const [first, ...args] = (raw.match(/"[^"]*"|'[^']*'|[^\s]+/g) ?? []).map(
@@ -148,7 +156,7 @@ export function execute(raw: string, cwd: string, history: string[]): Result {
   switch (cmd) {
     case "help":
       return text(
-        "Portfolio   about  now  projects  stack  contact  activity\nFiles       ls  cd  pwd  tree  cat  grep  head  tail  wc\nSystem      whoami  hostname  uname  uptime  date\nShell       echo  history  man  clear  exit\n\nTry “cd projects”, then “ls”. Tab completes names.\nHint: ls -a reveals hidden files.",
+        "Portfolio   about  now  projects  stack  contact  activity  guestbook\nFiles       ls  cd  pwd  tree  cat  grep  head  tail  wc\nSystem      whoami  hostname  uname  uptime  date\nShell       echo  history  man  clear  exit\n\nTry “cd projects”, then “ls”. Tab completes names.\nHint: ls -a reveals hidden files.",
       );
     case "now":
       return text(now);
@@ -172,6 +180,7 @@ export function execute(raw: string, cwd: string, history: string[]): Result {
           project.tradeoff,
       );
     }
+    case "guestbook":
     case "activity":
     case "clear":
     case "exit":

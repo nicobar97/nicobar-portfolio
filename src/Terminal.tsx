@@ -1,6 +1,6 @@
 import { useRef, useState, useEffect } from "react";
 import { ArrowUp, Trash2 } from "lucide-react";
-import { projects, socials } from "./profile";
+import { projects, socials, guestbook } from "./profile";
 import type { AppId } from "./apps";
 import Lights from "./Lights";
 
@@ -8,6 +8,12 @@ import { execute, complete, home, prompt, type Result } from "./shell";
 type Entry = { cmd: string; dir: string; result: Result };
 function Output({ result }: { result: Result }) {
   switch (result.view) {
+    case "guestbook":
+      return (
+        <a href={guestbook} target="_blank" rel="noopener noreferrer">
+          Read the guestbook or leave a public reply on GitHub ↗
+        </a>
+      );
     case "projects":
       return (
         <>
