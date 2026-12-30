@@ -5,7 +5,7 @@ import { useUI } from "./i18n";
 export function Share({ path }: { path: string }) {
   const { t } = useUI();
   const [state, set] = useState<"idle" | "copied" | "manual">("idle");
-  const url = new URL("#/" + path, location.href).href;
+  const url = new URL("/" + path, location.href).href;
   useEffect(() => {
     if (state !== "copied") return;
     const timer = setTimeout(() => set("idle"), 2000);

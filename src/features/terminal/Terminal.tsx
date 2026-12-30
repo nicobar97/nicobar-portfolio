@@ -12,6 +12,7 @@ export default function Terminal(props: Parameters<typeof useTerminal>[0]) {
     value,
     entries,
     playing,
+    chooseGame,
     run,
     onKeyDown,
     edit,
@@ -20,7 +21,12 @@ export default function Terminal(props: Parameters<typeof useTerminal>[0]) {
   return (
     <section className="terminal" aria-label="Interactive terminal">
       {playing ? (
-        <Arcade direct={playing} exit={exitGame} />
+        <Arcade
+          key={playing}
+          game={playing}
+          select={chooseGame}
+          exit={exitGame}
+        />
       ) : (
         <>
           <div

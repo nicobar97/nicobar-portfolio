@@ -76,7 +76,7 @@ try {
     await panel.getByRole("button", { name: "Copy link" }).click();
     assert.equal(
       await page.evaluate(() => navigator.clipboard.readText()),
-      url,
+      url.replace("/#/", "/"),
     );
   }
   await page.reload();

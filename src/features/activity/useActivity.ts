@@ -1,3 +1,5 @@
+import { useNavigate } from "react-router-dom";
+import { useAppPath } from "../../shared/destination";
 import { statistics, breakdown } from "./metrics";
 import { useEffect, useState, useMemo } from "react";
 import { loadActivity, type Snapshot } from "./calendar";
@@ -5,7 +7,16 @@ export const modes = ["Professional", "Combined", "Personal"] as const;
 export function useActivity() {
   const [data, setData] = useState<Snapshot | null>();
   const days = useMemo(() => data?.days ?? [], [data]);
-  const [mode, setMode] = useState<(typeof modes)[number]>("Combined");
+  const path = useAppPath("activity");
+  const navigate = useNavigate();
+  const mode =
+    modes.find((m) => path === "/activity/" + m.toLowerCase()) ?? "Combined";
+  function setMode(next: (typeof modes)[number]) {
+    if (next !== mode)
+      navigate(
+        next === "Combined" ? "/activity" : "/activity/" + next.toLowerCase(),
+      );
+  }
   const stats = useMemo(() => statistics(days, mode), [days, mode]);
   const split = useMemo(
     () =>

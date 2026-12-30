@@ -1,23 +1,23 @@
+import { useNavigate } from "react-router-dom";
 import { ChevronDown } from "lucide-react";
 import { useEffect, useRef } from "react";
 import { Share } from "../../shared/share";
-import { experienceIds, useDestination } from "../../shared/destination";
+import { experienceIds, useAppPath } from "../../shared/destination";
 import { useUI } from "../../shared/i18n";
 import { roles } from "../../content/roles";
 export default function Experiences() {
   const { t } = useUI();
-  const target = useDestination();
+  const path = useAppPath("experiences");
+  const navigate = useNavigate();
+  const roleId = experienceIds.find((id) => path === "/experiences/" + id);
   const section = useRef<HTMLElement>(null);
   useEffect(() => {
-    if (target?.app !== "experiences") return;
+    if (!roleId) return;
     const details = section.current?.querySelectorAll("details");
-    details?.forEach((el, i) => {
-      el.open = experienceIds[i] === target.role;
-    });
-    details?.[experienceIds.indexOf(target.role)]
+    details?.[experienceIds.indexOf(roleId)]
       .querySelector("summary")
       ?.scrollIntoView({ block: "start" });
-  }, [target]);
+  }, [roleId]);
   return (
     <section ref={section} className="career">
       <h2>{t("Experiences")}</h2>
@@ -29,13 +29,18 @@ export default function Experiences() {
         <details
           lang="en"
           key={company}
-          open={
-            target?.app === "experiences"
-              ? target.role === experienceIds[i]
-              : i === 0
-          }
+          open={roleId ? roleId === experienceIds[i] : i === 0}
         >
-          <summary>
+          <summary
+            onClick={(event) => {
+              if (event.currentTarget.parentElement?.hasAttribute("open")) {
+                if (roleId) navigate("/experiences");
+              } else {
+                event.preventDefault();
+                navigate("/experiences/" + experienceIds[i]);
+              }
+            }}
+          >
             <Icon aria-hidden="true" />
             <div>
               <h3>{company}</h3>

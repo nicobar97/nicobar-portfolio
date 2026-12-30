@@ -1,4 +1,11 @@
-import { usePreferences, defaults, transparency, transparencyLabel } from "./usePreferences";
+import { useEffect, useRef } from "react";
+import { useLocation, useNavigate } from "react-router-dom";
+import {
+  usePreferences,
+  defaults,
+  transparency,
+  transparencyLabel,
+} from "./usePreferences";
 import { Settings as Gear, X, Monitor, Sun, Moon, Eclipse } from "lucide-react";
 import { useUI, languages, type Language } from "../../shared/i18n";
 const icons = { System: Monitor, Light: Sun, Dim: Eclipse, Dark: Moon };
@@ -17,6 +24,14 @@ export default function Settings({
   const { language, t } = useUI();
 
   const [prefs, set] = usePreferences();
+  const panel = useRef<HTMLDivElement>(null);
+  const location = useLocation();
+  const navigate = useNavigate();
+  const showing = location.pathname === "/settings";
+  useEffect(() => {
+    if (showing) panel.current?.showPopover();
+    else panel.current?.hidePopover();
+  }, [showing]);
   return (
     <>
       <button
@@ -28,6 +43,16 @@ export default function Settings({
         <Gear size={18} aria-hidden="true" />
       </button>
       <div
+        ref={panel}
+        onToggle={(event) => {
+          if (event.newState === "open" && !showing)
+            navigate("/settings", { state: { from: location.pathname } });
+          else if (event.newState === "closed" && showing)
+            navigate(location.state?.from ?? "/", {
+              replace: true,
+              state: { desktop: true },
+            });
+        }}
         popover="auto"
         id="control-center"
         role="dialog"
@@ -75,7 +100,9 @@ export default function Settings({
         ))}
         <label className="transparency">
           {t("Window transparency")}
-          <span aria-hidden="true">{transparencyLabel(prefs.Transparency)}</span>
+          <span aria-hidden="true">
+            {transparencyLabel(prefs.Transparency)}
+          </span>
           <input
             type="range"
             {...transparency}

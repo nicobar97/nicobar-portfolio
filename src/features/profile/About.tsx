@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import "./project-shortcut.css";
 import { FolderOpen } from "lucide-react";
 import { FaJava, FaPython } from "react-icons/fa6";
@@ -24,17 +25,9 @@ export function About() {
       </h1>
       <p>{about}</p>
       <div className="technology">
-        <a
-          className="projectShortcut"
-          lang={language}
-          href="#/projects"
-          onClick={() => {
-            if (location.hash === "#/projects")
-              window.dispatchEvent(new HashChangeEvent("hashchange"));
-          }}
-        >
+        <Link className="projectShortcut" lang={language} to="/projects">
           <FolderOpen size={16} /> {t("Projects")}
-        </a>
+        </Link>
         {technologies.map((name) => {
           const Icon = icons[name];
           return (

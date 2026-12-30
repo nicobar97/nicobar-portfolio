@@ -34,3 +34,19 @@ Press Command-K or Ctrl-K to search. Settings in the menu bar stores appearance 
 Run help for the game commands or arcade for the menu. Launch snake, dyno, tictactoe, lights, pairs or relay directly. Use arrows for Snake, Space or tap to jump in Dyno dash, and P to pause either game.
 
 Contact previews up to three recent public replies from the guestbook at Vite startup or build time using the signed-in GitHub CLI. Only author names and short text excerpts are included. Without CLI access, Contact shows the discussion link alone. No credentials are sent to browsers.
+
+## Desktop URLs
+
+React Router keeps the desktop mounted while the URL follows the foreground window. Refreshing opens that destination. Other open windows and Terminal history are session state and are not encoded in links.
+
+| Path | Destination |
+| --- | --- |
+| `/`, `/about`, `/contact`, `/settings` | Default desktop, About, Contact or Settings |
+| `/files`, `/files/developer` | Files home or Developer folder |
+| `/files/developer/inspector`, `/files/developer/toolbox` | Developer tools |
+| `/projects`, `/projects/:id` | Project list or a README using the project ID from the profile |
+| `/experiences`, `/experiences/:id` | Experience list or a role selected by ID |
+| `/activity`, `/activity/personal`, `/activity/professional` | Combined or filtered activity |
+| `/terminal`, `/terminal/arcade`, `/terminal/snake`, `/terminal/dyno`, `/terminal/tictactoe` | Shell, arcade menu or game |
+
+Register paths in `src/shared/destination.ts`. If adding a new top-level path, include it in the SPA rewrites in `vercel.json`. Legacy hash links resolve to the equivalent clean URLs. Run `node scripts/routes.mjs` with Vite on port 5187 to test direct visits and navigation in Chromium and mobile WebKit.

@@ -92,7 +92,7 @@ try {
   await page.waitForSelector(
     "html[data-appearance=Dim][data-wall=Aurora][data-accent=Rose][data-term=Amber]",
   );
-  await click("Settings");
+  await page.locator(".settings").waitFor();
   assert.equal(await displayed(), "60%");
   await transparency.press("ArrowLeft");
   const profile = page.locator("article.about .content");
@@ -135,6 +135,9 @@ try {
   await page.waitForSelector(
     "html[data-appearance=System][data-wall=Twilight][data-accent=Violet][data-term=Dusk]",
   );
+  await page.locator("article.terminal.active").waitFor();
+  await click("Close Terminal");
+  await page.locator("article.terminal").waitFor({ state: "detached" });
   const languages = ["TypeScript", "Java", "Python", "Swift"];
   assert.deepEqual(
     await page.locator(".technology small").allTextContents(),
@@ -441,6 +444,8 @@ try {
       await input.fill(cmd);
       await input.press("Enter");
       await page.locator(".arcade").waitFor();
+      if (cmd === "snake" || cmd === "dyno")
+        await page.locator(".runner:focus").waitFor();
     }
     await launch("snake");
     if (width === 390) await click("ArrowRight");

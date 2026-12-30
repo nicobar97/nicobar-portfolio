@@ -66,8 +66,8 @@ export default function WindowFrame({
         (full ? " full" : positioned ? " positioned" : "")
       }
       style={{ ...style, zIndex: layer }}
-      onPointerDown={() => open(id)}
-      onFocus={() => open(id)}
+      onPointerDown={() => !active && open(id)}
+      onFocus={() => !active && open(id)}
     >
       <div
         className="title"

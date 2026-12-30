@@ -1,3 +1,5 @@
+import { useNavigate } from "react-router-dom";
+import { gameRoutes, toolPath, useAppPath } from "../../shared/destination";
 import { gameKeys, type Game } from "./games";
 import { useRef, useState, useEffect, useLayoutEffect } from "react";
 import type { AppId } from "../../desktop/apps";
@@ -23,11 +25,30 @@ export function useTerminal({
   const [entries, write] = useState<Entry[]>([]);
   const [cursor, setCursor] = useState(0);
   const [value, setValue] = useState("");
-  const [playing, setPlaying] = useState<"arcade" | Game | null>(null);
+  const path = useAppPath("terminal");
+  const navigate = useNavigate();
+  const [hiddenGame, setHiddenGame] = useState<Game | null>(null);
+  const playing =
+    gameRoutes.find((game) => path === "/terminal/" + game) ?? hiddenGame;
+  function setPlaying(game: Game | "arcade" | null) {
+    const routed = gameRoutes.find((id) => id === game);
+    setHiddenGame(game && game !== "arcade" && !routed ? game : null);
+    const url = routed ? "/terminal/" + routed : "/terminal";
+    if (path !== url) navigate(url);
+  }
+  function exitGame() {
+    setPlaying(playing === "lights" && fromArcade.current ? "arcade" : null);
+  }
+  const fromArcade = useRef(false);
+  function chooseGame(game: Game | "arcade") {
+    fromArcade.current = playing === "arcade";
+    setPlaying(game);
+  }
   const input = useRef<HTMLInputElement>(null);
   const log = useRef<HTMLDivElement>(null);
   useLayoutEffect(() => {
-    if (active && !playing && desktopInput()) input.current?.focus({ preventScroll: true });
+    if (active && !playing && desktopInput())
+      input.current?.focus({ preventScroll: true });
   }, [active, playing]);
   useEffect(() => {
     if (log.current) log.current.scrollTop = log.current.scrollHeight;
@@ -53,6 +74,7 @@ export function useTerminal({
     }
     const game = gameKeys.find((k) => k === result.view);
     if (game || result.view === "arcade") {
+      fromArcade.current = false;
       setPlaying(game ?? "arcade");
       return;
     }
@@ -63,10 +85,8 @@ export function useTerminal({
         : [...entries.slice(-39), { cmd, dir: cwd, result }],
     );
     if (result.developerApp) {
-      const hash = "#/" + result.developerApp;
-      if (location.hash === hash)
-        window.dispatchEvent(new HashChangeEvent("hashchange"));
-      else location.hash = hash;
+      const url = toolPath(result.developerApp);
+      if (url) navigate(url);
     } else if (result.view === "activity") open("activity");
     else if (desktopInput()) input.current?.focus({ preventScroll: true });
   }
@@ -111,6 +131,7 @@ export function useTerminal({
     run,
     onKeyDown,
     edit,
-    exitGame: () => setPlaying(null),
+    chooseGame,
+    exitGame,
   };
 }

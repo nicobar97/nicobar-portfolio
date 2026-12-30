@@ -6,18 +6,16 @@ import { Relay } from "./Relay";
 import { useState } from "react";
 import Lights from "./Lights";
 export default function Arcade({
-  direct,
+  game,
+  select,
   exit,
 }: {
-  direct: Game | "arcade";
+  game: Game | "arcade";
+  select: (game: Game | "arcade") => void;
   exit: () => void;
 }) {
-  const [game, select] = useState(direct);
   const [round, reset] = useState(0);
-  if (game === "lights")
-    return (
-      <Lights exit={direct === "lights" ? exit : () => select("arcade")} />
-    );
+  if (game === "lights") return <Lights exit={exit} />;
   return (
     <div className="game arcade">
       {game === "arcade" ? (
