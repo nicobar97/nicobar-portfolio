@@ -2,7 +2,6 @@ import {
   projects,
   socials,
   about,
-  skills,
   education,
   technologies,
   projectNotes,
@@ -12,7 +11,7 @@ export const home = "/home/nicobar";
 const stack = technologies.join(" · ");
 const files = new Map<string, string>([
   [home + "/about.txt", about],
-  [home + "/skills.txt", skills],
+  [home + "/skills.txt", stack],
   [home + "/education.txt", education],
   [home + "/stack.txt", stack],
   [
@@ -32,7 +31,7 @@ const dirs = ["/", "/home", home, home + "/projects"];
 const manuals = new Map(
   Object.entries({
     help: "help — portfolio and shell commands",
-    skills: "skills — areas of expertise",
+    skills: "skills — programming languages",
     education: "education — university degrees",
     guestbook: "guestbook — leave a public reply on GitHub",
     ls: "ls [-la] [path] — list files, including hidden files with -a",
@@ -186,7 +185,7 @@ export function execute(raw: string, cwd: string, history: string[]): Result {
         "Portfolio   about  skills  education  projects  stack\nConnect     contact  activity  guestbook\nFiles       ls  cd  pwd  tree  cat  open  grep  head  tail  wc\nSystem      whoami  hostname  uname  uptime  date\nShell       echo  history  man  clear  exit\n\nTry “cd projects”, then “ls”. Tab completes names.\nHint: ls -a reveals hidden files.",
       );
     case "skills":
-      return text(skills);
+      return text(stack);
     case "education":
       return text(education);
     case "about":

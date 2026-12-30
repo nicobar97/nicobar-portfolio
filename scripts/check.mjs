@@ -43,7 +43,11 @@ try {
   await page.waitForSelector(
     "html[data-wall=Twilight][data-accent=Violet][data-term=Dusk]",
   );
-  assert.equal(await page.locator(".technology span").count(), 7);
+  const languages = ["TypeScript", "Java", "Python", "Swift"];
+  assert.deepEqual(
+    await page.locator(".technology small").allTextContents(),
+    languages,
+  );
   await page.locator(".degree summary").click();
   assert.match(
     await page.locator(".degree div").innerText(),
@@ -211,7 +215,13 @@ try {
   assert.equal(await input.inputValue(), "open fuda-cards.md");
   await run("about", pitch);
   await run("cat about.txt", pitch);
-  await run("skills", "System design");
+  for (const cmd of ["skills", "stack", "cat skills.txt", "cat stack.txt"]) {
+    await run(cmd, languages.join(" · "));
+    assert.doesNotMatch(
+      await page.locator(".entry").last().innerText(),
+      /React|SwiftUI|Three\.js/,
+    );
+  }
   await run("education", "University of Bologna");
   await run("cat education.txt", "2019");
   await run("ls", "skills.txt");
@@ -254,7 +264,7 @@ try {
   await input.fill("cat red");
   await input.press("Tab");
   assert.equal(await input.inputValue(), "cat redline.md");
-  await run("grep -i swift ../stack.txt", "SwiftUI");
+  await run("grep -i swift ../stack.txt", "Swift");
   await run("cat redline.md", "Native macOS");
   await run("sudo ls", "espresso");
   await run("cd ..", "cd ..");

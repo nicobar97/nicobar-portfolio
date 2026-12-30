@@ -1,15 +1,12 @@
-import { FaJava, FaPython, FaReact } from "react-icons/fa6";
-import { SiTypescript, SiThreedotjs, SiSwift } from "react-icons/si";
-import { Layers, GraduationCap, ChevronDown } from "lucide-react";
+import { FaJava, FaPython } from "react-icons/fa6";
+import { SiTypescript, SiSwift } from "react-icons/si";
+import { GraduationCap, ChevronDown } from "lucide-react";
 import { technologies, education, about, socials, guestbook } from "./profile";
 const icons = {
   Java: FaJava,
   Python: FaPython,
   TypeScript: SiTypescript,
-  React: FaReact,
   Swift: SiSwift,
-  SwiftUI: Layers,
-  "Three.js": SiThreedotjs,
 };
 export function About() {
   return (
@@ -21,7 +18,7 @@ export function About() {
         </code>
       </h1>
       <p>{about}</p>
-      <div className="technology" aria-label="Technology stack">
+      <div className="technology" aria-label="Programming languages">
         {technologies.map((name) => {
           const Icon = icons[name];
           return (

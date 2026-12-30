@@ -10,19 +10,9 @@ const atlasStory =
 const kotobaStory =
   "I wanted to get more out of my Japanese lessons on Preply. I built Kotoba to turn my lesson notes into short exercises I could practice between sessions.";
 
-export const technologies = [
-  "TypeScript",
-  "Java",
-  "Python",
-  "React",
-  "Swift",
-  "SwiftUI",
-  "Three.js",
-] as const;
+export const technologies = ["TypeScript", "Java", "Python", "Swift"] as const;
 export const about =
   "Software engineer focused on building full-stack products.";
-export const skills =
-  "Frontend development · Backend development · System design · Cloud computing";
 export const education = [
   "University of Bologna",
   "Master’s degree in Computer Engineering · 2022",
