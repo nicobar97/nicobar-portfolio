@@ -9,3 +9,4 @@ createRoot(document.getElementById("root")!).render(
   </StrictMode>,
 );
 import "./landscape.css";
+import "./window-controls.css";

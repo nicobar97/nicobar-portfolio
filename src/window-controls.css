@@ -1,0 +1,51 @@
+.title .controls {
+  left: 8px;
+  gap: 0;
+  --dot: 12px;
+}
+.title .controls button {
+  position: relative;
+  width: 28px;
+  height: 28px;
+  box-shadow: none;
+  background: none;
+  isolation: isolate;
+}
+.title .controls button::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  z-index: -1;
+  width: var(--dot);
+  height: var(--dot);
+  border-radius: 50%;
+  background: #ff655c;
+  box-shadow:
+    inset 0 1px 2px #fff9,
+    inset 0 -1px 2px #0002;
+}
+.title .controls button:nth-child(2)::before {
+  background: #ffbd44;
+}
+.title .controls button:last-child::before {
+  background: #2bce69;
+}
+@media (max-width: 700px), (pointer: coarse) {
+  .title .controls {
+    left: 4px;
+    --dot: 17px;
+  }
+  .title .controls button {
+    height: 32px;
+    width: 32px;
+  }
+  .title .controls svg {
+    opacity: 1;
+  }
+}
+@media (max-width: 360px) {
+  .title .controls button {
+    width: 26px;
+  }
+}

@@ -35,6 +35,14 @@ try {
       );
     }
   }
+  for (const width of [1440, 390, 320]) {
+    await page.setViewportSize({ width, height: 844 });
+    const buttons = page.locator("article.active .controls button");
+    for (const button of await buttons.all()) {
+      const box = await button.boundingBox();
+      assert(box.width >= 24 && box.height >= 24);
+    }
+  }
 } finally {
   await browser.close();
 }
