@@ -1,5 +1,5 @@
 import { Inspector, Toolbox } from "./Developer";
-import { documents, folders, puzzleAnswer, stories } from "./library";
+import { documents, folders, puzzleAnswer } from "./library";
 import {
   FileText,
   LockKeyhole,
@@ -28,7 +28,6 @@ export default function Files() {
   const [file, read] = useState("");
   const [attempt, guess] = useState("");
   const [unlocked, unlock] = useState(false);
-  const story = projects.find((p) => p.url === stories.get(file)?.url);
   const entries = Array.from(documents.keys()).filter(
     (path) => path.split("/").slice(0, -1).join("/") === folder,
   );
@@ -72,19 +71,6 @@ export default function Files() {
               <Toolbox />
             ) : file.endsWith(".log") ? (
               <pre className="bugLog">{documents.get(file)}</pre>
-            ) : story ? (
-              <>
-                <p>{story.origin}</p>
-                <a
-                  className="storyLink"
-                  href={story.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  <img src={screenshot(story)} alt={story.name + " preview"} />
-                  Open {story.name} <ArrowUpRight size={16} />
-                </a>
-              </>
             ) : file === ".secrets" ? (
               unlocked ? (
                 <p role="status">

@@ -160,10 +160,7 @@ try {
   }
   await click("Home");
   await page.locator(".folders").waitFor();
-  await page.locator(".folders").getByText("Personal").click();
-  await click("One Piece.md");
-  await page.locator(".storyLink img").evaluate((img) => img.decode());
-  await click("Home");
+  assert.equal(await page.locator(".folders").getByText("Personal").count(), 0);
   await click("Developer");
   await click("Inspector.app");
   await click("calendar.ts");
@@ -248,7 +245,7 @@ try {
   await page.locator(".devPanel").waitFor();
   await click("Close Files");
   await page.locator("article.files").waitFor({ state: "detached" });
-  await run('cat "Personal/Japanese.md"', "Preply");
+  await run("cat Personal/Japanese.md", "No such file or directory");
   await run("pwd", "/home/nicobar");
   await run("ls projects/", "fuda-cards.md");
   await run("cat fuda-cards.md", "Trading card scanner");

@@ -1,6 +1,6 @@
-import { about, socials, projects, projectNotes } from "./profile";
+import { about, socials, projects } from "./profile";
 
-export const folders = ["Projects", "Personal", "Developer"] as const;
+export const folders = ["Projects", "Developer"] as const;
 export const card = [
   "BEGIN:VCARD",
   "VERSION:3.0",
@@ -11,25 +11,17 @@ export const card = [
   "END:VCARD",
   "",
 ].join("\r\n");
-export const stories = new Map([
-  ["Personal/Japanese.md", projectNotes.kotoba],
-  ["Personal/One Piece.md", projectNotes.atlas],
-]);
 export const documents = new Map<string, string>([
   [
     "README.md",
     [
       "Nicolò Bartelucci",
       about,
-      "Open Projects to explore my work. Personal shows how two of them started. Open Developer for browser tools and a tour of the desktop.",
+      "Open Projects to explore my work. Open Developer for browser tools and a tour of the desktop.",
       "Press ⌘ K or Ctrl K to search. Try ls -a in Terminal to discover hidden files.",
     ].join("\n\n"),
   ],
   [".secrets", "Puzzle locked. In Terminal, run cat ~/.clue to find the code."],
-  ...Array.from(stories, ([path, p]): [string, string] => [
-    path,
-    p.origin + "\n" + p.url,
-  ]),
   [
     "Developer/Inspector.app",
     "Explore the desktop architecture. Run open ~/Developer/Inspector.app",

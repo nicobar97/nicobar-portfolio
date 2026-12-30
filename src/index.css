@@ -2135,16 +2135,6 @@ main:not(:has(.about:not([hidden]) ~ .activity:not([hidden])))
     transform: translateY(-2px);
   }
 }
-.documentPage .storyLink {
-  flex-wrap: wrap;
-  gap: 6px;
-  align-items: center;
-}
-.storyLink img {
-  width: 100%;
-  border-radius: 12px;
-  margin-bottom: 8px;
-}
 .contacts [download] {
   display: flex;
   width: fit-content;
