@@ -633,6 +633,14 @@ try {
     assert.equal(await chart.locator("g").first().evaluate(
       (el) => getComputedStyle(el).stroke,
     ), color);
+    if (mode === "Combined") {
+      const mixed = await page.locator(".grid b").nth(1).evaluate((el) => {
+        const overlay = getComputedStyle(el, "::after");
+        return [overlay.opacity, overlay.backgroundImage];
+      });
+      const [ocean, rose] = colors;
+      assert.deepEqual(mixed, ["1", `linear-gradient(135deg, ${ocean} 25%, ${rose} 75%)`]);
+    }
     colors.add(color);
 
     totals.push(Number(label.split(" ")[0].replaceAll(",", "")));

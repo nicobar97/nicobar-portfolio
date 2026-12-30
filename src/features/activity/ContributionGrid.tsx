@@ -91,6 +91,8 @@ export default function ContributionGrid({
       {days.map((d, i) => (
         <b
           data-index={i}
+          data-professional={d.Professional > 0 || undefined}
+          data-personal={d.Personal > 0 || undefined}
           key={d.date}
           className={visible && index === i ? "inspected" : undefined}
           style={{

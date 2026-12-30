@@ -4,7 +4,30 @@
 #activity[data-source="Personal"] :is(.grid, .overview svg) {
   --accent: var(--rose);
 }
+#activity[data-source="Combined"] .grid {
+  b[data-professional] {
+    background-color: var(--ocean);
+  }
+  b[data-personal]:not([data-professional]) {
+    background-color: var(--rose);
+  }
+  b[data-professional][data-personal]::after {
+    opacity: 1;
+  }
+}
+.grid b[data-professional][data-personal]::after {
+  content: "";
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(135deg, var(--ocean) 25%, var(--rose) 75%);
+  opacity: 0;
+  pointer-events: none;
+}
 @media (prefers-reduced-motion: no-preference) {
+  .grid b::after {
+    transition: opacity 220ms;
+  }
   .overview svg :is(g, polygon) {
     transition: stroke 220ms, fill 220ms;
   }
