@@ -1,3 +1,4 @@
+import LanguageMenu from "./settings/LanguageMenu";
 import DesktopHeader from "./DesktopHeader";
 import WindowFrame from "./WindowFrame";
 import { useUI, type Language } from "../shared/i18n";
@@ -33,6 +34,7 @@ export default function Desktop({
           <Command size={19} />
           nicobar.dev
         </button>
+        <LanguageMenu setLanguage={setLanguage} />
         <Spotlight
           open={launch}
           run={(command) => {

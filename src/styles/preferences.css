@@ -2,6 +2,7 @@
   anchor-name: --settings;
 }
 .languageButton {
+  margin-left: auto;
   anchor-name: --language;
   justify-content: center;
   font-size: 13px;

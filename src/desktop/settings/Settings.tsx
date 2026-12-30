@@ -1,4 +1,3 @@
-import LanguageMenu from "./LanguageMenu";
 import { usePreferences, defaults, transparency, transparencyLabel } from "./usePreferences";
 import { Settings as Gear, X, Monitor, Sun, Moon, Eclipse } from "lucide-react";
 import { useUI, languages, type Language } from "../../shared/i18n";
@@ -110,7 +109,6 @@ export default function Settings({
           {t("Reset defaults")}
         </button>
       </div>
-      <LanguageMenu setLanguage={setLanguage} />{" "}
     </>
   );
 }
