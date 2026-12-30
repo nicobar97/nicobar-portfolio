@@ -111,7 +111,7 @@ function WindowFrame({
         {name}
       </div>
       <div className="content">
-        <View open={open} close={close} />
+        <View active={active} open={open} close={close} />
       </div>
       {!full &&
         edges.map((edge) => (

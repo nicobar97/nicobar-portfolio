@@ -218,6 +218,10 @@ try {
   await box.press("Enter");
   await page.locator("article.contact.active").waitFor();
   await click("Terminal");
+  const input = page.getByLabel("Terminal command");
+  await page.keyboard.type("help");
+  assert.equal(await input.inputValue(), "help");
+  await input.clear();
   for (const colorScheme of ["dark", "light"]) {
     await page.emulateMedia({ colorScheme });
     const headerStyles = await page
@@ -242,7 +246,6 @@ try {
     assert.equal(headerStyles.length, 2);
     assert.deepEqual(headerStyles[0], headerStyles[1]);
   }
-  const input = page.getByLabel("Terminal command");
   async function run(cmd, expected) {
     await input.fill(cmd);
     await input.press("Enter");
@@ -418,6 +421,7 @@ try {
   const title = page.locator(".window.terminal .title");
   assert(await title.isHidden());
   await click("Terminal");
+  assert(await input.evaluate((el) => el === document.activeElement));
   const rect = await title.boundingBox();
   await page.mouse.move(rect.x + 240, rect.y + 20);
   await page.mouse.down();

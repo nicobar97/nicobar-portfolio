@@ -1,6 +1,6 @@
 import { gameKeys, type Game } from "./games";
 import { flushSync } from "react-dom";
-import { useRef, useState, useEffect } from "react";
+import { useRef, useState, useEffect, useLayoutEffect } from "react";
 import { ArrowUp, Trash2 } from "lucide-react";
 import { projects, socials, guestbook } from "./profile";
 import type { AppId } from "./apps";
@@ -54,9 +54,11 @@ function Output({ result }: { result: Result }) {
   }
 }
 export default function Terminal({
+  active,
   open,
   close,
 }: {
+  active: boolean;
   open: (id: AppId) => void;
   close: () => void;
 }) {
@@ -68,6 +70,9 @@ export default function Terminal({
   const [playing, setPlaying] = useState<"arcade" | Game | null>(null);
   const input = useRef<HTMLInputElement>(null);
   const log = useRef<HTMLDivElement>(null);
+  useLayoutEffect(() => {
+    if (active && !playing) input.current?.focus({ preventScroll: true });
+  }, [active, playing]);
   useEffect(() => {
     if (log.current) log.current.scrollTop = log.current.scrollHeight;
   }, [entries, playing]);
@@ -106,8 +111,7 @@ export default function Terminal({
       window.dispatchEvent(
         new CustomEvent("developer:open", { detail: result.developerApp }),
       );
-    }
-    if (result.view === "activity") open("activity");
+    } else if (result.view === "activity") open("activity");
     else input.current?.focus({ preventScroll: true });
   }
   return (
