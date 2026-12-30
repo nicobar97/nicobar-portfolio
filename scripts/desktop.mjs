@@ -43,6 +43,14 @@ try {
       assert(box.width >= 24 && box.height >= 24);
     }
   }
+  await page.setViewportSize({ width: 1280, height: 840 });
+  await page.getByRole("button", { name: "Files", exact: true }).focus();
+  await page.keyboard.press("Enter");
+  await page.locator("article.files:focus").waitFor();
+  await page.keyboard.press("Tab");
+  await page.locator("article.files .controls button:focus").waitFor();
+  await page.keyboard.press("Enter");
+  await page.locator("nav button[data-app-id=files]:focus").waitFor();
 } finally {
   await browser.close();
 }

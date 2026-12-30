@@ -139,6 +139,7 @@ function WindowFrame({
   return (
     <article
       ref={frame}
+      tabIndex={-1}
       data-app={id}
       aria-label={name}
       hidden={layer === 0}
@@ -240,11 +241,13 @@ function Desktop({
           id +
           '"])',
       );
+      const restoreFocus = node?.contains(document.activeElement);
       const before = remaining?.getBoundingClientRect();
       flushSync(() => {
         minimize(id);
         if (close) setRunning((ids) => ids.filter((i) => i !== id));
       });
+      if (restoreFocus) icon?.closest("button")?.focus({ preventScroll: true });
       if (
         !remaining ||
         !before?.width ||
@@ -324,9 +327,17 @@ function Desktop({
       ids.at(-1) === id ? ids : [...ids.filter((i) => i !== id), id],
     );
   }
+  function launch(id: AppId) {
+    flushSync(() => open(id));
+    const frame = document.querySelector<HTMLElement>(
+      'article[data-app="' + id + '"]',
+    );
+    if (frame && !frame.contains(document.activeElement))
+      frame.focus({ preventScroll: true });
+  }
   function toggleDockWindow(id: AppId) {
     if (active === id && !exits.current.has(id)) dismiss(id);
-    else open(id);
+    else launch(id);
   }
   function minimize(id: AppId) {
     setVisible((ids) => ids.filter((i) => i !== id));
@@ -334,12 +345,12 @@ function Desktop({
   return (
     <>
       <DesktopHeader>
-        <button className="brand" onClick={() => open("about")}>
+        <button className="brand" onClick={() => launch("about")}>
           <Command size={19} />
           nicobar.dev
         </button>
         <Spotlight
-          open={open}
+          open={launch}
           run={(command) => {
             flushSync(() => open("terminal"));
             window.dispatchEvent(
