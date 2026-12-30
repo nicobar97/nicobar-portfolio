@@ -32,8 +32,23 @@ try {
   await page.locator("button.desktop").dblclick();
   await page.waitForTimeout(420);
   assert.equal(await page.locator("article:not([hidden])").count(), 2);
+  for (const width of [1280, 390]) {
+    await page.setViewportSize({ width, height: 850 });
+    await page.reload();
+    await page.waitForTimeout(850);
+    const survivor = page.locator("article.activity");
+    const start = await survivor.boundingBox();
+    await click("Close About me");
+    await page.locator("article.about").waitFor({ state: "detached" });
+    const middle = await survivor.boundingBox();
+    await page.waitForTimeout(400);
+    const end = await survivor.boundingBox();
+    const axis = width > 900 ? "x" : "y";
+    assert(start[axis] >= middle[axis] && middle[axis] > end[axis]);
+    assert.equal(start.width, end.width);
+  }
   await page.emulateMedia({ reducedMotion: "reduce" });
-  await page.waitForTimeout(500);
+  await page.waitForTimeout(850);
   assert.equal(
     await page.evaluate(
       () =>

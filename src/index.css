@@ -1135,10 +1135,18 @@ main {
 .window.activity:not(.positioned, .full) .content {
   min-height: min(250px, 30dvh);
 }
-.window:is(.activity, .about):only-child:not(.positioned, .full) {
+main:not(:has(.about:not([hidden]) ~ .activity:not([hidden])))
+  .window:is(.activity, .about):not(.positioned, .full) {
   grid-column: 1/-1;
-  max-width: 650px;
+  max-width: 620px;
   justify-self: center;
+  @media (min-width: 901px) {
+    width: min(600px, calc(50% - 11px));
+  }
+  @media (max-width: 900px) {
+    grid-row: 1/-1;
+    align-self: center;
+  }
 }
 @media (min-width: 901px) {
   .window.about:not(.positioned, .full) .intro {

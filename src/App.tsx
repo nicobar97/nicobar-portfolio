@@ -137,8 +137,30 @@ export default function App() {
     const icon = document.getElementById("dock-" + id);
     const finish = () => {
       exits.current.delete(id);
-      minimize(id);
-      if (close) setRunning((ids) => ids.filter((i) => i !== id));
+      const remaining = document.querySelector<HTMLElement>(
+        'main > :is(.about,.activity):not([hidden],.full,.positioned,[data-app="' +
+          id +
+          '"])',
+      );
+      const before = remaining?.getBoundingClientRect();
+      flushSync(() => {
+        minimize(id);
+        if (close) setRunning((ids) => ids.filter((i) => i !== id));
+      });
+      if (
+        !remaining ||
+        !before?.width ||
+        matchMedia("(prefers-reduced-motion: reduce)").matches
+      )
+        return;
+      const after = remaining.getBoundingClientRect();
+      const dx = before.x - after.x,
+        dy = before.y - after.y;
+      if (after.width && (dx || dy))
+        remaining.animate(
+          [{ translate: dx + "px " + dy + "px" }, { translate: "0px 0px" }],
+          { duration: 320, easing: "cubic-bezier(.22,1,.36,1)" },
+        );
     };
     exits.current.get(id)?.cancel();
     if (
@@ -167,11 +189,18 @@ export default function App() {
           translate: close ? "0px 14px" : target,
         },
       ],
-      { duration: close ? 165 : 295, easing: "cubic-bezier(.55,0,.8,.35)" },
+      {
+        fill: "forwards",
+        duration: close ? 165 : 295,
+        easing: "cubic-bezier(.55,0,.8,.35)",
+      },
     );
     exits.current.set(id, animation);
     animation.onfinish = () => {
-      if (exits.current.get(id) === animation) finish();
+      if (exits.current.get(id) === animation) {
+        finish();
+        animation.cancel();
+      }
     };
   }
   function toggleDesktop() {
