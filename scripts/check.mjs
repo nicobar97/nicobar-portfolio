@@ -95,6 +95,19 @@ try {
     );
   }
   await run("pwd", "/home/nicobar");
+  await run("ls projects/", "fuda-cards.md");
+  await run("cat fuda-cards.md", "Trading card scanner");
+  await run("open fuda-cards.md", "Architecture");
+  assert.equal(
+    await page.locator(".entry").last().locator("a").getAttribute("href"),
+    "https://fudacards.com",
+  );
+  await run("cat ./fuda-cards.md", "No such file");
+  await run("open projects/redline.md", "OpenAPI");
+  await run("open missing.md", "No such file");
+  await input.fill("open fud");
+  await input.press("Tab");
+  assert.equal(await input.inputValue(), "open fuda-cards.md");
   await run("now", nowText);
   const guestbook =
     "https://github.com/nicobar97/personal-portfolio-hub/discussions/1";

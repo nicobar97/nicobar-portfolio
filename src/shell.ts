@@ -30,6 +30,7 @@ const manuals = new Map(
     ls: "ls [-la] [path] — list files, including hidden files with -a",
     cd: "cd [directory] — change directory. Try cd projects or cd ..",
     pwd: "pwd — print the current directory",
+    open: "open FILE — read a file or explore a project. Try open fuda-cards.md",
     cat: "cat FILE… — read one or more files",
     grep: "grep [-i] TEXT FILE — find lines containing text",
     head: "head [-n N] FILE — first N lines",
@@ -55,6 +56,18 @@ function resolve(cwd: string, arg: string) {
     else if (piece && piece !== ".") parts.push(piece);
   }
   return "/" + parts.join("/");
+}
+function filePath(cwd: string, arg: string) {
+  const direct = resolve(cwd, arg);
+  if (
+    cwd !== home ||
+    arg.includes("/") ||
+    files.has(direct) ||
+    dirs.includes(direct)
+  )
+    return direct;
+  const candidate = home + "/projects/" + arg;
+  return files.has(candidate) ? candidate : direct;
 }
 function children(path: string) {
   const prefix = path === "/" ? "/" : path + "/";
@@ -123,6 +136,9 @@ export function complete(line: string, cwd: string) {
     : token === line
       ? commands
       : children(resolve(cwd, prefix)).map((k) => prefix + name(k));
+  if (cwd === home && !prefix && /^(cat|open)\s/i.test(line)) {
+    words.push(...children(home + "/projects").map(name));
+  }
   const matches = words.filter((k) => k.startsWith(token));
   return matches.length === 1
     ? line.slice(0, line.length - token.length) + matches[0]
@@ -130,6 +146,7 @@ export function complete(line: string, cwd: string) {
 }
 export type Result = {
   text?: string;
+  link?: string;
   cwd?: string;
   view?:
     | "guestbook"
@@ -158,7 +175,7 @@ export function execute(raw: string, cwd: string, history: string[]): Result {
   switch (cmd) {
     case "help":
       return text(
-        "Portfolio   about  now  projects  stack  contact  activity  guestbook\nFiles       ls  cd  pwd  tree  cat  grep  head  tail  wc\nSystem      whoami  hostname  uname  uptime  date\nShell       echo  history  man  clear  exit\n\nTry “cd projects”, then “ls”. Tab completes names.\nHint: ls -a reveals hidden files.",
+        "Portfolio   about  now  projects  stack  contact  activity  guestbook\nFiles       ls  cd  pwd  tree  cat  open  grep  head  tail  wc\nSystem      whoami  hostname  uname  uptime  date\nShell       echo  history  man  clear  exit\n\nTry “cd projects”, then “ls”. Tab completes names.\nHint: ls -a reveals hidden files.",
       );
     case "now":
       return text(now);
@@ -234,12 +251,31 @@ export function execute(raw: string, cwd: string, history: string[]): Result {
           .join(flags.includes("l") ? "\n" : "  "),
       );
     }
+    case "open": {
+      if (args.length !== 1) return usage();
+      const path = filePath(cwd, args[0]);
+      if (dirs.includes(path))
+        return text(
+          children(path)
+            .filter((k) => !name(k).startsWith("."))
+            .map(name)
+            .join("  "),
+        );
+      const file = files.get(path);
+      if (!file) return text(missing(path));
+      if (path === home + "/contact.txt") return { view: "contact" };
+      if (path.startsWith(home + "/projects/")) {
+        const [title, , link] = file.split("\n");
+        return { ...execute("projects " + title, cwd, history), link };
+      }
+      return text(file);
+    }
     case "cat":
       return args.length
         ? text(
             args
               .map(
-                (a) => files.get(resolve(cwd, a)) ?? missing(resolve(cwd, a)),
+                (a) => files.get(filePath(cwd, a)) ?? missing(resolve(cwd, a)),
               )
               .join("\n"),
           )
@@ -249,7 +285,7 @@ export function execute(raw: string, cwd: string, history: string[]): Result {
     case "tail":
     case "wc": {
       if (!args.length) return usage();
-      const file = files.get(target);
+      const file = files.get(filePath(cwd, args.at(-1)!));
       if (!file) return text(missing(target));
       const lines = file.split("\n");
       if (cmd === "wc")

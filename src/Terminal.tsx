@@ -37,7 +37,18 @@ function Output({ result }: { result: Result }) {
         </div>
       );
     default:
-      return result.text;
+      return result.link ? (
+        <>
+          {result.text}
+          <div>
+            <a href={result.link} target="_blank" rel="noopener noreferrer">
+              Visit project ↗
+            </a>
+          </div>
+        </>
+      ) : (
+        result.text
+      );
   }
 }
 export default function Terminal({
