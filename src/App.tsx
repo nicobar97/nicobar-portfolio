@@ -1,3 +1,5 @@
+import { destination } from "./destination";
+import { useEffectEvent } from "react";
 import { useUI } from "./i18n";
 import { LanguageContext, type Language } from "./i18n";
 import Settings from "./Settings";
@@ -225,8 +227,8 @@ function Desktop({
   setLanguage: (language: Language) => void;
 }) {
   const { t } = useUI();
-  const [running, setRunning] = useState<AppId[]>(["activity", "about"]);
-  const [visible, setVisible] = useState<AppId[]>(["activity", "about"]);
+  const [running, setRunning] = useState<AppId[]>(initialWindows);
+  const [visible, setVisible] = useState<AppId[]>(initialWindows);
   const [snapshot, remember] = useState<AppId[]>([]);
   const active = visible.at(-1);
   const desktopLabel = t(snapshot.length ? "Restore windows" : "Show desktop");
@@ -335,11 +337,21 @@ function Desktop({
     if (frame && !frame.contains(document.activeElement))
       frame.focus({ preventScroll: true });
   }
+  const follow = useEffectEvent(() => {
+    const target = destination();
+    if (target) open(target.app);
+  });
+  useEffect(() => {
+    window.addEventListener("hashchange", follow);
+    return () => window.removeEventListener("hashchange", follow);
+  }, []);
   function toggleDockWindow(id: AppId) {
     if (active === id && !exits.current.has(id)) dismiss(id);
     else launch(id);
   }
   function minimize(id: AppId) {
+    if (destination()?.app === id)
+      history.replaceState(null, "", location.pathname + location.search);
     setVisible((ids) => ids.filter((i) => i !== id));
   }
   return (
@@ -388,4 +400,8 @@ function Desktop({
       <Dock active={active} running={running} onSelect={toggleDockWindow} />
     </>
   );
+}
+function initialWindows(): AppId[] {
+  const target = destination();
+  return target ? ["activity", "about", target.app] : ["activity", "about"];
 }

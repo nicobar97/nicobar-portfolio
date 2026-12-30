@@ -56,6 +56,7 @@ const it = {
   "Tool input": "Testo di ingresso",
   Run: "Esegui",
   Copy: "Copia",
+  "Copy link": "Copia link",
   Copied: "Copiato",
   "Runs locally": "Esecuzione locale",
   "Select the result to copy manually.":
@@ -162,6 +163,7 @@ const ja: Record<Label, string> = {
   "Tool input": "入力テキスト",
   Run: "実行",
   Copy: "コピー",
+  "Copy link": "リンクをコピー",
   Copied: "コピーしました",
   "Runs locally": "端末上で実行",
   "Select the result to copy manually.":

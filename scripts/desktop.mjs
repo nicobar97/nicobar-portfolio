@@ -51,6 +51,33 @@ try {
   await page.locator("article.files .controls button:focus").waitFor();
   await page.keyboard.press("Enter");
   await page.locator("nav button[data-app-id=files]:focus").waitFor();
+  await page.context().grantPermissions(["clipboard-read", "clipboard-write"]);
+  for (const [path, title] of [
+    ["projects/fuda", "Fuda Cards"],
+    ["projects/redline", "Redline"],
+    ["projects/atlas", "Straw Hat Atlas"],
+    ["projects/kotoba", "Kotoba"],
+    ["experiences/bologna", "University of Bologna"],
+    ["experiences/freelance", "Freelance"],
+    ["experiences/satispay", "Satispay"],
+  ]) {
+    const url = "http://localhost:5187/#/" + path;
+    await page.goto(url);
+    const panel = page
+      .locator("article.active")
+      .locator(path.startsWith("projects") ? ".readme" : "details[open]");
+    await panel.getByRole("heading", { name: title, exact: true }).waitFor();
+    await panel.getByRole("button", { name: "Copy link" }).click();
+    assert.equal(
+      await page.evaluate(() => navigator.clipboard.readText()),
+      url,
+    );
+  }
+  await page.reload();
+  await page
+    .locator("article.experiences.active details[open]")
+    .getByText("Satispay")
+    .waitFor();
 } finally {
   await browser.close();
 }

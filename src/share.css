@@ -1,0 +1,23 @@
+.projectLinks {
+  flex-wrap: wrap;
+}
+.shareLink {
+  color: var(--accent);
+  font-size: 13px;
+  gap: 6px;
+  min-height: 32px;
+}
+.highlights input,
+.projectLinks input {
+  max-width: 100%;
+  color: var(--ink);
+  background: var(--glass);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .shareLink:hover svg {
+    transform: rotate(-15deg);
+  }
+  .shareLink svg {
+    transition: transform 0.2s;
+  }
+}

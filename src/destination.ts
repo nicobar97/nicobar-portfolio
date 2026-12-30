@@ -1,0 +1,21 @@
+import { useEffect, useState } from "react";
+import { projects } from "./profile";
+
+export const experienceIds = ["satispay", "freelance", "bologna"] as const;
+export function destination() {
+  const path = location.hash.slice(1);
+  if (path === "/projects") return { app: "files", path } as const;
+  const project = projects.find((p) => path === "/projects/" + p.id);
+  if (project) return { app: "files", path, project } as const;
+  const role = experienceIds.find((id) => path === "/experiences/" + id);
+  if (role) return { app: "experiences", path, role } as const;
+}
+export function useDestination() {
+  const [target, set] = useState(destination);
+  useEffect(() => {
+    const change = () => set(destination());
+    window.addEventListener("hashchange", change);
+    return () => window.removeEventListener("hashchange", change);
+  }, []);
+  return target;
+}

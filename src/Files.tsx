@@ -1,3 +1,5 @@
+import { Share } from "./share";
+import { destination } from "./destination";
 import { useUI } from "./i18n";
 import { Inspector, Toolbox } from "./Developer";
 import { documents, folders, puzzleAnswer } from "./library";
@@ -25,8 +27,11 @@ function screenshot({ id }: Project) {
 }
 export default function Files() {
   const { t, language } = useUI();
-  const [active, select] = useState<Project>();
-  const [folder, enter] = useState("");
+  const target = destination();
+  const [active, select] = useState<Project | undefined>(
+    target?.app === "files" ? target.project : undefined,
+  );
+  const [folder, enter] = useState(target?.app === "files" ? "Projects" : "");
   const [file, read] = useState("");
   const [attempt, guess] = useState("");
   const [unlocked, unlock] = useState(false);
@@ -46,8 +51,18 @@ export default function Files() {
       enter("Developer");
       read(path);
     }
+    function follow() {
+      const link = destination();
+      if (link?.app !== "files") return;
+      navigate("Projects");
+      select(link.project);
+    }
+    window.addEventListener("hashchange", follow);
     window.addEventListener("developer:open", launch);
-    return () => window.removeEventListener("developer:open", launch);
+    return () => {
+      window.removeEventListener("hashchange", follow);
+      window.removeEventListener("developer:open", launch);
+    };
   }, []);
   if (!active)
     return (
@@ -190,6 +205,7 @@ export default function Files() {
       <small>{active.stack}</small>
       <p>{active.origin}</p>
       <div className="projectLinks">
+        <Share key={active.id} path={"projects/" + active.id} />
         <a href={active.url} target="_blank" rel="noopener noreferrer">
           {t(active.id === "redline" ? "View on GitHub" : "Visit project")}{" "}
           <ArrowUpRight size={15} />
