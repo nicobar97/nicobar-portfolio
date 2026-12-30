@@ -2104,3 +2104,113 @@ main:not(:has(.about:not([hidden]) ~ .activity:not([hidden])))
   gap: 6px;
   align-items: center;
 }
+@media (max-width: 700px) {
+  main:has(.about:not([hidden], .full) ~ .activity:not([hidden], .full)) {
+    grid-template-rows: minmax(0, min(34%, 225px)) minmax(0, 1fr);
+    gap: 10px;
+  }
+  .window.activity:not(.full, .positioned) .content {
+    max-height: calc(100dvh - min(34dvh, 225px) - 198px);
+  }
+  .window.about:not(.full, .positioned) .intro {
+    padding-block: 9px;
+  }
+  .intro p {
+    max-width: 31ch;
+    margin-inline: auto;
+    text-wrap: balance;
+  }
+  .technology {
+    margin: 8px 0;
+  }
+  .intro .social {
+    margin-top: 7px;
+  }
+  #activity {
+    padding: 10px 14px;
+  }
+  .languageKey {
+    min-height: 0;
+    gap: 4px 8px;
+  }
+  .overview {
+    margin: 8px 0 0;
+    border-bottom: 0;
+  }
+  .overviewBody {
+    grid-template-columns: minmax(82px, 30%) 1fr;
+    gap: 0;
+    text-align: left;
+    padding: 9px 0 0;
+  }
+  .overview dl {
+    flex-direction: column;
+    gap: 6px;
+    font-size: 11px;
+  }
+  .overview dd {
+    font-size: 14px;
+  }
+  .overview h3 {
+    font-size: 12px;
+    margin-bottom: 6px;
+  }
+  .overview figure {
+    min-width: 0;
+  }
+  .overview figure svg {
+    height: auto;
+  }
+  .overview figure text {
+    font-size: 15px;
+  }
+  .overview figcaption {
+    font-size: 10px;
+    min-height: 26px;
+    text-wrap: balance;
+  }
+  .profiles {
+    font-size: 12px;
+  }
+}
+@media (max-width: 700px) and (max-height: 800px) {
+  main:has(.about:not([hidden], .full) ~ .activity:not([hidden], .full)) {
+    grid-template-rows: minmax(0, min(38%, 205px)) minmax(0, 1fr);
+  }
+  .window.activity:not(.full, .positioned) .content {
+    max-height: calc(100dvh - min(38dvh, 205px) - 185px);
+  }
+  #activity {
+    display: flex;
+    flex-direction: column;
+    padding: 7px 10px;
+  }
+  #activity .grid {
+    width: 100%;
+    margin: 6px auto;
+  }
+  #activity .languages {
+    order: 1;
+  }
+  #activity .profiles {
+    order: 2;
+  }
+  .overview {
+    margin-top: 0;
+  }
+  .overviewBody {
+    padding-top: 5px;
+  }
+  .overview dl {
+    gap: 2px;
+  }
+  .overview h3 {
+    margin-bottom: 3px;
+  }
+  .overview figure svg {
+    max-height: 110px;
+  }
+  .window.about:not(.full, .positioned) .intro {
+    padding-block: 5px;
+  }
+}
