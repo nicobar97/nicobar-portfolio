@@ -407,6 +407,7 @@ try {
   const totals = [];
   for (const mode of ["Professional", "Personal", "Combined"]) {
     await click(mode);
+    assert.match(await page.locator(".languageKey").innerText(), /Java/);
     const java = await page
       .locator(".meter [aria-label=Java]")
       .evaluate((el) => Number(el.style.flexGrow));

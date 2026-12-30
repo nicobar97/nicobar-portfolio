@@ -1791,3 +1791,30 @@ main {
   overflow-wrap: normal;
   width: max-content;
 }
+.languageKey,
+.languageKey > span {
+  display: flex;
+  align-items: center;
+}
+.languageKey {
+  flex-wrap: wrap;
+  gap: 3px 12px;
+  color: var(--muted);
+  font-size: 12px;
+  min-height: 18px;
+}
+.languageKey > span {
+  gap: 4px;
+  white-space: nowrap;
+}
+.languageKey span span {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+}
+@container (max-width:425px) {
+  .languageKey {
+    min-height: 36px;
+    align-content: start;
+  }
+}
