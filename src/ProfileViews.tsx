@@ -1,4 +1,16 @@
-import { about, socials, guestbook } from "./profile";
+import { FaJava, FaPython, FaReact } from "react-icons/fa6";
+import { SiTypescript, SiThreedotjs, SiSwift } from "react-icons/si";
+import { Layers, GraduationCap, ChevronDown } from "lucide-react";
+import { technologies, education, about, socials, guestbook } from "./profile";
+const icons = {
+  Java: FaJava,
+  Python: FaPython,
+  TypeScript: SiTypescript,
+  React: FaReact,
+  Swift: SiSwift,
+  SwiftUI: Layers,
+  "Three.js": SiThreedotjs,
+};
 export function About() {
   return (
     <div className="intro">
@@ -9,6 +21,31 @@ export function About() {
         </code>
       </h1>
       <p>{about}</p>
+      <div className="technology" aria-label="Technology stack">
+        {technologies.map((name) => {
+          const Icon = icons[name];
+          return (
+            <span tabIndex={0} key={name} aria-label={name} role="img">
+              <Icon aria-hidden="true" />
+              <small>{name}</small>
+            </span>
+          );
+        })}
+      </div>
+      <details
+        className="degree"
+        onToggle={(event) => {
+          if (event.currentTarget.open)
+            event.currentTarget.scrollIntoView({ block: "nearest" });
+        }}
+      >
+        <summary>
+          <GraduationCap size={17} />
+          Education
+          <ChevronDown size={14} />
+        </summary>
+        <div>{education}</div>
+      </details>
       <div className="social">
         {Object.entries(socials).map(([name, url]) => (
           <a key={name} href={url}>

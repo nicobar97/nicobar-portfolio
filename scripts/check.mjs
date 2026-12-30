@@ -7,6 +7,16 @@ try {
   page.on("pageerror", console.error);
   const click = (name) =>
     page.getByRole("button", { name, exact: true }).click();
+  await page.route("https://github-contributions-api.jogruber.de/**", (route) =>
+    route.fulfill({
+      json: {
+        contributions: Array.from({ length: 365 }, (_, i) => ({
+          date: new Date(Date.UTC(2026, 0, i + 1)).toISOString().slice(0, 10),
+          count: ((i * 17) % 23) % 7,
+        })),
+      },
+    }),
+  );
   await page.goto("http://localhost:5187");
   await click("Settings");
   for (const option of ["Aurora", "Rose", "Amber"]) await click(option);
@@ -20,7 +30,13 @@ try {
   await page.waitForSelector(
     "html[data-wall=Twilight][data-accent=Violet][data-term=Dusk]",
   );
-  assert.equal(await page.locator(".intro details").count(), 0);
+  assert.equal(await page.locator(".technology span").count(), 7);
+  await page.locator(".degree summary").click();
+  assert.match(
+    await page.locator(".degree div").innerText(),
+    /Bologna[\s\S]*2022[\s\S]*2019/,
+  );
+  await page.locator(".degree summary").click();
   const pitch = await page.locator(".intro p").innerText();
   assert(pitch.includes("full-stack products"));
   for (const width of [1440, 430, 390, 320]) {
