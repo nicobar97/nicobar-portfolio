@@ -4,6 +4,10 @@ import type { AppId } from "../../desktop/apps";
 import { complete } from "./commands";
 import { home } from "./filesystem";
 import { execute, type Result } from "./shell";
+function desktopInput() {
+  return matchMedia("(hover: hover) and (pointer: fine)").matches;
+}
+
 type Entry = { cmd: string; dir: string; result: Result };
 export function useTerminal({
   active,
@@ -23,7 +27,7 @@ export function useTerminal({
   const input = useRef<HTMLInputElement>(null);
   const log = useRef<HTMLDivElement>(null);
   useLayoutEffect(() => {
-    if (active && !playing) input.current?.focus({ preventScroll: true });
+    if (active && !playing && desktopInput()) input.current?.focus({ preventScroll: true });
   }, [active, playing]);
   useEffect(() => {
     if (log.current) log.current.scrollTop = log.current.scrollHeight;
@@ -64,7 +68,7 @@ export function useTerminal({
         window.dispatchEvent(new HashChangeEvent("hashchange"));
       else location.hash = hash;
     } else if (result.view === "activity") open("activity");
-    else input.current?.focus({ preventScroll: true });
+    else if (desktopInput()) input.current?.focus({ preventScroll: true });
   }
   function onKeyDown(e: React.KeyboardEvent<HTMLInputElement>) {
     if (e.key === "Tab" && value && !e.shiftKey) {
