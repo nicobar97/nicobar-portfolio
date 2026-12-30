@@ -37,11 +37,15 @@ try {
           sky: getComputedStyle(svg.querySelector("#sky stop")).stopColor,
           ground: getComputedStyle(svg.lastElementChild).fill,
           theme: document.querySelector('meta[name="theme-color"]').content,
-          background: getComputedStyle(document.body).backgroundImage,
+          canvas: getComputedStyle(document.documentElement).backgroundColor,
+          body: getComputedStyle(document.body).backgroundColor,
+          header: getComputedStyle(document.querySelector("header")).backgroundColor,
         };
       });
       assert.equal(colors.theme, colors.sky);
-      assert(colors.background.includes(colors.sky) && colors.background.includes(colors.ground), JSON.stringify(colors));
+      assert.equal(colors.header, colors.sky);
+      assert.equal(colors.canvas, colors.ground);
+      assert.equal(colors.body, colors.ground);
     }
   }
   await click("Close settings");

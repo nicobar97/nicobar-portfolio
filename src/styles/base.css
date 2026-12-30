@@ -32,14 +32,19 @@ h2,
 p {
   margin: 0;
 }
+/* Safari can sample a solid canvas color outside the visible viewport. */
+html,
 body {
-  background: linear-gradient(var(--sky-edge, #191c3b) 12%, var(--ground-edge, #191c3b) 85%);
+  background-color: var(--ground-edge, #191c3b);
+}
+body {
   color: var(--ink);
   font:
     600 15px "Manrope Variable",
     sans-serif;
 }
 #root {
+  isolation: isolate;
   height: 100dvh;
   display: flex;
   flex-direction: column;
