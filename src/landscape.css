@@ -1,0 +1,74 @@
+/* Short landscape screens need the full desktop height for each pane. */
+@media (orientation: landscape) and (max-height: 540px) {
+  header {
+    height: 36px;
+    padding-inline: 16px;
+  }
+  nav {
+    padding: 3px;
+    margin-bottom: max(5px, env(safe-area-inset-bottom));
+  }
+  nav button {
+    height: 49px;
+    gap: 1px;
+    font-size: 10px;
+  }
+  nav svg {
+    width: 21px;
+    height: 21px;
+  }
+  nav .running:after {
+    bottom: 1px;
+    width: 3px;
+    height: 3px;
+  }
+  main {
+    margin: 6px 10px;
+    padding: 0;
+    gap: 10px;
+    grid-template-rows: minmax(0, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 600px));
+    container-type: size;
+  }
+  main .window:not(.positioned, .full) {
+    max-height: 100%;
+  }
+  main .window:not(.positioned, .full) .content,
+  main .window:is(.about, .activity):not(.positioned, .full) .content {
+    min-height: 0;
+    max-height: calc(100cqh - var(--title-height));
+  }
+  main .window:is(.about, .activity):not(.positioned, .full) {
+    grid-row: 1;
+    align-self: center;
+  }
+  main .window.activity:not(.positioned, .full) {
+    grid-column: 2;
+  }
+  main .window.about:not(.positioned, .full) .intro {
+    padding: 10px;
+  }
+  .intro p {
+    font-size: 14px;
+  }
+  .intro .social {
+    flex-wrap: wrap;
+    font-size: 11px;
+    gap: 6px;
+  }
+  #activity {
+    padding: 10px;
+  }
+  .technology {
+    margin: 8px 0;
+  }
+  @media (max-width: 700px) {
+    main .window:is(.about, .activity):not(.positioned, .full) {
+      grid-column: 1/-1;
+    }
+    main:has(.active:is(.about, .activity):not(.full))
+      .window:is(.about, .activity):not([hidden], .full, .active) {
+      display: none;
+    }
+  }
+}

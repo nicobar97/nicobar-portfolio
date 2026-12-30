@@ -1,0 +1,40 @@
+import { chromium } from "playwright";
+import assert from "node:assert/strict";
+const browser = await chromium.launch();
+try {
+  const page = await browser.newPage({ reducedMotion: "reduce" });
+  page.setDefaultTimeout(5000);
+  const click = (name) =>
+    page.getByRole("button", { name, exact: true }).click();
+  await page.goto("http://localhost:5187");
+  await page.locator("#activity[aria-busy=false]").waitFor({ timeout: 11000 });
+  for (const [width, height] of [
+    [844, 390],
+    [667, 375],
+    [568, 320],
+  ]) {
+    await page.setViewportSize({ width, height });
+    for (const name of ["about", "activity"]) {
+      const frame = page.locator("article." + name);
+      if (!(await frame.isVisible()))
+        await click(name === "activity" ? "Activity" : "About me");
+      const box = await frame.boundingBox();
+      const dock = await page.locator("nav").boundingBox();
+      assert(
+        box && box.y + box.height <= dock.y + 1 && box.y >= 35,
+        JSON.stringify({ name, width, box, dock }),
+      );
+      assert(
+        await frame
+          .locator(".content")
+          .evaluate(
+            (el) =>
+              el.clientHeight >= 135 && el.scrollWidth <= el.clientWidth + 1,
+          ),
+        name + width,
+      );
+    }
+  }
+} finally {
+  await browser.close();
+}
