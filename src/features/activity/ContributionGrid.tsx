@@ -1,5 +1,5 @@
 import { useUI } from "../../shared/i18n";
-import { useState, type PointerEvent } from "react";
+import { memo, useState, type PointerEvent } from "react";
 import type { Days } from "./calendar";
 
 const dateOptions: Intl.DateTimeFormatOptions = {
@@ -9,7 +9,7 @@ const dateOptions: Intl.DateTimeFormatOptions = {
   year: "numeric",
   timeZone: "UTC",
 };
-export default function ContributionGrid({
+function ContributionGrid({
   days,
   mode,
 }: {
@@ -120,3 +120,5 @@ export default function ContributionGrid({
     </div>
   );
 }
+
+export default memo(ContributionGrid);

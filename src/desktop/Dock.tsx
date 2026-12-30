@@ -1,6 +1,6 @@
 import { useUI } from "../shared/i18n";
-import { useState, type CSSProperties } from "react";
-import { apps, type AppId } from "./apps";
+import { useEffect, useState, type CSSProperties } from "react";
+import { apps, warmFiles, type AppId } from "./apps";
 
 type Props = {
   active?: AppId;
@@ -11,6 +11,14 @@ type Props = {
 export default function Dock({ active, running, onSelect }: Props) {
   const { t } = useUI();
   const [hover, setHover] = useState<AppId>();
+  useEffect(() => {
+    if (typeof window.requestIdleCallback === "function") {
+      const idle = window.requestIdleCallback(warmFiles, { timeout: 1200 });
+      return () => window.cancelIdleCallback(idle);
+    }
+    const timer = window.setTimeout(warmFiles, 600);
+    return () => window.clearTimeout(timer);
+  }, []);
   const index = apps.findIndex((app) => app.id === (hover ?? active));
   return (
     <nav
@@ -55,6 +63,7 @@ export default function Dock({ active, running, onSelect }: Props) {
             aria-pressed={active === id}
             className={running.includes(id) ? "running" : ""}
             onPointerEnter={(e) => {
+              if (id === "files") warmFiles();
               if (e.pointerType === "mouse") setHover(id);
             }}
             onFocus={(e) => {

@@ -1,4 +1,4 @@
-import { lazy } from "react";
+import { lazy, useState, createElement } from "react";
 import { BriefcaseBusiness, FolderOpen } from "lucide-react";
 import {
   CircleUserRound,
@@ -12,7 +12,22 @@ import Activity from "../features/activity/Activity";
 import Terminal from "../features/terminal/Terminal";
 
 const Experiences = lazy(() => import("../features/profile/Experiences"));
-const Files = lazy(() => import("../features/files/Files"));
+const loadFiles = () => import("../features/files/Files");
+const LazyFiles = lazy(loadFiles);
+let readyFiles: Awaited<ReturnType<typeof loadFiles>>["default"] | undefined;
+
+export function warmFiles() {
+  if (!readyFiles) void loadFiles().then(
+    (module) => { readyFiles = module.default; },
+    () => { /* The regular launch path handles unavailable chunks. */ },
+  );
+}
+
+function Files() {
+  // Keep the same component mounted if preloading finishes during a launch.
+  const [View] = useState(() => readyFiles ?? LazyFiles);
+  return createElement(View);
+}
 export const apps = [
   {
     id: "about",

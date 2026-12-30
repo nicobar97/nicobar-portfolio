@@ -18,11 +18,14 @@ try {
   });
   await page.goto(server.resolvedUrls.local[0]);
   await page.locator("article.about").waitFor();
-  assert.equal(chunks.size, 0);
+  assert(!chunks.has("Arcade") && !chunks.has("Experiences"));
+  await page.waitForFunction(() => performance.getEntriesByType("resource")
+    .some((entry) => entry.name.includes("/Files-")));
   const click = (name) =>
     page.getByRole("button", { name, exact: true }).click();
   await click("Terminal");
   const input = page.getByLabel("Terminal command");
+  assert(await input.evaluate((el) => el === document.activeElement));
   await input.fill("open Developer/Inspector.app");
   await input.press("Enter");
   await page.locator(".devPanel").waitFor();
@@ -53,6 +56,12 @@ try {
     await frame.locator(".career").waitFor();
     assert.equal(await height(), loadingHeight);
     assert.ok(loadingHeight > 300);
+    await phone.locator('nav [data-app-id="terminal"]').tap();
+    const prompt = phone.getByLabel("Terminal command");
+    await prompt.waitFor();
+    assert(await prompt.evaluate((el) => el !== document.activeElement));
+    await prompt.tap();
+    assert(await prompt.evaluate((el) => el === document.activeElement));
   } finally {
     await mobile.close();
   }
