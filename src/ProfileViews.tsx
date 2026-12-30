@@ -4,7 +4,7 @@ export function About() {
     <div className="intro">
       <h1 aria-label="hello, i’m Nicolò Bartelucci">
         <code aria-hidden="true">
-          <span className="hello">hello,</span>
+          <span className="hello">// hello,</span>
           <span className="nameLine">i’m Nicolò Bartelucci</span>
         </code>
       </h1>

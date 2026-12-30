@@ -185,68 +185,58 @@ main {
 .intro h1 {
   margin: 0 auto 16px;
   font:
-    500 clamp(18px, 7cqi, 43px)/1.32 "IBM Plex Mono",
+    500 clamp(18px, 8.25cqi, 50px)/1.2 "IBM Plex Mono",
     monospace;
-  text-align: left;
-  width: 22ch;
-  max-width: 100%;
+  letter-spacing: -0.05em;
 }
 .intro code {
   font: inherit;
+  letter-spacing: inherit;
 }
 .intro code span {
   display: block;
-  position: relative;
+  width: max-content;
   white-space: pre;
-  width: fit-content;
+  margin-inline: auto;
+  position: relative;
 }
 .hello {
+  font-size: clamp(14px, 4cqi, 21px);
+  letter-spacing: 0;
   color: var(--accent);
+  margin-bottom: 8px;
 }
 @media (prefers-reduced-motion: no-preference) {
-  .intro code span {
-    overflow: hidden;
-    border-right: 2px solid transparent;
-    box-sizing: content-box;
-  }
   .hello {
-    animation: hello 0.42s 0.25s steps(6) both;
+    animation: reveal-code 0.44s 0.2s steps(9) both;
   }
   .nameLine {
-    animation:
-      typeName 1.15s 0.78s steps(21) both,
-      blink 0.95s 1.93s step-end infinite;
+    animation: reveal-code 1.15s 0.72s steps(21) both;
+  }
+  .nameLine:after {
+    content: "";
+    position: absolute;
+    inset: 10% auto 10% 100%;
+    width: 2px;
+    background: var(--accent);
+    animation: caret 0.95s 1.88s step-end 4 both;
   }
 }
-@keyframes hello {
-  0% {
-    width: 0;
-    border-color: currentColor;
+@keyframes reveal-code {
+  from {
+    clip-path: inset(0 100% 0 0);
   }
-  99% {
-    border-color: currentColor;
+  to {
+    clip-path: inset(0 -5px 0 0);
   }
+}
+@keyframes caret {
+  0%,
   100% {
-    width: 6ch;
-    border-color: transparent;
+    opacity: 0;
   }
-}
-@keyframes typeName {
-  0% {
-    width: 0;
-    border-color: transparent;
-  }
-  5% {
-    border-color: var(--accent);
-  }
-  100% {
-    width: 21ch;
-    border-color: var(--accent);
-  }
-}
-@keyframes blink {
   50% {
-    border-color: transparent;
+    opacity: 1;
   }
 }
 .intro p {
@@ -1434,5 +1424,50 @@ main {
   }
   .segments:has(button:active)::before {
     scale: 1.04 0.94;
+  }
+}
+
+#activity {
+  container-type: inline-size;
+}
+#activity .row {
+  flex-wrap: nowrap;
+  gap: 12px;
+}
+#activity h2 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+  font-size: clamp(18px, 4cqi, 23px);
+}
+#activity h2 svg {
+  width: 22px;
+  height: 22px;
+}
+#activity h2 span {
+  color: inherit;
+}
+#activity .segments {
+  flex: 1;
+  min-width: 0;
+}
+.segments button {
+  white-space: nowrap;
+  font-size: clamp(11px, 3.35cqi, 13px);
+}
+@container (max-width:475px) {
+  #activity h2 span {
+    display: none;
+  }
+  #activity .segments {
+    width: auto;
+    max-width: none;
+  }
+}
+@container (max-width:305px) {
+  #activity h2 {
+    position: absolute;
+    clip-path: inset(50%);
   }
 }

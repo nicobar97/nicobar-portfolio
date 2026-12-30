@@ -1,3 +1,4 @@
+import { FaGithub } from "react-icons/fa6";
 import SegmentedControl from "./SegmentedControl";
 import { useEffect, useState } from "react";
 import { ArrowUpRight } from "lucide-react";
@@ -19,7 +20,10 @@ export default function Activity() {
   return (
     <section id="activity">
       <div className="row">
-        <h2>GitHub activity</h2>
+        <h2 aria-label="GitHub activity">
+          <FaGithub aria-hidden="true" />
+          <span>GitHub activity</span>
+        </h2>
         {!!days.length && (
           <SegmentedControl
             label="Contribution source"

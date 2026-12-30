@@ -25,7 +25,7 @@ try {
   const nowText = await page.locator(".now p").innerText();
   assert(nowText.includes("keyboard"));
   await page.locator(".now summary").click();
-  for (const width of [1440, 390, 320]) {
+  for (const width of [1440, 430, 390, 320]) {
     assert.equal(await page.locator(".brand").innerText(), "nicobar.dev");
     await page.setViewportSize({ width, height: width === 320 ? 640 : 900 });
     assert(
@@ -58,6 +58,29 @@ try {
           (el) =>
             el.scrollWidth <= el.parentElement.parentElement.clientWidth + 1 &&
             getComputedStyle(el).animationName === "none",
+        ),
+    );
+    assert(
+      await page.locator("#activity .row").evaluate((row) => {
+        const [title, control] = row.children;
+        return (
+          Math.abs(
+            title.getBoundingClientRect().y +
+              title.clientHeight / 2 -
+              control.getBoundingClientRect().y -
+              control.clientHeight / 2,
+          ) < 2 &&
+          [...control.children].every((b) => b.scrollWidth <= b.clientWidth + 1)
+        );
+      }),
+    );
+    assert(
+      await page
+        .locator(".hello")
+        .evaluate(
+          (el) =>
+            parseFloat(getComputedStyle(el).fontSize) <
+            parseFloat(getComputedStyle(el.nextElementSibling).fontSize),
         ),
     );
     await page.screenshot({ path: "/tmp/site" + width + ".png" });
