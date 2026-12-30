@@ -1,3 +1,9 @@
+.wallpaper {
+  --sky-top: light-dark(#7289dd, #09112e);
+  --foreground: light-dark(#392f58, #191934);
+  color: var(--sky-top);
+  flood-color: var(--foreground);
+}
 .wallpaper .stars {
   fill: light-dark(#ffffff66, #ffffffbf);
 }

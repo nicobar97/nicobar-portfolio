@@ -1,5 +1,5 @@
 nav {
-  margin: 0 auto max(20px, env(safe-area-inset-bottom));
+  margin: 0 auto max(20px, var(--safe-bottom));
   max-width: 96%;
   padding: 6px;
   border-radius: 52px;

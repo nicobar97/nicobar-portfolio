@@ -1,4 +1,5 @@
 import { memo } from "react";
+import { useWallpaperEdges } from "./useWallpaperEdges";
 import "./wallpaper.css";
 
 function noise(i: number) {
@@ -42,6 +43,7 @@ export default memo(function Wallpaper({
         : hour < 17
           ? "day"
           : "sunset";
+  const wallpaper = useWallpaperEdges(phase);
   // The sun and moon follow separate arcs between the same two horizons.
   const progress = phase === "night" ? ((hour + 4) % 24) / 9 : (hour - 5) / 15;
   const elevation = Math.sin(Math.PI * progress);
@@ -49,6 +51,7 @@ export default memo(function Wallpaper({
 
   return (
     <svg
+      ref={wallpaper}
       className="wallpaper"
       data-phase={phase}
       data-preview={preview}
@@ -58,7 +61,7 @@ export default memo(function Wallpaper({
     >
       <defs>
         <linearGradient id="sky" x2="0" y2="1">
-          <stop stopColor="var(--sky-top, light-dark(#7289dd,#09112e))" />
+          <stop stopColor="var(--sky-top)" />
           <stop
             offset=".48"
             stopColor="var(--sky-middle, light-dark(#f6acb4,#815682))"
@@ -161,7 +164,7 @@ export default memo(function Wallpaper({
       {[0, 1].map(city)}
       <g
         className="pagoda"
-        fill="var(--foreground, light-dark(#392f58,#191934))"
+        fill="var(--foreground)"
       >
         <path d="M-62 330H62V520H-62Z" />
         <path d="M-5 0L0 -143 5 0ZM-20 -71H20L0 -110Z" />
@@ -174,7 +177,7 @@ export default memo(function Wallpaper({
         ))}
       </g>
       <path
-        fill="var(--foreground, light-dark(#392f58,#191934))"
+        fill="var(--foreground)"
         d="M0 744Q315 792 530 861T1120 803Q1350 732 1600 711V1000H0Z"
       />
     </svg>

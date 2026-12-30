@@ -6,7 +6,7 @@
   }
   nav {
     padding: 3px;
-    margin-bottom: max(5px, env(safe-area-inset-bottom));
+    margin-bottom: max(5px, var(--safe-bottom));
   }
   nav button {
     height: 49px;

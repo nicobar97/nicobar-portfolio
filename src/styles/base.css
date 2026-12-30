@@ -33,7 +33,7 @@ p {
   margin: 0;
 }
 body {
-  background: #191c3b;
+  background: linear-gradient(var(--sky-edge, #191c3b) 12%, var(--ground-edge, #191c3b) 85%);
   color: var(--ink);
   font:
     600 15px "Manrope Variable",

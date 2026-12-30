@@ -1,0 +1,28 @@
+/* Let the fixed wallpaper extend behind the system UI, inset only controls. */
+:root {
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-left: env(safe-area-inset-left, 0px);
+  --safe-right: env(safe-area-inset-right, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+}
+#root {
+  padding-inline: var(--safe-left) var(--safe-right);
+}
+header {
+  box-sizing: content-box;
+  padding-top: var(--safe-top);
+  flex-shrink: 0;
+}
+.panel {
+  top: calc(47px + var(--safe-top));
+  max-height: calc(100dvh - 56px - var(--safe-top) - var(--safe-bottom));
+  margin-right: var(--safe-right);
+}
+@media (max-width: 700px) {
+  header {
+    background: linear-gradient(transparent, #14142f29);
+  }
+  .window:not(.full) .content {
+    max-height: calc(100dvh - 225px - var(--safe-top));
+  }
+}
