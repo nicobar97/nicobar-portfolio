@@ -5,6 +5,11 @@ export const socials = {
   Instagram: "https://www.instagram.com/nicobar97_/",
   Email: "mailto:nicobar97@gmail.com",
 };
+const atlasStory =
+  "I’m a huge One Piece fan. I built a 3D atlas so I could follow the Straw Hats’ voyage from island to island.";
+const kotobaStory =
+  "I wanted to get more out of my Japanese lessons on Preply. I built Kotoba to turn my lesson notes into short exercises I could practice between sessions.";
+
 export const projects = [
   [
     "Fuda Cards",
@@ -16,16 +21,8 @@ export const projects = [
     "Native macOS API client",
     socials.GitHub + "/redline-api-client",
   ],
-  [
-    "Straw Hat Atlas",
-    "Interactive 3D world atlas",
-    "https://straw-hat-atlas.vercel.app",
-  ],
-  [
-    "Kotoba",
-    "Japanese lessons in Italian",
-    "https://kotoba-nihongo-lessons.vercel.app",
-  ],
+  ["Straw Hat Atlas", atlasStory, "https://straw-hat-atlas.vercel.app"],
+  ["Kotoba", kotobaStory, "https://kotoba-nihongo-lessons.vercel.app"],
 ];
 
 export const about =
@@ -54,6 +51,7 @@ export const projectNotes = {
   },
   atlas: {
     name: "Straw Hat Atlas",
+    origin: atlasStory,
     architecture:
       "The atlas separates locations from visits. A stop in the voyage links the story and cast to a place that can appear on both the globe and the flat chart.",
     tradeoff:
@@ -61,6 +59,7 @@ export const projectNotes = {
   },
   kotoba: {
     name: "Kotoba",
+    origin: kotobaStory,
     architecture:
       "React and TypeScript turn lesson notes into short practice sessions. Vite builds static files, and the browser stores progress and theme settings.",
     tradeoff:

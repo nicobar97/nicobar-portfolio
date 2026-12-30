@@ -183,6 +183,14 @@ try {
     await page.locator(".guestLink").getAttribute("href"),
     guestbook,
   );
+  for (const [slug, file, story] of [
+    ["kotoba", "kotoba", "Preply"],
+    ["atlas", "straw-hat-atlas", "huge One Piece fan"],
+  ]) {
+    await run("projects " + slug, story);
+    await run("cat " + file + ".md", story);
+    await run("open " + file + ".md", story);
+  }
   for (const slug of ["redline", "atlas", "kotoba", "fuda"]) {
     await run("projects " + slug, "Tradeoff");
     assert.match(

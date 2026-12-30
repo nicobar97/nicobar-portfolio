@@ -202,6 +202,7 @@ export function execute(raw: string, cwd: string, history: string[]): Result {
       const project = hit[1];
       return text(
         project.name +
+          ("origin" in project ? "\n\n" + project.origin : "") +
           "\n\nArchitecture\n" +
           project.architecture +
           "\n\nTradeoff\n" +
