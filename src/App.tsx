@@ -126,8 +126,8 @@ function WindowFrame({
   );
 }
 export default function App() {
-  const [running, setRunning] = useState<AppId[]>(["about"]);
-  const [visible, setVisible] = useState<AppId[]>(["about"]);
+  const [running, setRunning] = useState<AppId[]>(["activity", "about"]);
+  const [visible, setVisible] = useState<AppId[]>(["activity", "about"]);
   const active = visible.at(-1);
   const exits = useRef(new Map<AppId, Animation>());
   function dismiss(id: AppId, close = false) {

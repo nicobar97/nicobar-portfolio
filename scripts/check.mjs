@@ -36,6 +36,20 @@ try {
       colorScheme: width === 390 ? "light" : "dark",
       reducedMotion: "reduce",
     });
+    await page.locator(".grid").waitFor({ timeout: 10000 });
+    const a = await page.locator("article.about").boundingBox(),
+      b = await page.locator("article.activity").boundingBox();
+    assert(a && b);
+    assert(a.x + a.width <= b.x || a.y + a.height <= b.y);
+    assert(
+      await page
+        .locator(".grid")
+        .evaluate(
+          (el) =>
+            el.getBoundingClientRect().bottom <=
+            el.closest("article").getBoundingClientRect().bottom + 1,
+        ),
+    );
     await page.screenshot({ path: "/tmp/site" + width + ".png" });
     assert.equal(await page.locator("nav button").count(), 4);
     await click("Contact");
@@ -47,6 +61,14 @@ try {
         .evaluate((el) => el.scrollWidth <= el.clientWidth),
     );
   }
+  await click("Maximize Activity");
+  assert(
+    await page
+      .locator("article.activity")
+      .evaluate((el) => el.clientHeight === el.parentElement.clientHeight),
+  );
+  await click("Restore Activity");
+  await click("About me");
   await page.keyboard.press("Meta+k");
   const box = page.getByRole("combobox");
   await box.fill("redline");
