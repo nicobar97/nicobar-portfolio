@@ -1,3 +1,4 @@
+import Overview from "./Overview";
 import Languages from "./Languages";
 import { FaGithub } from "react-icons/fa6";
 import SegmentedControl from "./SegmentedControl";
@@ -59,6 +60,7 @@ export default function Activity() {
         personal={days.reduce((n, d) => n + d.Personal, 0)}
         professional={days.reduce((n, d) => n + d.Professional, 0)}
       />
+      {!!days.length && <Overview days={days} mode={mode} />}
       <div className="profiles">
         <a
           href={

@@ -32,7 +32,41 @@ function latestReplies() {
     return [];
   }
 }
+// Only publish the four aggregate percentages from GitHub's public profile.
+function workSplit() {
+  try {
+    const html = execFileSync(
+      "curl",
+      [
+        "-fsSL",
+        "--max-time",
+        "6",
+        "https://github.com/users/nicolobartelucci-satispay/contributions",
+      ],
+      {
+        encoding: "utf8",
+        maxBuffer: 3000000,
+        stdio: ["ignore", "pipe", "ignore"],
+      },
+    );
+    const raw = html.match(/data-percentages="([^"]+)"/)?.[1];
+    if (!raw) return null;
+    const data = JSON.parse(raw.replaceAll("&quot;", '"'));
+    const values = ["Code review", "Issues", "Pull requests", "Commits"].map(
+      (k) => data[k],
+    );
+    return values.every((v) => Number.isFinite(v) && v >= 0 && v <= 100) &&
+      values.some(Boolean)
+      ? values
+      : null;
+  } catch {
+    return null;
+  }
+}
 export default defineConfig({
   plugins: [react()],
-  define: { __GUESTBOOK_REPLIES__: JSON.stringify(latestReplies()) },
+  define: {
+    __WORK_SPLIT__: JSON.stringify(workSplit()),
+    __GUESTBOOK_REPLIES__: JSON.stringify(latestReplies()),
+  },
 });

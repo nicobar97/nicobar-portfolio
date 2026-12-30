@@ -418,6 +418,7 @@ try {
       assert.deepEqual(await frame.boundingBox(), before);
     }
   }
+  await page.locator(".overview summary").click();
   const totals = [];
   for (const mode of ["Professional", "Personal", "Combined"]) {
     await click(mode);
@@ -435,6 +436,13 @@ try {
     );
     assert.doesNotMatch(await page.locator(".languages").innerText(), /[0-9%]/);
     const label = await page.locator("#activity p").innerText();
+    assert.deepEqual(await page.locator(".overview dd").allTextContents(), [
+      "301",
+      "7 days",
+      mode === "Combined" ? "12" : "6",
+    ]);
+    if (mode === "Personal")
+      assert.equal(await page.locator(".weekday span").count(), 7);
     totals.push(Number(label.split(" ")[0].replaceAll(",", "")));
     assert(
       await page

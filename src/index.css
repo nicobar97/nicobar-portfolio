@@ -1860,7 +1860,7 @@ main:not(:has(.about:not([hidden]) ~ .activity:not([hidden])))
   .career summary:hover svg:first-child {
     transform: translateY(-2px);
   }
-  .career details::details-content {
+  :is(.career details, .overview)::details-content {
     interpolate-size: allow-keywords;
     block-size: 0;
     opacity: 0;
@@ -1870,7 +1870,7 @@ main:not(:has(.about:not([hidden]) ~ .activity:not([hidden])))
       opacity 0.25s,
       content-visibility 0.32s allow-discrete;
   }
-  .career details[open]::details-content {
+  :is(.career details, .overview)[open]::details-content {
     block-size: auto;
     opacity: 1;
   }
@@ -1961,5 +1961,103 @@ main:not(:has(.about:not([hidden]) ~ .activity:not([hidden])))
   }
   .folders button:hover .fileIcon {
     transform: translateY(-4px);
+  }
+}
+.overview {
+  margin: 12px 0;
+  border-block: 1px solid #8884;
+}
+.overview summary {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  padding: 10px 0;
+  font-size: 14px;
+  font-weight: 600;
+}
+.overview summary::-webkit-details-marker {
+  display: none;
+}
+.overview summary:hover {
+  color: var(--accent);
+}
+.overview[open] summary svg {
+  rotate: 90deg;
+}
+.overviewBody {
+  display: grid;
+  grid-template-columns: 1fr 1.65fr;
+  align-items: center;
+  gap: 10px;
+  padding-bottom: 12px;
+  font-size: 13px;
+}
+.overview dl {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 0;
+}
+.overview dd {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 600;
+}
+.overview figure {
+  margin: 0;
+  text-align: center;
+}
+.overview figure svg,
+.weekday {
+  width: 100%;
+  height: 166px;
+  display: block;
+}
+.weekday {
+  display: flex;
+  align-items: end;
+  justify-content: space-around;
+  padding-bottom: 18px;
+  font-size: 12px;
+}
+.weekday i {
+  display: block;
+  background: var(--accent);
+  border-radius: 4px;
+  width: 14px;
+  margin: 5px auto;
+  transform-origin: bottom;
+}
+@container (max-width:440px) {
+  .overviewBody {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+  .overview dl {
+    flex-direction: row;
+    justify-content: space-around;
+    font-size: 12px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .overview summary svg {
+    transition: rotate 0.25s;
+  }
+  .overviewBody {
+    animation: slide 0.32s ease-out;
+  }
+  .overview figure g,
+  .weekday i {
+    animation: chart-grow 0.44s ease-out;
+  }
+  .overview figure g {
+    transform-origin: 50% 50%;
+  }
+}
+@keyframes chart-grow {
+  from {
+    scale: 0.1;
+    opacity: 0;
   }
 }
