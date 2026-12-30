@@ -17,7 +17,20 @@ try {
       },
     }),
   );
+  await page.route("https://api.github.com/users/*/repos**", (route) =>
+    route.fulfill({
+      json: [
+        { language: "Swift" },
+        { language: "Swift" },
+        { language: "Java" },
+        { language: "Python", fork: true },
+      ],
+    }),
+  );
   await page.goto("http://localhost:5187");
+  await page.locator(".languageKey").waitFor();
+  assert.match(await page.locator(".languageKey").innerText(), /Swift 2/);
+  assert.doesNotMatch(await page.locator(".languageKey").innerText(), /Python/);
   await click("Settings");
   for (const option of ["Aurora", "Rose", "Amber"]) await click(option);
   await page.reload();

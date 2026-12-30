@@ -1650,3 +1650,67 @@ main {
     font-size: 14px;
   }
 }
+.languages {
+  margin: 18px 0;
+  font-size: 13px;
+  font-weight: 700;
+}
+.meter,
+.languageKey,
+.languageKey > span {
+  display: flex;
+  align-items: center;
+}
+.meter {
+  height: 8px;
+  gap: 3px;
+  border-radius: 20px;
+  overflow: hidden;
+  margin: 8px 0;
+}
+.meter span {
+  height: 100%;
+}
+.languageKey {
+  gap: 4px 12px;
+  flex-wrap: wrap;
+  font-size: 12px;
+  color: var(--muted);
+}
+.languageKey > span {
+  gap: 5px;
+}
+.languageKey span span {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .meter {
+    animation: draw-bar 0.42s ease-out;
+    transform-origin: left;
+  }
+}
+@keyframes draw-bar {
+  from {
+    transform: scaleX(0);
+  }
+}
+@media (max-width: 900px) {
+  .languages {
+    margin: 9px 0;
+  }
+  .meter {
+    margin: 5px 0;
+  }
+}
+@media (max-width: 900px) and (max-height: 730px) {
+  .languages {
+    margin: 6px 0;
+    font-size: 12px;
+  }
+  .languageKey {
+    font-size: 11px;
+    gap: 2px 8px;
+  }
+}

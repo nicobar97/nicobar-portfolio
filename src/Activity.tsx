@@ -1,3 +1,4 @@
+import Languages from "./Languages";
 import { FaGithub } from "react-icons/fa6";
 import SegmentedControl from "./SegmentedControl";
 import { useEffect, useState } from "react";
@@ -53,6 +54,7 @@ export default function Activity() {
           </div>
         </>
       )}
+      {mode !== "Professional" && <Languages />}
       <div className="profiles">
         <a
           href={
