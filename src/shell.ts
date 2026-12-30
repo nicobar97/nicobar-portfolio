@@ -1,12 +1,18 @@
-import { projects, socials, now, projectNotes } from "./profile";
+import {
+  projects,
+  socials,
+  about,
+  skills,
+  education,
+  projectNotes,
+} from "./profile";
 
 export const home = "/home/nicobar";
-const about =
-  "I’m Nicolò, a developer from Italy. I’m interested in APIs, interface design and learning Japanese.";
 const stack = "TypeScript · Java · Python · React · Swift · SwiftUI · Three.js";
 const files = new Map<string, string>([
   [home + "/about.txt", about],
-  [home + "/now.txt", now],
+  [home + "/skills.txt", skills],
+  [home + "/education.txt", education],
   [home + "/stack.txt", stack],
   [
     home + "/contact.txt",
@@ -25,7 +31,8 @@ const dirs = ["/", "/home", home, home + "/projects"];
 const manuals = new Map(
   Object.entries({
     help: "help — portfolio and shell commands",
-    now: "now — what I’m exploring",
+    skills: "skills — areas of expertise",
+    education: "education — university degrees",
     guestbook: "guestbook — leave a public reply on GitHub",
     ls: "ls [-la] [path] — list files, including hidden files with -a",
     cd: "cd [directory] — change directory. Try cd projects or cd ..",
@@ -175,10 +182,12 @@ export function execute(raw: string, cwd: string, history: string[]): Result {
   switch (cmd) {
     case "help":
       return text(
-        "Portfolio   about  now  projects  stack  contact  activity  guestbook\nFiles       ls  cd  pwd  tree  cat  open  grep  head  tail  wc\nSystem      whoami  hostname  uname  uptime  date\nShell       echo  history  man  clear  exit\n\nTry “cd projects”, then “ls”. Tab completes names.\nHint: ls -a reveals hidden files.",
+        "Portfolio   about  skills  education  projects  stack\nConnect     contact  activity  guestbook\nFiles       ls  cd  pwd  tree  cat  open  grep  head  tail  wc\nSystem      whoami  hostname  uname  uptime  date\nShell       echo  history  man  clear  exit\n\nTry “cd projects”, then “ls”. Tab completes names.\nHint: ls -a reveals hidden files.",
       );
-    case "now":
-      return text(now);
+    case "skills":
+      return text(skills);
+    case "education":
+      return text(education);
     case "about":
       return text(about);
     case "stack":

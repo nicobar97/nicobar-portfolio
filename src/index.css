@@ -998,20 +998,6 @@ nav svg {
   margin-left: auto;
   color: var(--muted);
 }
-.now {
-  margin: 18px auto 0;
-  color: var(--accent);
-}
-.now summary {
-  cursor: pointer;
-  width: fit-content;
-  margin: auto;
-}
-.now p {
-  padding: 10px 0 0;
-  font-size: 15px;
-  line-height: 1.55;
-}
 .settings {
   padding: 22px;
   max-height: 76dvh;
@@ -1193,9 +1179,6 @@ main {
     margin-top: 10px;
     font-size: 12px;
   }
-  .now {
-    margin-top: 8px;
-  }
   #activity {
     padding: 14px;
   }
@@ -1268,7 +1251,6 @@ main {
   header button,
   .settings button,
   #hits button,
-  .now summary,
   .channels a,
   .guestLink,
   .log a,
@@ -1318,20 +1300,6 @@ main {
       background-color 0.28s,
       color 0.28s;
   }
-  .now::details-content {
-    overflow: hidden;
-    interpolate-size: allow-keywords;
-    block-size: 0;
-    opacity: 0;
-    transition:
-      block-size 0.3s ease,
-      opacity 0.25s,
-      content-visibility 0.3s allow-discrete;
-  }
-  .now[open]::details-content {
-    block-size: auto;
-    opacity: 1;
-  }
   .channels a,
   .signal,
   #activity p,
@@ -1361,7 +1329,6 @@ main {
   .profiles a:hover svg {
     transform: translate(2px, -2px);
   }
-  .now summary:hover,
   header button:hover {
     translate: 0 -1px;
   }

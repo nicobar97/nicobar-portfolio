@@ -28,8 +28,15 @@ export const projects = [
   ],
 ];
 
-export const now =
-  "I’m exploring how keyboard shortcuts and window management can make this portfolio easier to navigate on the web.";
+export const about =
+  "Software engineer focused on building full-stack products.";
+export const skills =
+  "Frontend development · Backend development · System design · Cloud computing";
+export const education = [
+  "University of Bologna",
+  "Master’s degree in Computer Engineering · 2022",
+  "Bachelor’s degree in Computer Engineering · 2019",
+].join("\n");
 export const projectNotes = {
   redline: {
     name: "Redline",

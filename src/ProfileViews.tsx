@@ -1,4 +1,4 @@
-import { now, socials, guestbook } from "./profile";
+import { about, socials, guestbook } from "./profile";
 export function About() {
   return (
     <div className="intro">
@@ -8,11 +8,7 @@ export function About() {
           <span className="nameLine">i’m Nicolò Bartelucci</span>
         </code>
       </h1>
-      <p>I like solving complex problems and making the result feel simple.</p>
-      <details className="now">
-        <summary>Now</summary>
-        <p>{now}</p>
-      </details>
+      <p>{about}</p>
       <div className="social">
         {Object.entries(socials).map(([name, url]) => (
           <a key={name} href={url}>

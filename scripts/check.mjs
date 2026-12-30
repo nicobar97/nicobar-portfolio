@@ -20,11 +20,9 @@ try {
   await page.waitForSelector(
     "html[data-wall=Twilight][data-accent=Violet][data-term=Dusk]",
   );
-  await page.locator(".now summary").click();
-  await page.locator(".now p").waitFor();
-  const nowText = await page.locator(".now p").innerText();
-  assert(nowText.includes("keyboard"));
-  await page.locator(".now summary").click();
+  assert.equal(await page.locator(".intro details").count(), 0);
+  const pitch = await page.locator(".intro p").innerText();
+  assert(pitch.includes("full-stack products"));
   for (const width of [1440, 430, 390, 320]) {
     assert.equal(await page.locator(".brand").innerText(), "nicobar.dev");
     await page.setViewportSize({ width, height: width === 320 ? 640 : 900 });
@@ -163,7 +161,15 @@ try {
   await input.fill("open fud");
   await input.press("Tab");
   assert.equal(await input.inputValue(), "open fuda-cards.md");
-  await run("now", nowText);
+  await run("about", pitch);
+  await run("cat about.txt", pitch);
+  await run("skills", "System design");
+  await run("education", "University of Bologna");
+  await run("cat education.txt", "2019");
+  await run("ls", "skills.txt");
+  assert(
+    !(await page.locator(".entry").last().innerText()).includes("now.txt"),
+  );
   await run("stack", "Java · Python");
   await run("cat stack.txt", "Java · Python");
   const guestbook =
