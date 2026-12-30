@@ -1,3 +1,4 @@
+import SegmentedControl from "./SegmentedControl";
 import { useEffect, useState } from "react";
 import { ArrowUpRight } from "lucide-react";
 
@@ -20,17 +21,12 @@ export default function Activity() {
       <div className="row">
         <h2>GitHub activity</h2>
         {!!days.length && (
-          <div>
-            {modes.map((m) => (
-              <button
-                key={m}
-                aria-pressed={mode === m}
-                onClick={() => setMode(m)}
-              >
-                {m}
-              </button>
-            ))}
-          </div>
+          <SegmentedControl
+            label="Contribution source"
+            options={modes}
+            value={mode}
+            onChange={setMode}
+          />
         )}
       </div>
       {!!days.length && (

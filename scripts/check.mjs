@@ -258,6 +258,19 @@ try {
   await click("Activity");
   await page.locator(".grid").waitFor({ timeout: 10000 });
   await page.setViewportSize({ width: 320, height: 640 });
+  const control = page.getByRole("group", { name: "Contribution source" });
+  await control.getByRole("button", { name: "Combined" }).press("ArrowRight");
+  assert.equal(
+    await control.locator("[aria-pressed=true]").innerText(),
+    "Professional",
+  );
+  assert(
+    await control.evaluate(
+      (el) =>
+        getComputedStyle(el, "::before").content !== "none" &&
+        el.scrollWidth <= el.clientWidth,
+    ),
+  );
   const totals = [];
   for (const mode of ["Professional", "Personal", "Combined"]) {
     await click(mode);
