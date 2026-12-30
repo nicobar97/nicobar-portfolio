@@ -1,5 +1,5 @@
 import { preview } from "vite";
-import { chromium } from "playwright";
+import { chromium, devices, webkit } from "playwright";
 import assert from "node:assert/strict";
 const server = await preview({
   configFile: false,
@@ -34,6 +34,28 @@ try {
   await click("Experiences");
   await page.locator(".career").waitFor();
   assert.deepEqual([...chunks], ["Files", "Arcade", "Experiences"]);
+  const mobile = await webkit.launch();
+  try {
+    const phone = await mobile.newPage(devices["iPhone 13"]);
+    phone.setDefaultTimeout(5000);
+    const gate = Promise.withResolvers();
+    await phone.route("**/Experiences-*.js", async (route) => {
+      await gate.promise;
+      await route.continue();
+    });
+    await phone.goto(server.resolvedUrls.local[0], { waitUntil: "domcontentloaded" });
+    await phone.locator('nav [data-app-id="experiences"]').tap();
+    const frame = phone.locator("article.experiences");
+    const height = () => frame.evaluate((node) => node.offsetHeight);
+    await frame.getByRole("status").waitFor();
+    const loadingHeight = await height();
+    gate.resolve();
+    await frame.locator(".career").waitFor();
+    assert.equal(await height(), loadingHeight);
+    assert.ok(loadingHeight > 300);
+  } finally {
+    await mobile.close();
+  }
   console.log("Deferred downloads and first launch passed");
 } finally {
   await browser.close();

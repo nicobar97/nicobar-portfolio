@@ -91,3 +91,10 @@
     animation-delay: 0.12s;
   }
 }
+
+/* Reserve the scroll viewport while the lazy chunk downloads. */
+.window.experiences:not(.positioned, .full) .content:has(> [role="status"]) {
+  height: 100dvh;
+  display: grid;
+  place-items: center;
+}
