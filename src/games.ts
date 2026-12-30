@@ -1,6 +1,6 @@
 export const games = {
   snake: "Snake",
-  dino: "Dino dash",
+  dyno: "Dyno dash",
   tictactoe: "Tic tac toe",
   lights: "Lights out",
   pairs: "Sky pairs",

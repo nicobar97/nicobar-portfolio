@@ -119,7 +119,7 @@ function dash(s: State, dt: number) {
     s.score++;
   }
 }
-export function Runner({ game }: { game: "snake" | "dino" }) {
+export function Runner({ game }: { game: "snake" | "dyno" }) {
   const isSnake = game === "snake";
   const state = useRef(initial());
   const [view, render] = useState(initial);

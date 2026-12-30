@@ -340,6 +340,7 @@ try {
   await page.locator(".tiles button").first().click();
   await click("Exit game");
   await run("help", "tictactoe");
+  await run("dino", "Command not found");
   for (const width of [1280, 390]) {
     await page.setViewportSize({ width, height: 844 });
     async function launch(cmd) {
@@ -356,7 +357,7 @@ try {
     await click("ArrowUp");
     await page.getByText("Game over").waitFor();
     await click("Exit game");
-    await launch(width === 390 ? "dyno" : "dino");
+    await launch("dyno");
     if (width === 390) await click("Jump");
     else await page.keyboard.press("Space");
     await page.getByRole("button", { name: "Pause", exact: true }).waitFor();
