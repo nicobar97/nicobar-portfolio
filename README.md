@@ -17,3 +17,5 @@ Run npm run lint. With Vite running on port 5187, run npx playwright install chr
 Press Command-K or Ctrl-K to search. Settings in the menu bar stores appearance preferences in this browser. The profile, skills, education and project descriptions live in src/profile.ts. Run projects redline, projects fuda, projects kotoba or projects atlas in Terminal. Contact and the guestbook command link to the public GitHub discussion.
 
 Run ls -a and cat ~/.arcade to find the games. The play command opens Lights Out directly. The arcade command also offers Sky Pairs and Signal Relay.
+
+Contact previews up to three recent public replies from the guestbook at Vite startup or build time using the signed-in GitHub CLI. Only author names and short text excerpts are included. Without CLI access, Contact shows the discussion link alone. No credentials are sent to browsers.

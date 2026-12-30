@@ -70,6 +70,7 @@ const profiles = [
   ["Instagram", FaInstagram, "@nicobar97_"],
   ["Email", Mail, socials.Email.slice(7)],
 ] as const;
+declare const __GUESTBOOK_REPLIES__: { author: string; text: string }[];
 export function Contact() {
   return (
     <section className="contacts">
@@ -96,6 +97,11 @@ export function Contact() {
       >
         <BookOpen size={19} /> Sign the guestbook <ArrowUpRight size={16} />
       </a>
+      {__GUESTBOOK_REPLIES__.map(({ author, text }, index) => (
+        <blockquote className="guestReply" key={index}>
+          <bdi>@{author}</bdi> {text}
+        </blockquote>
+      ))}
       <p className="guestNote">
         Read messages or leave a public reply on GitHub.
       </p>
