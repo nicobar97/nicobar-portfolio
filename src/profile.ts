@@ -69,7 +69,7 @@ export const projectNotes = {
   },
 };
 export const guestbook =
-  "https://github.com/nicobar97/personal-portfolio-hub/discussions/1";
+  "https://github.com/nicobar97/nicobar-portfolio/discussions/1";
 
 export const projects = Object.entries(projectNotes).map(([id, project]) => ({
   id,

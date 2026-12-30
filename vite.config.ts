@@ -10,7 +10,7 @@ type Reply = {
 };
 function latestReplies() {
   const query =
-    '{repository(owner:"nicobar97",name:"personal-portfolio-hub"){discussion(number:1){comments(last:3){nodes{author{login}bodyText isMinimized}}}}}';
+    '{repository(owner:"nicobar97",name:"nicobar-portfolio"){discussion(number:1){comments(last:3){nodes{author{login}bodyText isMinimized}}}}}';
   try {
     const raw = execFileSync(
       "gh",

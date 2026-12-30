@@ -368,7 +368,7 @@ try {
   await run("stack", "Java · Python");
   await run("cat stack.txt", "Java · Python");
   const guestbook =
-    "https://github.com/nicobar97/personal-portfolio-hub/discussions/1";
+    "https://github.com/nicobar97/nicobar-portfolio/discussions/1";
   await run("guestbook", "public reply");
   assert.equal(
     await page.locator(".entry").last().locator("a").getAttribute("href"),
