@@ -187,7 +187,7 @@ export default function App() {
       <header>
         <button className="brand" onClick={() => open("about")}>
           <Command size={19} />
-          nicobar
+          nicobar.dev
         </button>
         <Spotlight
           open={open}

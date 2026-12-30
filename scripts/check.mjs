@@ -25,7 +25,13 @@ try {
   assert(nowText.includes("keyboard"));
   await page.locator(".now summary").click();
   for (const width of [1440, 390, 320]) {
+    assert.equal(await page.locator(".brand").innerText(), "nicobar.dev");
     await page.setViewportSize({ width, height: width === 320 ? 640 : 900 });
+    assert(
+      await page
+        .locator("header")
+        .evaluate((el) => el.scrollWidth <= el.clientWidth),
+    );
     await page.emulateMedia({
       colorScheme: width === 390 ? "light" : "dark",
       reducedMotion: "reduce",
