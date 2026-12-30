@@ -49,8 +49,13 @@ for (const engine of [chromium, webkit]) {
       );
       if (!pair) await click("Activity");
       await page.locator("#activity[aria-busy=false]").waitFor();
+      assert.equal(await page.locator(".overview").isVisible(), !pair);
+      assert.equal(await page.locator(".profiles").isVisible(), !pair);
+      assert(await page.locator(".languageKey").isVisible());
       const regular = await overflow("article.activity");
       await click("Maximize Activity");
+      assert(await page.locator(".overview").isVisible());
+      assert(await page.locator(".profiles").isVisible());
       const full = await overflow("article.activity");
       assert.deepEqual(
         [...about, ...regular, ...full],

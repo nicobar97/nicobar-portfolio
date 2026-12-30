@@ -263,3 +263,36 @@
     }
   }
 }
+
+@media (max-width: 700px) and (orientation: portrait) and (min-height: 780px) {
+  main:has(.about:not([hidden], .full, .positioned))
+    .activity:not(.full, .positioned) #activity {
+    padding: clamp(16px, 6cqh, 30px) clamp(16px, 5cqi, 24px);
+    justify-content: space-evenly;
+    gap: 0;
+    zoom: 1;
+
+    .overview,
+    .profiles {
+      display: none;
+    }
+    p {
+      margin: clamp(14px, 5cqh, 36px) 0 12px;
+    }
+    .languages {
+      margin-top: clamp(14px, 5cqh, 36px);
+      padding-top: clamp(12px, 5cqh, 24px);
+      border-top: 1px solid #8884;
+      font-size: 14px;
+    }
+    .meter {
+      margin-block: 10px;
+    }
+    .languageKey {
+      font-size: 12px;
+      gap: 6px 10px;
+      min-height: calc(2lh + 6px);
+      align-content: start;
+    }
+  }
+}

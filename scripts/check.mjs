@@ -149,8 +149,8 @@ try {
       b = await page.locator("article.activity").boundingBox();
     assert(a && b);
     if (width <= 430) {
-      const chart = await page.locator(".overview svg").boundingBox();
-      assert(chart && chart.y + chart.height <= b.y + b.height + 1);
+      assert.equal(await page.locator(".overview").isVisible(), false);
+      assert(await page.locator(".languageKey").isVisible());
     }
     assert(a.x + a.width <= b.x || a.y + a.height <= b.y);
     assert(
@@ -595,6 +595,7 @@ try {
       assert.deepEqual(await frame.boundingBox(), before);
     }
   }
+  await click("Maximize Activity");
   const charts = new Set();
   await page.locator(".overview polygon").waitFor();
   const colors = new Set();
